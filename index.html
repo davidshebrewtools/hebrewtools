@@ -1,0 +1,1470 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Qal parsing drill</title>
+<meta name="claude:search" content="A timed Biblical Hebrew parsing drill for the Qal of qatal and fourteen strong verbs that follow it, covering every conjugation from perfect and imperfect to imperative, infinitives and participles. A pointed verb form appears, you type its full parse and press Enter, and the page records the time and whether it was correct. A Drill tab runs through 41 levels, one for each form, with three lives, points, speed and accuracy rounds between levels and a stats page. A Matching tab is a square board, from two by two to ten by ten, of verbs and parses to pair against the clock. A reverse direction gives the root and parse and takes the pointed Hebrew form. Verbs are inscribed on a row of stones that move left to right, with upcoming verbs visible and answered ones to scroll back through, in quiet limestone colours, with results below it and a Settings tab for roots, forms and run length. Also a Hebrew verb flashcard or speed quiz.">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f2ec,#1f2225);--stage:light-dark(#e6e2d8,#282c30);--slab:light-dark(#f7f5ef,#353a3f);--edge:light-dark(#cbc5b6,#4a5056);--ink:light-dark(#34383a,#e4e1d8);--soft:light-dark(#656860,#aeb0aa);--line:light-dark(#d9d5ca,#3d4247);--blue:light-dark(#4d6880,#9db6ca);--tint:light-dark(#dce3e7,#38454f);--red:light-dark(#984c42,#dfa198)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Assistant,system-ui,sans-serif;overflow-x:clip}
+.in{max-width:1080px;margin:auto;padding-inline:max(5vw,16px)}
+.he{font-family:"Noto Serif Hebrew","Drill Hebrew","SBL Hebrew","Ezra SIL","Times New Roman",serif;font-weight:500;direction:rtl;unicode-bidi:isolate}
+button{font:500 16px Assistant,system-ui,sans-serif;min-height:44px;padding:0 16px;border-radius:6px;border:1px solid var(--line);background:none;color:inherit;cursor:pointer}
+button:hover{border-color:var(--blue)}button[aria-pressed=true]{background:var(--tint);border-color:var(--blue)}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+h2{font-size:21px;font-weight:600;line-height:1.2;margin:0}
+</style>
+<style>
+/* Hebrew letters for when there is no connection: a cut-down Cardo, copyright (c) 2002-2011 David J. Perry, SIL Open Font License 1.1 (scripts.sil.org/OFL) */
+@font-face{font-family:"Drill Hebrew";font-display:swap;src:url(data:font/woff;base64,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) format("woff")}
+</style>
+<script>
+// the usual fonts, if there is a connection. The page never waits for them and works without them
+document.head.append(Object.assign(document.createElement('link'),{rel:'stylesheet',href:'https://fonts.googleapis.com/css2?family=Assistant:wght@400;500;600&family=Noto+Serif+Hebrew:wght@500&display=swap'}));
+</script></head><body>
+
+<style>
+#stage{overflow-x:clip;background:var(--stage);padding-block:10px 12px}
+#stage header{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between;align-items:center}
+#tabs{display:flex;gap:4px}#tabs button{border:0;border-bottom:2px solid transparent;border-radius:0;padding:0 10px;color:var(--soft)}#tabs button[aria-selected=true]{border-color:var(--blue);color:var(--ink)}
+[hidden]{display:none!important}
+h1{font-size:20px;font-weight:600;line-height:1.1;margin:0}
+.score{display:flex;flex-wrap:wrap;gap:4px 20px;margin:8px 0 0;justify-content:center}
+.score div{display:flex;gap:6px;align-items:baseline}.score dt{color:var(--soft)}.score dd{margin:0;font-weight:600;font-size:17px;font-variant-numeric:tabular-nums}
+#iLf{color:var(--red);letter-spacing:2px}#iBn{min-width:2.3em}
+#prog:empty{display:none}
+select{font:500 16px Assistant,system-ui,sans-serif;min-height:44px;max-width:190px;padding:0 8px;border:1px solid var(--edge);border-radius:6px;background:var(--slab);color:var(--ink)}
+#vFig{display:flex;flex-wrap:wrap;gap:12px 36px;margin:12px 0 0}#vFig dt{color:var(--soft)}#vFig dd{margin:0;font-size:26px;font-weight:600;line-height:1.2;font-variant-numeric:tabular-nums}
+/* a row of inscribed stones: as in a line of Hebrew, answered ones are on the right and upcoming ones on the left */
+#deck{--w:clamp(158px,min(42vw,45vh),400px);--h:max(150px,calc(var(--w)*.6));position:relative;width:100vw;height:var(--h);margin:18px 0 20px calc(50% - 50vw);touch-action:pan-y;user-select:none;-webkit-user-select:none}#deck.back{cursor:grab}#deck.back:active{cursor:grabbing}
+.stone,#slot{position:absolute;top:0;left:50%;width:var(--w);height:var(--h);margin-left:calc(var(--w)/-2);border-radius:6px}
+#slot{border:2px solid var(--blue);opacity:.55;inset-block:-7px;height:auto;width:calc(var(--w) + 14px);margin-left:calc(var(--w)/-2 - 7px);border-radius:10px}
+.stone{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:4px 6px;text-align:center;background:linear-gradient(160deg,var(--slab),var(--stage) 160%);border:1px solid var(--edge);border-bottom-width:5px;opacity:.85;transition:transform .3s ease-in-out,opacity .3s}
+.stone.now{opacity:1}.stone.bad{border-color:var(--red)}
+.stone .he{font-size:calc(var(--w)*.2);line-height:1.45;white-space:nowrap}
+.stone small{font-size:17px;line-height:1.25;color:var(--soft)}.stone b{font-weight:500;font-size:max(17px,calc(var(--w)*.068));line-height:1.25}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.sr *{display:block}
+@media(max-width:460px){#keys small{display:none}h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}#tabs{gap:0;width:100%;justify-content:space-between}#tabs button{padding:0 6px}}
+@media(prefers-reduced-motion:reduce){.stone{transition:none}}
+/* matching: --n squares a side, as large as the window allows but never too small to read; a big board scrolls */
+#gW{position:relative;margin:12px auto}.scroll{overflow-x:auto}
+#grid{--s:6px;--fit:min(620px,100vw - max(10vw,32px),100vh - 176px);--t:clamp(58px,calc((var(--fit) - (var(--n) - 1)*var(--s))/var(--n)),130px);display:grid;grid-template-columns:repeat(var(--n),var(--t));grid-auto-rows:var(--t);gap:var(--s);width:max-content;margin:auto}
+#grid.many{--s:3px}
+#grid button{padding:0 2px;min-height:0;border:1px solid var(--edge);border-bottom-width:4px;background:var(--slab);line-height:1.2;font-size:clamp(12px,calc(var(--t)*.145),17px);hyphens:auto;-webkit-hyphens:auto;overflow:hidden;transition:opacity .25s}
+#grid .he{font-size:min(calc(var(--t)*.34),calc(var(--t)*1.42/var(--l)));line-height:1.45;white-space:nowrap}
+#grid button.on{background:var(--tint);border-color:var(--blue)}#grid button.bad{border-color:var(--red);color:var(--red)}
+#grid button.done{opacity:0}#grid button.shut{background:var(--stage)}
+#gGo{position:absolute;inset:0;margin:auto;width:130px;height:56px;background:var(--blue);color:var(--bg);border:0}
+#gF label{color:var(--soft);display:flex;align-items:center;gap:6px}
+#f{display:flex;gap:10px;max-width:620px;margin:auto}
+#a{flex:1;height:52px;font:500 20px Assistant,system-ui,sans-serif;padding:0 16px;border:1px solid var(--edge);border-radius:6px;background:var(--slab);color:var(--ink)}
+#a::placeholder{color:var(--soft);font-weight:400}
+#a.heb{direction:rtl;font:500 30px "Noto Serif Hebrew","Drill Hebrew","SBL Hebrew","Times New Roman",serif}
+#a.heb::placeholder{font:400 20px Assistant,system-ui,sans-serif}
+#ask{--k:clamp(30px,4.6vh,46px)}
+#keys{max-width:620px;margin:10px auto 0;display:grid;grid-template-columns:repeat(20,minmax(0,1fr));gap:4px}
+#keys button{grid-column-end:span 2;display:flex;align-items:center;justify-content:center;gap:clamp(3px,1vw,10px);padding:0;min-height:0;height:var(--k);border-color:var(--edge)}#keys .he{font-size:21px;line-height:1.3}#keys .pt{font-size:27px;line-height:1}#keys small{font-size:13px;font-weight:400;color:var(--soft);direction:ltr}
+#msg .big{font-size:34px;line-height:1.5}
+#go{height:52px;background:var(--blue);color:var(--bg);border:0}
+#msg{min-height:80px;margin:10px auto 0;max-width:620px;text-align:center;font-size:17px}
+/* answering in Hebrew: the correction takes the place of the keys, so the page keeps its height */
+.rev #msg{min-height:42px}.rev #msg.bad{min-height:calc(4*var(--k) + 72px)}
+#msg b{font-weight:600;color:var(--blue)}#msg.bad b{color:var(--red)}#msg.bad b.ok{color:var(--blue)}#msg b.big{font-weight:500}
+#stage footer{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;color:var(--soft);min-height:44px}
+#stage footer>div{display:flex;flex-wrap:wrap;gap:6px}
+#stage footer button{border-color:var(--edge)}
+</style>
+<section id="stage"><div class="in">
+<header><h1>Qal parsing drill</h1><div id="tabs" role="tablist" aria-label="Sections"><button type="button" role="tab" id="t-drill" aria-controls="p-drill" aria-selected="true">Practice</button><button type="button" role="tab" id="t-iron" aria-controls="ask" aria-selected="false" tabindex="-1">Drill</button><button type="button" role="tab" id="t-match" aria-controls="game" aria-selected="false" tabindex="-1">Matching</button><button type="button" role="tab" id="t-set" aria-controls="p-set" aria-selected="false" tabindex="-1">Settings</button></div></header>
+<div id="ask">
+<dl id="score" class="score"><div><dt>Correct</dt><dd id="sOk">0</dd></div><div><dt>Incorrect</dt><dd id="sNo">0</dd></div><div><dt>Median time</dt><dd id="sMed">–</dd></div></dl>
+<dl id="life" class="score" hidden><div><dt>Lives</dt><dd id="iLf"></dd></div><div><dt>Streak</dt><dd id="iSt"></dd></div><div><dt>Bonus</dt><dd id="iBn"></dd></div><div><dt>Score</dt><dd id="iSc"></dd></div></dl>
+<div id="deck" aria-hidden="true"><div id="slot"></div></div><div id="word" class="sr" aria-live="polite"></div>
+<form id="f"><input id="a" type="text" aria-label="Your parse" placeholder="Press Enter to start" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go"><button id="go">Start</button></form>
+<div id="keys" aria-label="Hebrew keyboard" hidden></div>
+<div id="msg" role="status"></div>
+<footer><span id="prog"></span><label id="fromL" hidden>Start at <select id="from"></select></label><div><button id="stats" type="button" aria-controls="p-drill" aria-expanded="false">View stats</button> <button id="again" type="button" title="Shift+Enter" hidden>Repeat level</button> <button id="end" type="button" hidden>End run</button> <button id="stop" type="button" hidden>Stop (Esc)</button></div></footer>
+</div>
+<div id="game" hidden><dl class="score"><div><dt>Time</dt><dd id="gT"></dd></div><div><dt>Pairs</dt><dd id="gP"></dd></div><div><dt>Misses</dt><dd id="gM"></dd></div><div><dt>Best time</dt><dd id="gB"></dd></div></dl>
+<div id="gW"><div class="scroll"><div id="grid"></div></div><button id="gGo" type="button">Start</button></div>
+<footer><span id="gS" role="status"></span><div id="gF"><label>Grid <select id="gN"></select></label><button type="button" value="0">Face up</button><button type="button" value="1">Face down</button></div></footer></div>
+</div></section>
+
+<style>
+.sec{padding-block:28px 0}.sec p{color:var(--soft);margin:6px 0 12px;max-width:68ch}
+main>div{padding-bottom:48px}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+#two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:0 40px}
+.list{list-style:none;padding:0;margin:12px 0 0}#log{max-height:560px;overflow-y:auto}
+.cols{columns:2 320px;column-gap:40px}
+.list li{display:grid;grid-template-columns:104px minmax(0,1fr) 72px;gap:12px;align-items:center;border-top:1px solid var(--line);padding:6px 0;break-inside:avoid}
+.list .he{font-size:23px;line-height:1.6;text-align:right}
+.list .t{text-align:right;font-weight:600;font-variant-numeric:tabular-nums;line-height:1.25}.list small{display:block;font-size:14px;font-weight:400;color:var(--soft)}
+.list .no,.list .no .t{color:var(--red)}.list .no .bar{background:var(--red)}
+.bar{height:4px;background:var(--blue);opacity:.65;border-radius:2px;margin-top:4px}
+.runs{width:100%;border-collapse:collapse;margin-top:12px;font-variant-numeric:tabular-nums}
+.runs th,.runs td{text-align:right;padding:9px 4px;border-top:1px solid var(--line)}.runs th{color:var(--soft);font-weight:600;border:0}.runs :first-child{text-align:left}
+#wipe{margin-top:28px}
+#len{display:flex;align-items:center;gap:12px;margin:12px 0;max-width:520px}#lenR{flex:1;height:44px;accent-color:var(--blue)}#lenN{width:76px;height:44px;font:500 17px Assistant,system-ui,sans-serif;text-align:center;border:1px solid var(--edge);border-radius:6px;background:var(--slab);color:var(--ink)}#lenT{width:62px;color:var(--soft)}
+#roots button{min-height:60px;padding:4px 14px;line-height:1.25}#roots .he{font-size:22px;line-height:1.4}#roots small{display:block;font-weight:400;font-size:14px}
+#forms>div{display:flex;flex-wrap:wrap;gap:6px;padding-block:8px;border-top:1px solid var(--line)}
+#forms h3{margin:0;width:170px}#forms h3 button{width:100%;text-align:left}
+#forms label{display:grid;place-items:center;min-width:52px;min-height:44px;padding-inline:10px;border:1px solid var(--line);border-radius:6px;cursor:pointer}
+#forms label:has(:checked){background:var(--tint);border-color:var(--blue)}#forms label:has(:focus-visible){outline:2px solid var(--blue);outline-offset:2px}
+#forms input{position:absolute;opacity:0;pointer-events:none}
+@media(max-width:600px){#forms h3{width:100%}}
+</style>
+<main class="in">
+<div id="p-drill" role="tabpanel" aria-labelledby="t-drill">
+<div id="two"><section class="sec"><h2>This run</h2><ol id="log" class="list"></ol></section>
+<section class="sec"><h2>Past runs</h2><table id="runs" class="runs" hidden><thead><tr><th>Finished</th><th>Correct</th><th>Median</th><th>Fastest</th></tr></thead><tbody></tbody></table></section></div>
+<div id="all" hidden><section class="sec"><h2>By form, slowest first</h2><ol id="byF" class="list cols"></ol></section>
+<section class="sec"><h2>By root, slowest first</h2><ol id="byR" class="list cols"></ol></section>
+<button id="wipe" type="button">Clear all results</button></div>
+</div>
+<div id="p-iron" hidden><section class="sec"><h2 id="vTitle"></h2><dl id="vFig"></dl></section>
+<div id="vAll"><section class="sec"><h2>Levels</h2><ol id="vLv" class="list cols"></ol></section>
+<section class="sec"><h2>Stones to review</h2><ol id="vMiss" class="list cols"></ol></section></div>
+<section class="sec" id="vPast"><h2>Past runs</h2><table id="vRuns" class="runs"><thead><tr><th>Finished</th><th>Levels</th><th>First try</th><th>Score</th></tr></thead><tbody></tbody></table></section></div>
+<div id="p-set" role="tabpanel" aria-labelledby="t-set" hidden>
+<section class="sec"><h2>Practice direction</h2><div class="row" id="dir"><button type="button" value="0">Hebrew to parse</button><button type="button" value="1">Parse to Hebrew</button></div></section>
+<section class="sec"><h2>Vowel points in Hebrew answers</h2><div class="row" id="pts"><button type="button" value="1">Required</button><button type="button" value="0">Not needed</button></div></section>
+<section class="sec"><h2>Practice length</h2><div id="len"><input type="range" id="lenR" min="0" max="100" aria-label="Practice length"><input type="number" id="lenN" min="0" max="100" inputmode="numeric" aria-label="Number of verbs"><span id="lenT"></span></div></section>
+<section class="sec"><h2>Practice and matching roots</h2><div class="row" id="roots"></div></section>
+<section class="sec"><h2>Practice and matching forms</h2><div class="row" id="pre"><button type="button" value="0">All forms</button></div><div id="forms"></div></section>
+<section class="sec"><h2>Progress file</h2>
+<div class="row"><button type="button" id="saveF">Save to file</button><button type="button" id="loadF">Load saved</button><input type="file" id="pickF" accept=".txt,text/plain" hidden></div>
+<p id="io" role="status"></p><div class="row" id="sure" hidden><button type="button" id="yesF">Replace</button><button type="button" id="noF">Cancel</button></div></section>
+</div></main>
+
+<script id="verbs">
+// THE VERB LIST. The games below read everything about verbs from here, so forms can be added without touching them.
+// After any change, run:  node check-verbs.js index.html
+//
+// base   the model root, used for the first two stones of each Drill level
+// roots  id: the three letters (never change one: saved progress uses it. \uFB2B is sin, ש is shin)
+//        show: the root as displayed.  gloss: its meaning
+// forms  one line for each thing to learn
+//        id: short and unique (never change one: saved progress uses it).  stem: qal, niphal, piel, pual, hiphil, hophal or hithpael
+//        group: its row of buttons in Settings.  parse: every parse to show, the main one first, without the stem
+//        also: parses to accept but not show.  level: its place in the Drill tab; number new ones after the last
+//        start: true if it is switched on for a new player.  chip: its Settings button, if not the person, gender and number
+//        cue: the hint after a miss. {p3cp} is replaced by that form of the same root, and {1} by the first letter of the verb
+// verbs  one line for each spelled form: root id, form id and the pointed Hebrew
+//        A root may leave forms out; the games then skip them. An optional "cue" replaces the form's own cue for that one verb
+window.VERBS = {
+"base": "קטל",
+"roots": [
+  {"id": "קטל", "show": "קטל", "gloss": "kill"},
+  {"id": "שמר", "show": "שׁמר", "gloss": "keep"},
+  {"id": "מלכ", "show": "מלך", "gloss": "reign"},
+  {"id": "פקד", "show": "פקד", "gloss": "appoint"},
+  {"id": "זכר", "show": "זכר", "gloss": "remember"},
+  {"id": "כתב", "show": "כתב", "gloss": "write"},
+  {"id": "שפט", "show": "שׁפט", "gloss": "judge"},
+  {"id": "שבר", "show": "שׁבר", "gloss": "break"},
+  {"id": "קבר", "show": "קבר", "gloss": "bury"},
+  {"id": "קבצ", "show": "קבץ", "gloss": "gather"},
+  {"id": "לכד", "show": "לכד", "gloss": "capture"},
+  {"id": "שפכ", "show": "שׁפך", "gloss": "pour out"},
+  {"id": "משל", "show": "משׁל", "gloss": "rule"},
+  {"id": "תפשׂ", "show": "תפשׂ", "gloss": "seize"},
+  {"id": "גנב", "show": "גנב", "gloss": "steal"}
+],
+"forms": [
+  {"id": "p3ms", "stem": "qal", "group": "Perfect", "parse": ["perfect 3ms"], "level": 1, "start": true, "cue": "No prefix and no ending: 3ms, the base form."},
+  {"id": "p3fs", "stem": "qal", "group": "Perfect", "parse": ["perfect 3fs"], "also": ["imperative 2ms"], "level": 5, "start": true, "cue": "The ending is just ָה. A 2ms would have תָּ."},
+  {"id": "p2ms", "stem": "qal", "group": "Perfect", "parse": ["perfect 2ms"], "level": 3, "start": true, "cue": "The ending תָּ matches אַתָּה."},
+  {"id": "p2fs", "stem": "qal", "group": "Perfect", "parse": ["perfect 2fs"], "level": 4, "start": true, "cue": "The ending תְּ matches אַתְּ."},
+  {"id": "p1cs", "stem": "qal", "group": "Perfect", "parse": ["perfect 1cs"], "level": 2, "start": true, "cue": "The ending תִּי has the ִי of אֲנִי."},
+  {"id": "p3cp", "stem": "qal", "group": "Perfect", "parse": ["perfect 3cp"], "level": 6, "start": true, "cue": "The ending וּ is plural. The perfect uses one form for both genders."},
+  {"id": "p2mp", "stem": "qal", "group": "Perfect", "parse": ["perfect 2mp"], "level": 8, "start": true, "cue": "The ending תֶּם matches אַתֶּם. Final ם is masculine."},
+  {"id": "p2fp", "stem": "qal", "group": "Perfect", "parse": ["perfect 2fp"], "level": 9, "start": true, "cue": "The ת makes it 2nd person. Final ן is feminine."},
+  {"id": "p1cp", "stem": "qal", "group": "Perfect", "parse": ["perfect 1cp"], "level": 7, "start": true, "cue": "The ending נוּ matches אֲנַחְנוּ."},
+  {"id": "i3ms", "stem": "qal", "group": "Imperfect", "parse": ["imperfect 3ms"], "also": ["jussive 3ms"], "level": 10, "start": true, "cue": "Prefix י with no ending is 3ms."},
+  {"id": "i3fs", "stem": "qal", "group": "Imperfect", "parse": ["imperfect 3fs", "imperfect 2ms"], "also": ["jussive 3fs", "jussive 2ms"], "level": 12, "start": true, "cue": "Prefix ת with no ending is 3fs or 2ms."},
+  {"id": "i2fs", "stem": "qal", "group": "Imperfect", "parse": ["imperfect 2fs"], "also": ["jussive 2fs"], "level": 13, "start": true, "cue": "Prefix ת with the ending ִי is 2fs."},
+  {"id": "i1cs", "stem": "qal", "group": "Imperfect", "parse": ["imperfect 1cs"], "level": 11, "start": true, "cue": "Prefix א matches אֲנִי."},
+  {"id": "i3mp", "stem": "qal", "group": "Imperfect", "parse": ["imperfect 3mp"], "also": ["jussive 3mp"], "level": 14, "cue": "Prefix י with the ending וּ is 3mp."},
+  {"id": "i2mp", "stem": "qal", "group": "Imperfect", "parse": ["imperfect 2mp"], "also": ["jussive 2mp"], "level": 16, "cue": "Prefix ת with the ending וּ is 2mp."},
+  {"id": "i3fp", "stem": "qal", "group": "Imperfect", "parse": ["imperfect 3fp", "imperfect 2fp"], "also": ["jussive 3fp", "jussive 2fp"], "level": 17, "cue": "Prefix ת with the ending נָה is 3fp or 2fp."},
+  {"id": "i1cp", "stem": "qal", "group": "Imperfect", "parse": ["imperfect 1cp"], "level": 15, "cue": "Prefix נ matches אֲנַחְנוּ."},
+  {"id": "w3ms", "stem": "qal", "group": "Wayyiqtol", "parse": ["wayyiqtol 3ms"], "level": 18, "cue": "וַ and a dagesh in the prefix mark the wayyiqtol. Prefix י with no ending is 3ms."},
+  {"id": "w3fs", "stem": "qal", "group": "Wayyiqtol", "parse": ["wayyiqtol 3fs", "wayyiqtol 2ms"], "level": 20, "cue": "וַ and a dagesh in the prefix mark the wayyiqtol. Prefix ת with no ending is 3fs or 2ms."},
+  {"id": "w2fs", "stem": "qal", "group": "Wayyiqtol", "parse": ["wayyiqtol 2fs"], "level": 21, "cue": "וַ and a dagesh in the prefix mark the wayyiqtol. The ending ִי is 2fs."},
+  {"id": "w1cs", "stem": "qal", "group": "Wayyiqtol", "parse": ["wayyiqtol 1cs"], "level": 19, "cue": "א can’t take a dagesh, so the vowel before it lengthens to וָ. Prefix א is 1cs."},
+  {"id": "w3mp", "stem": "qal", "group": "Wayyiqtol", "parse": ["wayyiqtol 3mp"], "level": 22, "cue": "וַ and a dagesh in the prefix mark the wayyiqtol. Prefix י with the ending וּ is 3mp."},
+  {"id": "w2mp", "stem": "qal", "group": "Wayyiqtol", "parse": ["wayyiqtol 2mp"], "level": 24, "cue": "וַ and a dagesh in the prefix mark the wayyiqtol. Prefix ת with the ending וּ is 2mp."},
+  {"id": "w3fp", "stem": "qal", "group": "Wayyiqtol", "parse": ["wayyiqtol 3fp", "wayyiqtol 2fp"], "level": 25, "cue": "וַ and a dagesh in the prefix mark the wayyiqtol. The ending נָה is 3fp or 2fp."},
+  {"id": "w1cp", "stem": "qal", "group": "Wayyiqtol", "parse": ["wayyiqtol 1cp"], "level": 23, "cue": "וַ and a dagesh in the prefix mark the wayyiqtol. Prefix נ is 1cp."},
+  {"id": "m2ms", "stem": "qal", "group": "Imperative", "parse": ["imperative 2ms", "infinitive construct"], "level": 26, "cue": "It is the imperfect {i3fs} without its prefix. The infinitive construct looks the same."},
+  {"id": "m2fs", "stem": "qal", "group": "Imperative", "parse": ["imperative 2fs"], "level": 27, "cue": "It is the imperfect {i2fs} without its prefix."},
+  {"id": "m2mp", "stem": "qal", "group": "Imperative", "parse": ["imperative 2mp"], "level": 28, "cue": "Hireq under {1} is the imperative. The perfect 3cp has qamets: {p3cp}."},
+  {"id": "m2fp", "stem": "qal", "group": "Imperative", "parse": ["imperative 2fp"], "level": 29, "cue": "It is the imperfect {i3fp} without its prefix."},
+  {"id": "c1cs", "stem": "qal", "group": "Cohortative", "parse": ["cohortative 1cs"], "level": 30, "cue": "Prefix א is 1cs. The added ָה makes it cohortative."},
+  {"id": "c1cp", "stem": "qal", "group": "Cohortative", "parse": ["cohortative 1cp"], "level": 31, "cue": "Prefix נ is 1cp. The added ָה makes it cohortative."},
+  {"id": "nc", "stem": "qal", "group": "Infinitives", "parse": ["infinitive construct", "imperative 2ms"], "level": 32, "chip": "construct", "cue": "Sheva then holem. The imperative 2ms looks the same."},
+  {"id": "na", "stem": "qal", "group": "Infinitives", "parse": ["infinitive absolute"], "level": 33, "chip": "absolute", "cue": "Qamets then holem is the infinitive absolute. With shureq, {bms}, it is the passive participle."},
+  {"id": "ams", "stem": "qal", "group": "Active participle", "parse": ["active participle ms"], "level": 34, "cue": "Holem after the first root letter marks the active participle. No ending is ms."},
+  {"id": "afs", "stem": "qal", "group": "Active participle", "parse": ["active participle fs"], "level": 35, "cue": "Holem after the first root letter marks the active participle. The ending ת is fs."},
+  {"id": "afs2", "stem": "qal", "group": "Active participle", "parse": ["active participle fs"], "chip": "fs in ָה", "cue": "Holem after the first root letter marks the active participle. The ending ָה is a less common fs. The usual one is {afs}."},
+  {"id": "amp", "stem": "qal", "group": "Active participle", "parse": ["active participle mp"], "level": 36, "cue": "Holem after the first root letter marks the active participle. The ending ִים is mp."},
+  {"id": "afp", "stem": "qal", "group": "Active participle", "parse": ["active participle fp"], "level": 37, "cue": "Holem after the first root letter marks the active participle. The ending וֹת is fp."},
+  {"id": "bms", "stem": "qal", "group": "Passive participle", "parse": ["passive participle ms"], "level": 38, "cue": "Shureq after the second root letter marks the passive participle. No ending is ms."},
+  {"id": "bfs", "stem": "qal", "group": "Passive participle", "parse": ["passive participle fs"], "level": 39, "cue": "Shureq after the second root letter marks the passive participle. The ending ָה is fs."},
+  {"id": "bmp", "stem": "qal", "group": "Passive participle", "parse": ["passive participle mp"], "level": 40, "cue": "Shureq after the second root letter marks the passive participle. The ending ִים is mp."},
+  {"id": "bfp", "stem": "qal", "group": "Passive participle", "parse": ["passive participle fp"], "level": 41, "cue": "Shureq after the second root letter marks the passive participle. The ending וֹת is fp."}
+],
+"verbs": [
+  {"root": "קטל", "form": "p3ms", "he": "קָטַל"},
+  {"root": "קטל", "form": "p3fs", "he": "קָטְלָה"},
+  {"root": "קטל", "form": "p2ms", "he": "קָטַלְתָּ"},
+  {"root": "קטל", "form": "p2fs", "he": "קָטַלְתְּ"},
+  {"root": "קטל", "form": "p1cs", "he": "קָטַלְתִּי"},
+  {"root": "קטל", "form": "p3cp", "he": "קָטְלוּ"},
+  {"root": "קטל", "form": "p2mp", "he": "קְטַלְתֶּם"},
+  {"root": "קטל", "form": "p2fp", "he": "קְטַלְתֶּן"},
+  {"root": "קטל", "form": "p1cp", "he": "קָטַלְנוּ"},
+  {"root": "קטל", "form": "i3ms", "he": "יִקְטֹל"},
+  {"root": "קטל", "form": "i3fs", "he": "תִּקְטֹל"},
+  {"root": "קטל", "form": "i2fs", "he": "תִּקְטְלִי"},
+  {"root": "קטל", "form": "i1cs", "he": "אֶקְטֹל"},
+  {"root": "קטל", "form": "i3mp", "he": "יִקְטְלוּ"},
+  {"root": "קטל", "form": "i2mp", "he": "תִּקְטְלוּ"},
+  {"root": "קטל", "form": "i3fp", "he": "תִּקְטֹלְנָה"},
+  {"root": "קטל", "form": "i1cp", "he": "נִקְטֹל"},
+  {"root": "קטל", "form": "w3ms", "he": "וַיִּקְטֹל"},
+  {"root": "קטל", "form": "w3fs", "he": "וַתִּקְטֹל"},
+  {"root": "קטל", "form": "w2fs", "he": "וַתִּקְטְלִי"},
+  {"root": "קטל", "form": "w1cs", "he": "וָאֶקְטֹל"},
+  {"root": "קטל", "form": "w3mp", "he": "וַיִּקְטְלוּ"},
+  {"root": "קטל", "form": "w2mp", "he": "וַתִּקְטְלוּ"},
+  {"root": "קטל", "form": "w3fp", "he": "וַתִּקְטֹלְנָה"},
+  {"root": "קטל", "form": "w1cp", "he": "וַנִּקְטֹל"},
+  {"root": "קטל", "form": "m2ms", "he": "קְטֹל"},
+  {"root": "קטל", "form": "m2fs", "he": "קִטְלִי"},
+  {"root": "קטל", "form": "m2mp", "he": "קִטְלוּ"},
+  {"root": "קטל", "form": "m2fp", "he": "קְטֹלְנָה"},
+  {"root": "קטל", "form": "c1cs", "he": "אֶקְטְלָה"},
+  {"root": "קטל", "form": "c1cp", "he": "נִקְטְלָה"},
+  {"root": "קטל", "form": "nc", "he": "קְטֹל"},
+  {"root": "קטל", "form": "na", "he": "קָטוֹל"},
+  {"root": "קטל", "form": "ams", "he": "קֹטֵל"},
+  {"root": "קטל", "form": "afs", "he": "קֹטֶלֶת"},
+  {"root": "קטל", "form": "afs2", "he": "קֹטְלָה"},
+  {"root": "קטל", "form": "amp", "he": "קֹטְלִים"},
+  {"root": "קטל", "form": "afp", "he": "קֹטְלוֹת"},
+  {"root": "קטל", "form": "bms", "he": "קָטוּל"},
+  {"root": "קטל", "form": "bfs", "he": "קְטוּלָה"},
+  {"root": "קטל", "form": "bmp", "he": "קְטוּלִים"},
+  {"root": "קטל", "form": "bfp", "he": "קְטוּלוֹת"},
+
+  {"root": "שמר", "form": "p3ms", "he": "שָׁמַר"},
+  {"root": "שמר", "form": "p3fs", "he": "שָׁמְרָה"},
+  {"root": "שמר", "form": "p2ms", "he": "שָׁמַרְתָּ"},
+  {"root": "שמר", "form": "p2fs", "he": "שָׁמַרְתְּ"},
+  {"root": "שמר", "form": "p1cs", "he": "שָׁמַרְתִּי"},
+  {"root": "שמר", "form": "p3cp", "he": "שָׁמְרוּ"},
+  {"root": "שמר", "form": "p2mp", "he": "שְׁמַרְתֶּם"},
+  {"root": "שמר", "form": "p2fp", "he": "שְׁמַרְתֶּן"},
+  {"root": "שמר", "form": "p1cp", "he": "שָׁמַרְנוּ"},
+  {"root": "שמר", "form": "i3ms", "he": "יִשְׁמֹר"},
+  {"root": "שמר", "form": "i3fs", "he": "תִּשְׁמֹר"},
+  {"root": "שמר", "form": "i2fs", "he": "תִּשְׁמְרִי"},
+  {"root": "שמר", "form": "i1cs", "he": "אֶשְׁמֹר"},
+  {"root": "שמר", "form": "i3mp", "he": "יִשְׁמְרוּ"},
+  {"root": "שמר", "form": "i2mp", "he": "תִּשְׁמְרוּ"},
+  {"root": "שמר", "form": "i3fp", "he": "תִּשְׁמֹרְנָה"},
+  {"root": "שמר", "form": "i1cp", "he": "נִשְׁמֹר"},
+  {"root": "שמר", "form": "w3ms", "he": "וַיִּשְׁמֹר"},
+  {"root": "שמר", "form": "w3fs", "he": "וַתִּשְׁמֹר"},
+  {"root": "שמר", "form": "w2fs", "he": "וַתִּשְׁמְרִי"},
+  {"root": "שמר", "form": "w1cs", "he": "וָאֶשְׁמֹר"},
+  {"root": "שמר", "form": "w3mp", "he": "וַיִּשְׁמְרוּ"},
+  {"root": "שמר", "form": "w2mp", "he": "וַתִּשְׁמְרוּ"},
+  {"root": "שמר", "form": "w3fp", "he": "וַתִּשְׁמֹרְנָה"},
+  {"root": "שמר", "form": "w1cp", "he": "וַנִּשְׁמֹר"},
+  {"root": "שמר", "form": "m2ms", "he": "שְׁמֹר"},
+  {"root": "שמר", "form": "m2fs", "he": "שִׁמְרִי"},
+  {"root": "שמר", "form": "m2mp", "he": "שִׁמְרוּ"},
+  {"root": "שמר", "form": "m2fp", "he": "שְׁמֹרְנָה"},
+  {"root": "שמר", "form": "c1cs", "he": "אֶשְׁמְרָה"},
+  {"root": "שמר", "form": "c1cp", "he": "נִשְׁמְרָה"},
+  {"root": "שמר", "form": "nc", "he": "שְׁמֹר"},
+  {"root": "שמר", "form": "na", "he": "שָׁמוֹר"},
+  {"root": "שמר", "form": "ams", "he": "שֹׁמֵר"},
+  {"root": "שמר", "form": "afs", "he": "שֹׁמֶרֶת"},
+  {"root": "שמר", "form": "afs2", "he": "שֹׁמְרָה"},
+  {"root": "שמר", "form": "amp", "he": "שֹׁמְרִים"},
+  {"root": "שמר", "form": "afp", "he": "שֹׁמְרוֹת"},
+  {"root": "שמר", "form": "bms", "he": "שָׁמוּר"},
+  {"root": "שמר", "form": "bfs", "he": "שְׁמוּרָה"},
+  {"root": "שמר", "form": "bmp", "he": "שְׁמוּרִים"},
+  {"root": "שמר", "form": "bfp", "he": "שְׁמוּרוֹת"},
+
+  {"root": "מלכ", "form": "p3ms", "he": "מָלַךְ"},
+  {"root": "מלכ", "form": "p3fs", "he": "מָלְכָה"},
+  {"root": "מלכ", "form": "p2ms", "he": "מָלַכְתָּ"},
+  {"root": "מלכ", "form": "p2fs", "he": "מָלַכְתְּ"},
+  {"root": "מלכ", "form": "p1cs", "he": "מָלַכְתִּי"},
+  {"root": "מלכ", "form": "p3cp", "he": "מָלְכוּ"},
+  {"root": "מלכ", "form": "p2mp", "he": "מְלַכְתֶּם"},
+  {"root": "מלכ", "form": "p2fp", "he": "מְלַכְתֶּן"},
+  {"root": "מלכ", "form": "p1cp", "he": "מָלַכְנוּ"},
+  {"root": "מלכ", "form": "i3ms", "he": "יִמְלֹךְ"},
+  {"root": "מלכ", "form": "i3fs", "he": "תִּמְלֹךְ"},
+  {"root": "מלכ", "form": "i2fs", "he": "תִּמְלְכִי"},
+  {"root": "מלכ", "form": "i1cs", "he": "אֶמְלֹךְ"},
+  {"root": "מלכ", "form": "i3mp", "he": "יִמְלְכוּ"},
+  {"root": "מלכ", "form": "i2mp", "he": "תִּמְלְכוּ"},
+  {"root": "מלכ", "form": "i3fp", "he": "תִּמְלֹכְנָה"},
+  {"root": "מלכ", "form": "i1cp", "he": "נִמְלֹךְ"},
+  {"root": "מלכ", "form": "w3ms", "he": "וַיִּמְלֹךְ"},
+  {"root": "מלכ", "form": "w3fs", "he": "וַתִּמְלֹךְ"},
+  {"root": "מלכ", "form": "w2fs", "he": "וַתִּמְלְכִי"},
+  {"root": "מלכ", "form": "w1cs", "he": "וָאֶמְלֹךְ"},
+  {"root": "מלכ", "form": "w3mp", "he": "וַיִּמְלְכוּ"},
+  {"root": "מלכ", "form": "w2mp", "he": "וַתִּמְלְכוּ"},
+  {"root": "מלכ", "form": "w3fp", "he": "וַתִּמְלֹכְנָה"},
+  {"root": "מלכ", "form": "w1cp", "he": "וַנִּמְלֹךְ"},
+  {"root": "מלכ", "form": "m2ms", "he": "מְלֹךְ"},
+  {"root": "מלכ", "form": "m2fs", "he": "מִלְכִי"},
+  {"root": "מלכ", "form": "m2mp", "he": "מִלְכוּ"},
+  {"root": "מלכ", "form": "m2fp", "he": "מְלֹכְנָה"},
+  {"root": "מלכ", "form": "c1cs", "he": "אֶמְלְכָה"},
+  {"root": "מלכ", "form": "c1cp", "he": "נִמְלְכָה"},
+  {"root": "מלכ", "form": "nc", "he": "מְלֹךְ"},
+  {"root": "מלכ", "form": "na", "he": "מָלוֹךְ"},
+  {"root": "מלכ", "form": "ams", "he": "מֹלֵךְ"},
+  {"root": "מלכ", "form": "afs", "he": "מֹלֶכֶת"},
+  {"root": "מלכ", "form": "afs2", "he": "מֹלְכָה"},
+  {"root": "מלכ", "form": "amp", "he": "מֹלְכִים"},
+  {"root": "מלכ", "form": "afp", "he": "מֹלְכוֹת"},
+  {"root": "מלכ", "form": "bms", "he": "מָלוּךְ"},
+  {"root": "מלכ", "form": "bfs", "he": "מְלוּכָה"},
+  {"root": "מלכ", "form": "bmp", "he": "מְלוּכִים"},
+  {"root": "מלכ", "form": "bfp", "he": "מְלוּכוֹת"},
+
+  {"root": "פקד", "form": "p3ms", "he": "פָּקַד"},
+  {"root": "פקד", "form": "p3fs", "he": "פָּקְדָה"},
+  {"root": "פקד", "form": "p2ms", "he": "פָּקַדְתָּ"},
+  {"root": "פקד", "form": "p2fs", "he": "פָּקַדְתְּ"},
+  {"root": "פקד", "form": "p1cs", "he": "פָּקַדְתִּי"},
+  {"root": "פקד", "form": "p3cp", "he": "פָּקְדוּ"},
+  {"root": "פקד", "form": "p2mp", "he": "פְּקַדְתֶּם"},
+  {"root": "פקד", "form": "p2fp", "he": "פְּקַדְתֶּן"},
+  {"root": "פקד", "form": "p1cp", "he": "פָּקַדְנוּ"},
+  {"root": "פקד", "form": "i3ms", "he": "יִפְקֹד"},
+  {"root": "פקד", "form": "i3fs", "he": "תִּפְקֹד"},
+  {"root": "פקד", "form": "i2fs", "he": "תִּפְקְדִי"},
+  {"root": "פקד", "form": "i1cs", "he": "אֶפְקֹד"},
+  {"root": "פקד", "form": "i3mp", "he": "יִפְקְדוּ"},
+  {"root": "פקד", "form": "i2mp", "he": "תִּפְקְדוּ"},
+  {"root": "פקד", "form": "i3fp", "he": "תִּפְקֹדְנָה"},
+  {"root": "פקד", "form": "i1cp", "he": "נִפְקֹד"},
+  {"root": "פקד", "form": "w3ms", "he": "וַיִּפְקֹד"},
+  {"root": "פקד", "form": "w3fs", "he": "וַתִּפְקֹד"},
+  {"root": "פקד", "form": "w2fs", "he": "וַתִּפְקְדִי"},
+  {"root": "פקד", "form": "w1cs", "he": "וָאֶפְקֹד"},
+  {"root": "פקד", "form": "w3mp", "he": "וַיִּפְקְדוּ"},
+  {"root": "פקד", "form": "w2mp", "he": "וַתִּפְקְדוּ"},
+  {"root": "פקד", "form": "w3fp", "he": "וַתִּפְקֹדְנָה"},
+  {"root": "פקד", "form": "w1cp", "he": "וַנִּפְקֹד"},
+  {"root": "פקד", "form": "m2ms", "he": "פְּקֹד"},
+  {"root": "פקד", "form": "m2fs", "he": "פִּקְדִי"},
+  {"root": "פקד", "form": "m2mp", "he": "פִּקְדוּ"},
+  {"root": "פקד", "form": "m2fp", "he": "פְּקֹדְנָה"},
+  {"root": "פקד", "form": "c1cs", "he": "אֶפְקְדָה"},
+  {"root": "פקד", "form": "c1cp", "he": "נִפְקְדָה"},
+  {"root": "פקד", "form": "nc", "he": "פְּקֹד"},
+  {"root": "פקד", "form": "na", "he": "פָּקוֹד"},
+  {"root": "פקד", "form": "ams", "he": "פֹּקֵד"},
+  {"root": "פקד", "form": "afs", "he": "פֹּקֶדֶת"},
+  {"root": "פקד", "form": "afs2", "he": "פֹּקְדָה"},
+  {"root": "פקד", "form": "amp", "he": "פֹּקְדִים"},
+  {"root": "פקד", "form": "afp", "he": "פֹּקְדוֹת"},
+  {"root": "פקד", "form": "bms", "he": "פָּקוּד"},
+  {"root": "פקד", "form": "bfs", "he": "פְּקוּדָה"},
+  {"root": "פקד", "form": "bmp", "he": "פְּקוּדִים"},
+  {"root": "פקד", "form": "bfp", "he": "פְּקוּדוֹת"},
+
+  {"root": "זכר", "form": "p3ms", "he": "זָכַר"},
+  {"root": "זכר", "form": "p3fs", "he": "זָכְרָה"},
+  {"root": "זכר", "form": "p2ms", "he": "זָכַרְתָּ"},
+  {"root": "זכר", "form": "p2fs", "he": "זָכַרְתְּ"},
+  {"root": "זכר", "form": "p1cs", "he": "זָכַרְתִּי"},
+  {"root": "זכר", "form": "p3cp", "he": "זָכְרוּ"},
+  {"root": "זכר", "form": "p2mp", "he": "זְכַרְתֶּם"},
+  {"root": "זכר", "form": "p2fp", "he": "זְכַרְתֶּן"},
+  {"root": "זכר", "form": "p1cp", "he": "זָכַרְנוּ"},
+  {"root": "זכר", "form": "i3ms", "he": "יִזְכֹּר"},
+  {"root": "זכר", "form": "i3fs", "he": "תִּזְכֹּר"},
+  {"root": "זכר", "form": "i2fs", "he": "תִּזְכְּרִי"},
+  {"root": "זכר", "form": "i1cs", "he": "אֶזְכֹּר"},
+  {"root": "זכר", "form": "i3mp", "he": "יִזְכְּרוּ"},
+  {"root": "זכר", "form": "i2mp", "he": "תִּזְכְּרוּ"},
+  {"root": "זכר", "form": "i3fp", "he": "תִּזְכֹּרְנָה"},
+  {"root": "זכר", "form": "i1cp", "he": "נִזְכֹּר"},
+  {"root": "זכר", "form": "w3ms", "he": "וַיִּזְכֹּר"},
+  {"root": "זכר", "form": "w3fs", "he": "וַתִּזְכֹּר"},
+  {"root": "זכר", "form": "w2fs", "he": "וַתִּזְכְּרִי"},
+  {"root": "זכר", "form": "w1cs", "he": "וָאֶזְכֹּר"},
+  {"root": "זכר", "form": "w3mp", "he": "וַיִּזְכְּרוּ"},
+  {"root": "זכר", "form": "w2mp", "he": "וַתִּזְכְּרוּ"},
+  {"root": "זכר", "form": "w3fp", "he": "וַתִּזְכֹּרְנָה"},
+  {"root": "זכר", "form": "w1cp", "he": "וַנִּזְכֹּר"},
+  {"root": "זכר", "form": "m2ms", "he": "זְכֹר"},
+  {"root": "זכר", "form": "m2fs", "he": "זִכְרִי"},
+  {"root": "זכר", "form": "m2mp", "he": "זִכְרוּ"},
+  {"root": "זכר", "form": "m2fp", "he": "זְכֹרְנָה"},
+  {"root": "זכר", "form": "c1cs", "he": "אֶזְכְּרָה"},
+  {"root": "זכר", "form": "c1cp", "he": "נִזְכְּרָה"},
+  {"root": "זכר", "form": "nc", "he": "זְכֹר"},
+  {"root": "זכר", "form": "na", "he": "זָכוֹר"},
+  {"root": "זכר", "form": "ams", "he": "זֹכֵר"},
+  {"root": "זכר", "form": "afs", "he": "זֹכֶרֶת"},
+  {"root": "זכר", "form": "afs2", "he": "זֹכְרָה"},
+  {"root": "זכר", "form": "amp", "he": "זֹכְרִים"},
+  {"root": "זכר", "form": "afp", "he": "זֹכְרוֹת"},
+  {"root": "זכר", "form": "bms", "he": "זָכוּר"},
+  {"root": "זכר", "form": "bfs", "he": "זְכוּרָה"},
+  {"root": "זכר", "form": "bmp", "he": "זְכוּרִים"},
+  {"root": "זכר", "form": "bfp", "he": "זְכוּרוֹת"},
+
+  {"root": "כתב", "form": "p3ms", "he": "כָּתַב"},
+  {"root": "כתב", "form": "p3fs", "he": "כָּתְבָה"},
+  {"root": "כתב", "form": "p2ms", "he": "כָּתַבְתָּ"},
+  {"root": "כתב", "form": "p2fs", "he": "כָּתַבְתְּ"},
+  {"root": "כתב", "form": "p1cs", "he": "כָּתַבְתִּי"},
+  {"root": "כתב", "form": "p3cp", "he": "כָּתְבוּ"},
+  {"root": "כתב", "form": "p2mp", "he": "כְּתַבְתֶּם"},
+  {"root": "כתב", "form": "p2fp", "he": "כְּתַבְתֶּן"},
+  {"root": "כתב", "form": "p1cp", "he": "כָּתַבְנוּ"},
+  {"root": "כתב", "form": "i3ms", "he": "יִכְתֹּב"},
+  {"root": "כתב", "form": "i3fs", "he": "תִּכְתֹּב"},
+  {"root": "כתב", "form": "i2fs", "he": "תִּכְתְּבִי"},
+  {"root": "כתב", "form": "i1cs", "he": "אֶכְתֹּב"},
+  {"root": "כתב", "form": "i3mp", "he": "יִכְתְּבוּ"},
+  {"root": "כתב", "form": "i2mp", "he": "תִּכְתְּבוּ"},
+  {"root": "כתב", "form": "i3fp", "he": "תִּכְתֹּבְנָה"},
+  {"root": "כתב", "form": "i1cp", "he": "נִכְתֹּב"},
+  {"root": "כתב", "form": "w3ms", "he": "וַיִּכְתֹּב"},
+  {"root": "כתב", "form": "w3fs", "he": "וַתִּכְתֹּב"},
+  {"root": "כתב", "form": "w2fs", "he": "וַתִּכְתְּבִי"},
+  {"root": "כתב", "form": "w1cs", "he": "וָאֶכְתֹּב"},
+  {"root": "כתב", "form": "w3mp", "he": "וַיִּכְתְּבוּ"},
+  {"root": "כתב", "form": "w2mp", "he": "וַתִּכְתְּבוּ"},
+  {"root": "כתב", "form": "w3fp", "he": "וַתִּכְתֹּבְנָה"},
+  {"root": "כתב", "form": "w1cp", "he": "וַנִּכְתֹּב"},
+  {"root": "כתב", "form": "m2ms", "he": "כְּתֹב"},
+  {"root": "כתב", "form": "m2fs", "he": "כִּתְבִי"},
+  {"root": "כתב", "form": "m2mp", "he": "כִּתְבוּ"},
+  {"root": "כתב", "form": "m2fp", "he": "כְּתֹבְנָה"},
+  {"root": "כתב", "form": "c1cs", "he": "אֶכְתְּבָה"},
+  {"root": "כתב", "form": "c1cp", "he": "נִכְתְּבָה"},
+  {"root": "כתב", "form": "nc", "he": "כְּתֹב"},
+  {"root": "כתב", "form": "na", "he": "כָּתוֹב"},
+  {"root": "כתב", "form": "ams", "he": "כֹּתֵב"},
+  {"root": "כתב", "form": "afs", "he": "כֹּתֶבֶת"},
+  {"root": "כתב", "form": "afs2", "he": "כֹּתְבָה"},
+  {"root": "כתב", "form": "amp", "he": "כֹּתְבִים"},
+  {"root": "כתב", "form": "afp", "he": "כֹּתְבוֹת"},
+  {"root": "כתב", "form": "bms", "he": "כָּתוּב"},
+  {"root": "כתב", "form": "bfs", "he": "כְּתוּבָה"},
+  {"root": "כתב", "form": "bmp", "he": "כְּתוּבִים"},
+  {"root": "כתב", "form": "bfp", "he": "כְּתוּבוֹת"},
+
+  {"root": "שפט", "form": "p3ms", "he": "שָׁפַט"},
+  {"root": "שפט", "form": "p3fs", "he": "שָׁפְטָה"},
+  {"root": "שפט", "form": "p2ms", "he": "שָׁפַטְתָּ"},
+  {"root": "שפט", "form": "p2fs", "he": "שָׁפַטְתְּ"},
+  {"root": "שפט", "form": "p1cs", "he": "שָׁפַטְתִּי"},
+  {"root": "שפט", "form": "p3cp", "he": "שָׁפְטוּ"},
+  {"root": "שפט", "form": "p2mp", "he": "שְׁפַטְתֶּם"},
+  {"root": "שפט", "form": "p2fp", "he": "שְׁפַטְתֶּן"},
+  {"root": "שפט", "form": "p1cp", "he": "שָׁפַטְנוּ"},
+  {"root": "שפט", "form": "i3ms", "he": "יִשְׁפֹּט"},
+  {"root": "שפט", "form": "i3fs", "he": "תִּשְׁפֹּט"},
+  {"root": "שפט", "form": "i2fs", "he": "תִּשְׁפְּטִי"},
+  {"root": "שפט", "form": "i1cs", "he": "אֶשְׁפֹּט"},
+  {"root": "שפט", "form": "i3mp", "he": "יִשְׁפְּטוּ"},
+  {"root": "שפט", "form": "i2mp", "he": "תִּשְׁפְּטוּ"},
+  {"root": "שפט", "form": "i3fp", "he": "תִּשְׁפֹּטְנָה"},
+  {"root": "שפט", "form": "i1cp", "he": "נִשְׁפֹּט"},
+  {"root": "שפט", "form": "w3ms", "he": "וַיִּשְׁפֹּט"},
+  {"root": "שפט", "form": "w3fs", "he": "וַתִּשְׁפֹּט"},
+  {"root": "שפט", "form": "w2fs", "he": "וַתִּשְׁפְּטִי"},
+  {"root": "שפט", "form": "w1cs", "he": "וָאֶשְׁפֹּט"},
+  {"root": "שפט", "form": "w3mp", "he": "וַיִּשְׁפְּטוּ"},
+  {"root": "שפט", "form": "w2mp", "he": "וַתִּשְׁפְּטוּ"},
+  {"root": "שפט", "form": "w3fp", "he": "וַתִּשְׁפֹּטְנָה"},
+  {"root": "שפט", "form": "w1cp", "he": "וַנִּשְׁפֹּט"},
+  {"root": "שפט", "form": "m2ms", "he": "שְׁפֹט"},
+  {"root": "שפט", "form": "m2fs", "he": "שִׁפְטִי"},
+  {"root": "שפט", "form": "m2mp", "he": "שִׁפְטוּ"},
+  {"root": "שפט", "form": "m2fp", "he": "שְׁפֹטְנָה"},
+  {"root": "שפט", "form": "c1cs", "he": "אֶשְׁפְּטָה"},
+  {"root": "שפט", "form": "c1cp", "he": "נִשְׁפְּטָה"},
+  {"root": "שפט", "form": "nc", "he": "שְׁפֹט"},
+  {"root": "שפט", "form": "na", "he": "שָׁפוֹט"},
+  {"root": "שפט", "form": "ams", "he": "שֹׁפֵט"},
+  {"root": "שפט", "form": "afs", "he": "שֹׁפֶטֶת"},
+  {"root": "שפט", "form": "afs2", "he": "שֹׁפְטָה"},
+  {"root": "שפט", "form": "amp", "he": "שֹׁפְטִים"},
+  {"root": "שפט", "form": "afp", "he": "שֹׁפְטוֹת"},
+  {"root": "שפט", "form": "bms", "he": "שָׁפוּט"},
+  {"root": "שפט", "form": "bfs", "he": "שְׁפוּטָה"},
+  {"root": "שפט", "form": "bmp", "he": "שְׁפוּטִים"},
+  {"root": "שפט", "form": "bfp", "he": "שְׁפוּטוֹת"},
+
+  {"root": "שבר", "form": "p3ms", "he": "שָׁבַר"},
+  {"root": "שבר", "form": "p3fs", "he": "שָׁבְרָה"},
+  {"root": "שבר", "form": "p2ms", "he": "שָׁבַרְתָּ"},
+  {"root": "שבר", "form": "p2fs", "he": "שָׁבַרְתְּ"},
+  {"root": "שבר", "form": "p1cs", "he": "שָׁבַרְתִּי"},
+  {"root": "שבר", "form": "p3cp", "he": "שָׁבְרוּ"},
+  {"root": "שבר", "form": "p2mp", "he": "שְׁבַרְתֶּם"},
+  {"root": "שבר", "form": "p2fp", "he": "שְׁבַרְתֶּן"},
+  {"root": "שבר", "form": "p1cp", "he": "שָׁבַרְנוּ"},
+  {"root": "שבר", "form": "i3ms", "he": "יִשְׁבֹּר"},
+  {"root": "שבר", "form": "i3fs", "he": "תִּשְׁבֹּר"},
+  {"root": "שבר", "form": "i2fs", "he": "תִּשְׁבְּרִי"},
+  {"root": "שבר", "form": "i1cs", "he": "אֶשְׁבֹּר"},
+  {"root": "שבר", "form": "i3mp", "he": "יִשְׁבְּרוּ"},
+  {"root": "שבר", "form": "i2mp", "he": "תִּשְׁבְּרוּ"},
+  {"root": "שבר", "form": "i3fp", "he": "תִּשְׁבֹּרְנָה"},
+  {"root": "שבר", "form": "i1cp", "he": "נִשְׁבֹּר"},
+  {"root": "שבר", "form": "w3ms", "he": "וַיִּשְׁבֹּר"},
+  {"root": "שבר", "form": "w3fs", "he": "וַתִּשְׁבֹּר"},
+  {"root": "שבר", "form": "w2fs", "he": "וַתִּשְׁבְּרִי"},
+  {"root": "שבר", "form": "w1cs", "he": "וָאֶשְׁבֹּר"},
+  {"root": "שבר", "form": "w3mp", "he": "וַיִּשְׁבְּרוּ"},
+  {"root": "שבר", "form": "w2mp", "he": "וַתִּשְׁבְּרוּ"},
+  {"root": "שבר", "form": "w3fp", "he": "וַתִּשְׁבֹּרְנָה"},
+  {"root": "שבר", "form": "w1cp", "he": "וַנִּשְׁבֹּר"},
+  {"root": "שבר", "form": "m2ms", "he": "שְׁבֹר"},
+  {"root": "שבר", "form": "m2fs", "he": "שִׁבְרִי"},
+  {"root": "שבר", "form": "m2mp", "he": "שִׁבְרוּ"},
+  {"root": "שבר", "form": "m2fp", "he": "שְׁבֹרְנָה"},
+  {"root": "שבר", "form": "c1cs", "he": "אֶשְׁבְּרָה"},
+  {"root": "שבר", "form": "c1cp", "he": "נִשְׁבְּרָה"},
+  {"root": "שבר", "form": "nc", "he": "שְׁבֹר"},
+  {"root": "שבר", "form": "na", "he": "שָׁבוֹר"},
+  {"root": "שבר", "form": "ams", "he": "שֹׁבֵר"},
+  {"root": "שבר", "form": "afs", "he": "שֹׁבֶרֶת"},
+  {"root": "שבר", "form": "afs2", "he": "שֹׁבְרָה"},
+  {"root": "שבר", "form": "amp", "he": "שֹׁבְרִים"},
+  {"root": "שבר", "form": "afp", "he": "שֹׁבְרוֹת"},
+  {"root": "שבר", "form": "bms", "he": "שָׁבוּר"},
+  {"root": "שבר", "form": "bfs", "he": "שְׁבוּרָה"},
+  {"root": "שבר", "form": "bmp", "he": "שְׁבוּרִים"},
+  {"root": "שבר", "form": "bfp", "he": "שְׁבוּרוֹת"},
+
+  {"root": "קבר", "form": "p3ms", "he": "קָבַר"},
+  {"root": "קבר", "form": "p3fs", "he": "קָבְרָה"},
+  {"root": "קבר", "form": "p2ms", "he": "קָבַרְתָּ"},
+  {"root": "קבר", "form": "p2fs", "he": "קָבַרְתְּ"},
+  {"root": "קבר", "form": "p1cs", "he": "קָבַרְתִּי"},
+  {"root": "קבר", "form": "p3cp", "he": "קָבְרוּ"},
+  {"root": "קבר", "form": "p2mp", "he": "קְבַרְתֶּם"},
+  {"root": "קבר", "form": "p2fp", "he": "קְבַרְתֶּן"},
+  {"root": "קבר", "form": "p1cp", "he": "קָבַרְנוּ"},
+  {"root": "קבר", "form": "i3ms", "he": "יִקְבֹּר"},
+  {"root": "קבר", "form": "i3fs", "he": "תִּקְבֹּר"},
+  {"root": "קבר", "form": "i2fs", "he": "תִּקְבְּרִי"},
+  {"root": "קבר", "form": "i1cs", "he": "אֶקְבֹּר"},
+  {"root": "קבר", "form": "i3mp", "he": "יִקְבְּרוּ"},
+  {"root": "קבר", "form": "i2mp", "he": "תִּקְבְּרוּ"},
+  {"root": "קבר", "form": "i3fp", "he": "תִּקְבֹּרְנָה"},
+  {"root": "קבר", "form": "i1cp", "he": "נִקְבֹּר"},
+  {"root": "קבר", "form": "w3ms", "he": "וַיִּקְבֹּר"},
+  {"root": "קבר", "form": "w3fs", "he": "וַתִּקְבֹּר"},
+  {"root": "קבר", "form": "w2fs", "he": "וַתִּקְבְּרִי"},
+  {"root": "קבר", "form": "w1cs", "he": "וָאֶקְבֹּר"},
+  {"root": "קבר", "form": "w3mp", "he": "וַיִּקְבְּרוּ"},
+  {"root": "קבר", "form": "w2mp", "he": "וַתִּקְבְּרוּ"},
+  {"root": "קבר", "form": "w3fp", "he": "וַתִּקְבֹּרְנָה"},
+  {"root": "קבר", "form": "w1cp", "he": "וַנִּקְבֹּר"},
+  {"root": "קבר", "form": "m2ms", "he": "קְבֹר"},
+  {"root": "קבר", "form": "m2fs", "he": "קִבְרִי"},
+  {"root": "קבר", "form": "m2mp", "he": "קִבְרוּ"},
+  {"root": "קבר", "form": "m2fp", "he": "קְבֹרְנָה"},
+  {"root": "קבר", "form": "c1cs", "he": "אֶקְבְּרָה"},
+  {"root": "קבר", "form": "c1cp", "he": "נִקְבְּרָה"},
+  {"root": "קבר", "form": "nc", "he": "קְבֹר"},
+  {"root": "קבר", "form": "na", "he": "קָבוֹר"},
+  {"root": "קבר", "form": "ams", "he": "קֹבֵר"},
+  {"root": "קבר", "form": "afs", "he": "קֹבֶרֶת"},
+  {"root": "קבר", "form": "afs2", "he": "קֹבְרָה"},
+  {"root": "קבר", "form": "amp", "he": "קֹבְרִים"},
+  {"root": "קבר", "form": "afp", "he": "קֹבְרוֹת"},
+  {"root": "קבר", "form": "bms", "he": "קָבוּר"},
+  {"root": "קבר", "form": "bfs", "he": "קְבוּרָה"},
+  {"root": "קבר", "form": "bmp", "he": "קְבוּרִים"},
+  {"root": "קבר", "form": "bfp", "he": "קְבוּרוֹת"},
+
+  {"root": "קבצ", "form": "p3ms", "he": "קָבַץ"},
+  {"root": "קבצ", "form": "p3fs", "he": "קָבְצָה"},
+  {"root": "קבצ", "form": "p2ms", "he": "קָבַצְתָּ"},
+  {"root": "קבצ", "form": "p2fs", "he": "קָבַצְתְּ"},
+  {"root": "קבצ", "form": "p1cs", "he": "קָבַצְתִּי"},
+  {"root": "קבצ", "form": "p3cp", "he": "קָבְצוּ"},
+  {"root": "קבצ", "form": "p2mp", "he": "קְבַצְתֶּם"},
+  {"root": "קבצ", "form": "p2fp", "he": "קְבַצְתֶּן"},
+  {"root": "קבצ", "form": "p1cp", "he": "קָבַצְנוּ"},
+  {"root": "קבצ", "form": "i3ms", "he": "יִקְבֹּץ"},
+  {"root": "קבצ", "form": "i3fs", "he": "תִּקְבֹּץ"},
+  {"root": "קבצ", "form": "i2fs", "he": "תִּקְבְּצִי"},
+  {"root": "קבצ", "form": "i1cs", "he": "אֶקְבֹּץ"},
+  {"root": "קבצ", "form": "i3mp", "he": "יִקְבְּצוּ"},
+  {"root": "קבצ", "form": "i2mp", "he": "תִּקְבְּצוּ"},
+  {"root": "קבצ", "form": "i3fp", "he": "תִּקְבֹּצְנָה"},
+  {"root": "קבצ", "form": "i1cp", "he": "נִקְבֹּץ"},
+  {"root": "קבצ", "form": "w3ms", "he": "וַיִּקְבֹּץ"},
+  {"root": "קבצ", "form": "w3fs", "he": "וַתִּקְבֹּץ"},
+  {"root": "קבצ", "form": "w2fs", "he": "וַתִּקְבְּצִי"},
+  {"root": "קבצ", "form": "w1cs", "he": "וָאֶקְבֹּץ"},
+  {"root": "קבצ", "form": "w3mp", "he": "וַיִּקְבְּצוּ"},
+  {"root": "קבצ", "form": "w2mp", "he": "וַתִּקְבְּצוּ"},
+  {"root": "קבצ", "form": "w3fp", "he": "וַתִּקְבֹּצְנָה"},
+  {"root": "קבצ", "form": "w1cp", "he": "וַנִּקְבֹּץ"},
+  {"root": "קבצ", "form": "m2ms", "he": "קְבֹץ"},
+  {"root": "קבצ", "form": "m2fs", "he": "קִבְצִי"},
+  {"root": "קבצ", "form": "m2mp", "he": "קִבְצוּ"},
+  {"root": "קבצ", "form": "m2fp", "he": "קְבֹצְנָה"},
+  {"root": "קבצ", "form": "c1cs", "he": "אֶקְבְּצָה"},
+  {"root": "קבצ", "form": "c1cp", "he": "נִקְבְּצָה"},
+  {"root": "קבצ", "form": "nc", "he": "קְבֹץ"},
+  {"root": "קבצ", "form": "na", "he": "קָבוֹץ"},
+  {"root": "קבצ", "form": "ams", "he": "קֹבֵץ"},
+  {"root": "קבצ", "form": "afs", "he": "קֹבֶצֶת"},
+  {"root": "קבצ", "form": "afs2", "he": "קֹבְצָה"},
+  {"root": "קבצ", "form": "amp", "he": "קֹבְצִים"},
+  {"root": "קבצ", "form": "afp", "he": "קֹבְצוֹת"},
+  {"root": "קבצ", "form": "bms", "he": "קָבוּץ"},
+  {"root": "קבצ", "form": "bfs", "he": "קְבוּצָה"},
+  {"root": "קבצ", "form": "bmp", "he": "קְבוּצִים"},
+  {"root": "קבצ", "form": "bfp", "he": "קְבוּצוֹת"},
+
+  {"root": "לכד", "form": "p3ms", "he": "לָכַד"},
+  {"root": "לכד", "form": "p3fs", "he": "לָכְדָה"},
+  {"root": "לכד", "form": "p2ms", "he": "לָכַדְתָּ"},
+  {"root": "לכד", "form": "p2fs", "he": "לָכַדְתְּ"},
+  {"root": "לכד", "form": "p1cs", "he": "לָכַדְתִּי"},
+  {"root": "לכד", "form": "p3cp", "he": "לָכְדוּ"},
+  {"root": "לכד", "form": "p2mp", "he": "לְכַדְתֶּם"},
+  {"root": "לכד", "form": "p2fp", "he": "לְכַדְתֶּן"},
+  {"root": "לכד", "form": "p1cp", "he": "לָכַדְנוּ"},
+  {"root": "לכד", "form": "i3ms", "he": "יִלְכֹּד"},
+  {"root": "לכד", "form": "i3fs", "he": "תִּלְכֹּד"},
+  {"root": "לכד", "form": "i2fs", "he": "תִּלְכְּדִי"},
+  {"root": "לכד", "form": "i1cs", "he": "אֶלְכֹּד"},
+  {"root": "לכד", "form": "i3mp", "he": "יִלְכְּדוּ"},
+  {"root": "לכד", "form": "i2mp", "he": "תִּלְכְּדוּ"},
+  {"root": "לכד", "form": "i3fp", "he": "תִּלְכֹּדְנָה"},
+  {"root": "לכד", "form": "i1cp", "he": "נִלְכֹּד"},
+  {"root": "לכד", "form": "w3ms", "he": "וַיִּלְכֹּד"},
+  {"root": "לכד", "form": "w3fs", "he": "וַתִּלְכֹּד"},
+  {"root": "לכד", "form": "w2fs", "he": "וַתִּלְכְּדִי"},
+  {"root": "לכד", "form": "w1cs", "he": "וָאֶלְכֹּד"},
+  {"root": "לכד", "form": "w3mp", "he": "וַיִּלְכְּדוּ"},
+  {"root": "לכד", "form": "w2mp", "he": "וַתִּלְכְּדוּ"},
+  {"root": "לכד", "form": "w3fp", "he": "וַתִּלְכֹּדְנָה"},
+  {"root": "לכד", "form": "w1cp", "he": "וַנִּלְכֹּד"},
+  {"root": "לכד", "form": "m2ms", "he": "לְכֹד"},
+  {"root": "לכד", "form": "m2fs", "he": "לִכְדִי"},
+  {"root": "לכד", "form": "m2mp", "he": "לִכְדוּ"},
+  {"root": "לכד", "form": "m2fp", "he": "לְכֹדְנָה"},
+  {"root": "לכד", "form": "c1cs", "he": "אֶלְכְּדָה"},
+  {"root": "לכד", "form": "c1cp", "he": "נִלְכְּדָה"},
+  {"root": "לכד", "form": "nc", "he": "לְכֹד"},
+  {"root": "לכד", "form": "na", "he": "לָכוֹד"},
+  {"root": "לכד", "form": "ams", "he": "לֹכֵד"},
+  {"root": "לכד", "form": "afs", "he": "לֹכֶדֶת"},
+  {"root": "לכד", "form": "afs2", "he": "לֹכְדָה"},
+  {"root": "לכד", "form": "amp", "he": "לֹכְדִים"},
+  {"root": "לכד", "form": "afp", "he": "לֹכְדוֹת"},
+  {"root": "לכד", "form": "bms", "he": "לָכוּד"},
+  {"root": "לכד", "form": "bfs", "he": "לְכוּדָה"},
+  {"root": "לכד", "form": "bmp", "he": "לְכוּדִים"},
+  {"root": "לכד", "form": "bfp", "he": "לְכוּדוֹת"},
+
+  {"root": "שפכ", "form": "p3ms", "he": "שָׁפַךְ"},
+  {"root": "שפכ", "form": "p3fs", "he": "שָׁפְכָה"},
+  {"root": "שפכ", "form": "p2ms", "he": "שָׁפַכְתָּ"},
+  {"root": "שפכ", "form": "p2fs", "he": "שָׁפַכְתְּ"},
+  {"root": "שפכ", "form": "p1cs", "he": "שָׁפַכְתִּי"},
+  {"root": "שפכ", "form": "p3cp", "he": "שָׁפְכוּ"},
+  {"root": "שפכ", "form": "p2mp", "he": "שְׁפַכְתֶּם"},
+  {"root": "שפכ", "form": "p2fp", "he": "שְׁפַכְתֶּן"},
+  {"root": "שפכ", "form": "p1cp", "he": "שָׁפַכְנוּ"},
+  {"root": "שפכ", "form": "i3ms", "he": "יִשְׁפֹּךְ"},
+  {"root": "שפכ", "form": "i3fs", "he": "תִּשְׁפֹּךְ"},
+  {"root": "שפכ", "form": "i2fs", "he": "תִּשְׁפְּכִי"},
+  {"root": "שפכ", "form": "i1cs", "he": "אֶשְׁפֹּךְ"},
+  {"root": "שפכ", "form": "i3mp", "he": "יִשְׁפְּכוּ"},
+  {"root": "שפכ", "form": "i2mp", "he": "תִּשְׁפְּכוּ"},
+  {"root": "שפכ", "form": "i3fp", "he": "תִּשְׁפֹּכְנָה"},
+  {"root": "שפכ", "form": "i1cp", "he": "נִשְׁפֹּךְ"},
+  {"root": "שפכ", "form": "w3ms", "he": "וַיִּשְׁפֹּךְ"},
+  {"root": "שפכ", "form": "w3fs", "he": "וַתִּשְׁפֹּךְ"},
+  {"root": "שפכ", "form": "w2fs", "he": "וַתִּשְׁפְּכִי"},
+  {"root": "שפכ", "form": "w1cs", "he": "וָאֶשְׁפֹּךְ"},
+  {"root": "שפכ", "form": "w3mp", "he": "וַיִּשְׁפְּכוּ"},
+  {"root": "שפכ", "form": "w2mp", "he": "וַתִּשְׁפְּכוּ"},
+  {"root": "שפכ", "form": "w3fp", "he": "וַתִּשְׁפֹּכְנָה"},
+  {"root": "שפכ", "form": "w1cp", "he": "וַנִּשְׁפֹּךְ"},
+  {"root": "שפכ", "form": "m2ms", "he": "שְׁפֹךְ"},
+  {"root": "שפכ", "form": "m2fs", "he": "שִׁפְכִי"},
+  {"root": "שפכ", "form": "m2mp", "he": "שִׁפְכוּ"},
+  {"root": "שפכ", "form": "m2fp", "he": "שְׁפֹכְנָה"},
+  {"root": "שפכ", "form": "c1cs", "he": "אֶשְׁפְּכָה"},
+  {"root": "שפכ", "form": "c1cp", "he": "נִשְׁפְּכָה"},
+  {"root": "שפכ", "form": "nc", "he": "שְׁפֹךְ"},
+  {"root": "שפכ", "form": "na", "he": "שָׁפוֹךְ"},
+  {"root": "שפכ", "form": "ams", "he": "שֹׁפֵךְ"},
+  {"root": "שפכ", "form": "afs", "he": "שֹׁפֶכֶת"},
+  {"root": "שפכ", "form": "afs2", "he": "שֹׁפְכָה"},
+  {"root": "שפכ", "form": "amp", "he": "שֹׁפְכִים"},
+  {"root": "שפכ", "form": "afp", "he": "שֹׁפְכוֹת"},
+  {"root": "שפכ", "form": "bms", "he": "שָׁפוּךְ"},
+  {"root": "שפכ", "form": "bfs", "he": "שְׁפוּכָה"},
+  {"root": "שפכ", "form": "bmp", "he": "שְׁפוּכִים"},
+  {"root": "שפכ", "form": "bfp", "he": "שְׁפוּכוֹת"},
+
+  {"root": "משל", "form": "p3ms", "he": "מָשַׁל"},
+  {"root": "משל", "form": "p3fs", "he": "מָשְׁלָה"},
+  {"root": "משל", "form": "p2ms", "he": "מָשַׁלְתָּ"},
+  {"root": "משל", "form": "p2fs", "he": "מָשַׁלְתְּ"},
+  {"root": "משל", "form": "p1cs", "he": "מָשַׁלְתִּי"},
+  {"root": "משל", "form": "p3cp", "he": "מָשְׁלוּ"},
+  {"root": "משל", "form": "p2mp", "he": "מְשַׁלְתֶּם"},
+  {"root": "משל", "form": "p2fp", "he": "מְשַׁלְתֶּן"},
+  {"root": "משל", "form": "p1cp", "he": "מָשַׁלְנוּ"},
+  {"root": "משל", "form": "i3ms", "he": "יִמְשֹׁל"},
+  {"root": "משל", "form": "i3fs", "he": "תִּמְשֹׁל"},
+  {"root": "משל", "form": "i2fs", "he": "תִּמְשְׁלִי"},
+  {"root": "משל", "form": "i1cs", "he": "אֶמְשֹׁל"},
+  {"root": "משל", "form": "i3mp", "he": "יִמְשְׁלוּ"},
+  {"root": "משל", "form": "i2mp", "he": "תִּמְשְׁלוּ"},
+  {"root": "משל", "form": "i3fp", "he": "תִּמְשֹׁלְנָה"},
+  {"root": "משל", "form": "i1cp", "he": "נִמְשֹׁל"},
+  {"root": "משל", "form": "w3ms", "he": "וַיִּמְשֹׁל"},
+  {"root": "משל", "form": "w3fs", "he": "וַתִּמְשֹׁל"},
+  {"root": "משל", "form": "w2fs", "he": "וַתִּמְשְׁלִי"},
+  {"root": "משל", "form": "w1cs", "he": "וָאֶמְשֹׁל"},
+  {"root": "משל", "form": "w3mp", "he": "וַיִּמְשְׁלוּ"},
+  {"root": "משל", "form": "w2mp", "he": "וַתִּמְשְׁלוּ"},
+  {"root": "משל", "form": "w3fp", "he": "וַתִּמְשֹׁלְנָה"},
+  {"root": "משל", "form": "w1cp", "he": "וַנִּמְשֹׁל"},
+  {"root": "משל", "form": "m2ms", "he": "מְשֹׁל"},
+  {"root": "משל", "form": "m2fs", "he": "מִשְׁלִי"},
+  {"root": "משל", "form": "m2mp", "he": "מִשְׁלוּ"},
+  {"root": "משל", "form": "m2fp", "he": "מְשֹׁלְנָה"},
+  {"root": "משל", "form": "c1cs", "he": "אֶמְשְׁלָה"},
+  {"root": "משל", "form": "c1cp", "he": "נִמְשְׁלָה"},
+  {"root": "משל", "form": "nc", "he": "מְשֹׁל"},
+  {"root": "משל", "form": "na", "he": "מָשׁוֹל"},
+  {"root": "משל", "form": "ams", "he": "מֹשֵׁל"},
+  {"root": "משל", "form": "afs", "he": "מֹשֶׁלֶת"},
+  {"root": "משל", "form": "afs2", "he": "מֹשְׁלָה"},
+  {"root": "משל", "form": "amp", "he": "מֹשְׁלִים"},
+  {"root": "משל", "form": "afp", "he": "מֹשְׁלוֹת"},
+  {"root": "משל", "form": "bms", "he": "מָשׁוּל"},
+  {"root": "משל", "form": "bfs", "he": "מְשׁוּלָה"},
+  {"root": "משל", "form": "bmp", "he": "מְשׁוּלִים"},
+  {"root": "משל", "form": "bfp", "he": "מְשׁוּלוֹת"},
+
+  {"root": "תפשׂ", "form": "p3ms", "he": "תָּפַשׂ"},
+  {"root": "תפשׂ", "form": "p3fs", "he": "תָּפְשָׂה"},
+  {"root": "תפשׂ", "form": "p2ms", "he": "תָּפַשְׂתָּ"},
+  {"root": "תפשׂ", "form": "p2fs", "he": "תָּפַשְׂתְּ"},
+  {"root": "תפשׂ", "form": "p1cs", "he": "תָּפַשְׂתִּי"},
+  {"root": "תפשׂ", "form": "p3cp", "he": "תָּפְשׂוּ"},
+  {"root": "תפשׂ", "form": "p2mp", "he": "תְּפַשְׂתֶּם"},
+  {"root": "תפשׂ", "form": "p2fp", "he": "תְּפַשְׂתֶּן"},
+  {"root": "תפשׂ", "form": "p1cp", "he": "תָּפַשְׂנוּ"},
+  {"root": "תפשׂ", "form": "i3ms", "he": "יִתְפֹּשׂ"},
+  {"root": "תפשׂ", "form": "i3fs", "he": "תִּתְפֹּשׂ"},
+  {"root": "תפשׂ", "form": "i2fs", "he": "תִּתְפְּשִׂי"},
+  {"root": "תפשׂ", "form": "i1cs", "he": "אֶתְפֹּשׂ"},
+  {"root": "תפשׂ", "form": "i3mp", "he": "יִתְפְּשׂוּ"},
+  {"root": "תפשׂ", "form": "i2mp", "he": "תִּתְפְּשׂוּ"},
+  {"root": "תפשׂ", "form": "i3fp", "he": "תִּתְפֹּשְׂנָה"},
+  {"root": "תפשׂ", "form": "i1cp", "he": "נִתְפֹּשׂ"},
+  {"root": "תפשׂ", "form": "w3ms", "he": "וַיִּתְפֹּשׂ"},
+  {"root": "תפשׂ", "form": "w3fs", "he": "וַתִּתְפֹּשׂ"},
+  {"root": "תפשׂ", "form": "w2fs", "he": "וַתִּתְפְּשִׂי"},
+  {"root": "תפשׂ", "form": "w1cs", "he": "וָאֶתְפֹּשׂ"},
+  {"root": "תפשׂ", "form": "w3mp", "he": "וַיִּתְפְּשׂוּ"},
+  {"root": "תפשׂ", "form": "w2mp", "he": "וַתִּתְפְּשׂוּ"},
+  {"root": "תפשׂ", "form": "w3fp", "he": "וַתִּתְפֹּשְׂנָה"},
+  {"root": "תפשׂ", "form": "w1cp", "he": "וַנִּתְפֹּשׂ"},
+  {"root": "תפשׂ", "form": "m2ms", "he": "תְּפֹשׂ"},
+  {"root": "תפשׂ", "form": "m2fs", "he": "תִּפְשִׂי"},
+  {"root": "תפשׂ", "form": "m2mp", "he": "תִּפְשׂוּ"},
+  {"root": "תפשׂ", "form": "m2fp", "he": "תְּפֹשְׂנָה"},
+  {"root": "תפשׂ", "form": "c1cs", "he": "אֶתְפְּשָׂה"},
+  {"root": "תפשׂ", "form": "c1cp", "he": "נִתְפְּשָׂה"},
+  {"root": "תפשׂ", "form": "nc", "he": "תְּפֹשׂ"},
+  {"root": "תפשׂ", "form": "na", "he": "תָּפוֹשׂ"},
+  {"root": "תפשׂ", "form": "ams", "he": "תֹּפֵשׂ"},
+  {"root": "תפשׂ", "form": "afs", "he": "תֹּפֶשֶׂת"},
+  {"root": "תפשׂ", "form": "afs2", "he": "תֹּפְשָׂה"},
+  {"root": "תפשׂ", "form": "amp", "he": "תֹּפְשִׂים"},
+  {"root": "תפשׂ", "form": "afp", "he": "תֹּפְשׂוֹת"},
+  {"root": "תפשׂ", "form": "bms", "he": "תָּפוּשׂ"},
+  {"root": "תפשׂ", "form": "bfs", "he": "תְּפוּשָׂה"},
+  {"root": "תפשׂ", "form": "bmp", "he": "תְּפוּשִׂים"},
+  {"root": "תפשׂ", "form": "bfp", "he": "תְּפוּשׂוֹת"},
+
+  {"root": "גנב", "form": "p3ms", "he": "גָּנַב"},
+  {"root": "גנב", "form": "p3fs", "he": "גָּנְבָה"},
+  {"root": "גנב", "form": "p2ms", "he": "גָּנַבְתָּ"},
+  {"root": "גנב", "form": "p2fs", "he": "גָּנַבְתְּ"},
+  {"root": "גנב", "form": "p1cs", "he": "גָּנַבְתִּי"},
+  {"root": "גנב", "form": "p3cp", "he": "גָּנְבוּ"},
+  {"root": "גנב", "form": "p2mp", "he": "גְּנַבְתֶּם"},
+  {"root": "גנב", "form": "p2fp", "he": "גְּנַבְתֶּן"},
+  {"root": "גנב", "form": "p1cp", "he": "גָּנַבְנוּ"},
+  {"root": "גנב", "form": "i3ms", "he": "יִגְנֹב"},
+  {"root": "גנב", "form": "i3fs", "he": "תִּגְנֹב"},
+  {"root": "גנב", "form": "i2fs", "he": "תִּגְנְבִי"},
+  {"root": "גנב", "form": "i1cs", "he": "אֶגְנֹב"},
+  {"root": "גנב", "form": "i3mp", "he": "יִגְנְבוּ"},
+  {"root": "גנב", "form": "i2mp", "he": "תִּגְנְבוּ"},
+  {"root": "גנב", "form": "i3fp", "he": "תִּגְנֹבְנָה"},
+  {"root": "גנב", "form": "i1cp", "he": "נִגְנֹב"},
+  {"root": "גנב", "form": "w3ms", "he": "וַיִּגְנֹב"},
+  {"root": "גנב", "form": "w3fs", "he": "וַתִּגְנֹב"},
+  {"root": "גנב", "form": "w2fs", "he": "וַתִּגְנְבִי"},
+  {"root": "גנב", "form": "w1cs", "he": "וָאֶגְנֹב"},
+  {"root": "גנב", "form": "w3mp", "he": "וַיִּגְנְבוּ"},
+  {"root": "גנב", "form": "w2mp", "he": "וַתִּגְנְבוּ"},
+  {"root": "גנב", "form": "w3fp", "he": "וַתִּגְנֹבְנָה"},
+  {"root": "גנב", "form": "w1cp", "he": "וַנִּגְנֹב"},
+  {"root": "גנב", "form": "m2ms", "he": "גְּנֹב"},
+  {"root": "גנב", "form": "m2fs", "he": "גִּנְבִי"},
+  {"root": "גנב", "form": "m2mp", "he": "גִּנְבוּ"},
+  {"root": "גנב", "form": "m2fp", "he": "גְּנֹבְנָה"},
+  {"root": "גנב", "form": "c1cs", "he": "אֶגְנְבָה"},
+  {"root": "גנב", "form": "c1cp", "he": "נִגְנְבָה"},
+  {"root": "גנב", "form": "nc", "he": "גְּנֹב"},
+  {"root": "גנב", "form": "na", "he": "גָּנוֹב"},
+  {"root": "גנב", "form": "ams", "he": "גֹּנֵב"},
+  {"root": "גנב", "form": "afs", "he": "גֹּנֶבֶת"},
+  {"root": "גנב", "form": "afs2", "he": "גֹּנְבָה"},
+  {"root": "גנב", "form": "amp", "he": "גֹּנְבִים"},
+  {"root": "גנב", "form": "afp", "he": "גֹּנְבוֹת"},
+  {"root": "גנב", "form": "bms", "he": "גָּנוּב"},
+  {"root": "גנב", "form": "bfs", "he": "גְּנוּבָה"},
+  {"root": "גנב", "form": "bmp", "he": "גְּנוּבִים"},
+  {"root": "גנב", "form": "bfp", "he": "גְּנוּבוֹת"}
+]
+};
+</script>
+<script>
+if(!window.VERBS)document.getElementById('msg').textContent='The verb list has a mistake in it, so the drill can’t start.';
+else{
+// Everything about roots and forms comes from the verb list above. Nothing below depends on a particular root, form or stem.
+const{base:BASE,roots:R}=VERBS,SPELL={},CUE={};
+for(const v of VERBS.verbs){(SPELL[v.root]??={})[v.form]=v.he;if(v.cue)(CUE[v.root]??={})[v.form]=v.cue}
+// how a form is spelled for a root, or undefined if the root doesn't have it
+function spell(id,root){return SPELL[root]?.[id]}
+// conj is the main parse without its person, gender and number; he is the model spelling, used for lists
+const F=VERBS.forms.map(f=>({also:[],...f,conj:f.parse[0].replace(/ [123]?[mfc][sp]$/,''),he:spell(f.id,BASE)||spell(f.id,R.find(q=>spell(f.id,q.id))?.id)})).filter(f=>f.he);
+const GROUPS=[...new Set(F.map(f=>f.group))],MANY=new Set(F.map(f=>f.stem)).size>1;
+const rootOf=id=>R.find(q=>q.id===id);
+const by=Object.fromEntries(F.map(x=>[x.id,x]));
+const $=i=>document.getElementById(i),KEY='qal-drill-v1';
+const PRE=[()=>true,...GROUPS.map(g=>x=>x.group===g)]; // which forms each Settings button covers
+// The Drill tab (iron in the code; the Practice tab is drill, its older name): one level per form. Each level is 2 x the model root, 8 x other roots (all different), then 5 x parse to Hebrew.
+const LV=F.filter(f=>f.level).sort((a,b)=>a.level-b.level).map(f=>f.id);
+let S={roots:R.map(q=>q.id),of:R.length,sel:F.filter(f=>f.start).map(f=>f.id),len:10,rev:0,pts:1,stats:0,match:{down:0,size:5,best:{}},iron:{scale:2,on:false,start:0,lvl:0,lives:3,streak:0,score:0,round:0,rounds:[],log:[],last:null,runs:[]},ans:[],runs:[]};
+// Check stored or loaded data field by field, since a file can be edited or damaged. Null means it isn't drill data.
+function restore(d){
+  if(!d||!Array.isArray(d.ans))return null;
+  const isRoot=q=>!!rootOf(q),num=x=>x!=null&&Number.isFinite(+x)?+x:null,pick=(a,ok,none)=>Array.isArray(a)?[...new Set(a.filter(ok))]:none;
+  const v=d.iron||{},int=(x,lo,hi,none)=>Number.isInteger(x)&&x>=lo&&x<=hi?x:none,lv=x=>int(x,0,LV.length-1,0),big=x=>int(x,0,1e9,0);
+  const sum=q=>({at:num(q.at)||0,start:lv(q.start),end:lv(q.end),score:big(q.score),n:big(q.n),first:big(q.first),done:!!q.done});
+  const rds=a=>(Array.isArray(a)?a:[]).filter(Array.isArray).map(q=>[lv(q[0]),big(q[1])]); // speed rounds: level index, points
+  const log=a=>(Array.isArray(a)?a:[]).filter(q=>q&&Object.hasOwn(by,q.id)&&isRoot(q.root)).map(q=>({id:q.id,root:q.root,rev:+!!q.rev,lvl:lv(q.lvl),tries:int(q.tries,1,9,1),ms:big(q.ms),pts:big(q.pts),quick:int(+q.quick,0,2,0),said:(Array.isArray(q.said)?q.said:[]).map(String)}));
+  // runs scored when the bonus started at 1,000: rescore every stone still on record, and blank older totals
+  if(v.on!=null&&v.scale!==2){
+    const fix=a=>{for(const q of Array.isArray(a)?a:[])if(q?.pts){const b=[100,50,25][q.tries-1]||0,s=Math.floor(q.ms/1000);q.pts=Math.round(q.pts/(b+Math.max(0,1000-100*s))*(b+Math.max(0,100-10*s)))||0}return(a||[]).reduce?.((n,q)=>n+(q?.pts||0),0)||0};
+    v.score=fix(v.log);if(v.last)v.last.score=fix(v.last.log);
+    if(Array.isArray(v.runs))v.runs.forEach((q,i)=>{if(q)q.score=v.last&&i===v.runs.length-1?v.last.score:0}); // the last run is always the newest
+  }
+  const on=!!(v.on??(v.lvl>0||v.lives<3));
+  return{roots:d.of!==R.length&&d.roots?.length===(d.of||11)?R.map(q=>q.id):pick(d.roots,isRoot,S.roots),of:R.length,sel:pick(d.sel,i=>Object.hasOwn(by,i),S.sel),len:int(d.len,0,100,10),rev:+!!d.rev,pts:d.pts===0?0:1,stats:+!!d.stats,
+    match:{down:+!!d.match?.down,size:int(d.match?.size,2,10,5),best:Object.fromEntries(Object.entries(d.match?.best||{}).filter(([,t])=>num(t)>0).slice(-200).map(([k,t])=>[k,+t]))},
+    iron:{scale:2,on,start:lv(v.start),lvl:lv(on?v.lvl:v.start),lives:int(v.lives,1,3,3),streak:big(v.streak),score:big(v.score),round:on&&lv(v.lvl)>0?int(+v.round,0,2,0):0,rounds:rds(v.rounds),log:log(v.log),
+      last:v.last?{...sum(v.last),log:log(v.last.log),rounds:rds(v.last.rounds)}:null,runs:(Array.isArray(v.runs)?v.runs:[]).filter(Boolean).slice(-100).map(sum)},
+    ans:d.ans.filter(r=>r&&Object.hasOwn(by,r.id)&&isRoot(r.root??BASE)&&num(r.ms)!=null).map(r=>({id:r.id,root:r.root??BASE,ok:!!r.ok,ms:+r.ms,rev:+!!r.rev})),
+    runs:(Array.isArray(d.runs)?d.runs:[]).filter(r=>r&&num(r.at)&&num(r.n)).map(r=>({at:+r.at,rev:+!!r.rev,n:+r.n,ok:num(r.ok)||0,med:num(r.med),best:num(r.best)}))};
+}
+try{S=restore(JSON.parse(localStorage.getItem(KEY)))||S}catch(e){}
+const save=()=>{S.ans=S.ans.slice(-3000);S.runs=S.runs.slice(-200);try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const med=a=>{if(!a.length)return null;const b=[...a].sort((x,y)=>x-y),m=b.length>>1;return b.length%2?b[m]:(b[m-1]+b[m])/2};
+const sec=t=>t==null?'–':(t/1000).toFixed(2)+' s';
+const when=t=>new Date(t).toLocaleString([],{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'});
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const H=s=>`<span class="he" lang="he">${s}</span>`;
+// the hint for a verb, with {form} filled in from the same root and {1} with the verb's first letter; Hebrew is wrapped to keep its own direction
+const cue=(id,root)=>(CUE[root]?.[id]||by[id].cue).replace(/\{(\w+)\}/g,(_,k)=>k==='1'?spell(id,root).match(/^.[\u0591-\u05C7]*/)[0].replace(/[\u05B0-\u05BB]/g,''):spell(k,root)||'').replace(/[\u0590-\u05FF]+/g,H);
+// "imperfect 3fs or 2ms": name the conjugation once when both parses share it
+const label=x=>x.parse[0]===x.conj?x.parse.join(' or '):x.conj+' '+x.parse.map(a=>a.replace(x.conj+' ','')).join(' or ');
+const name=x=>x.stem+' '+label(x),brief=x=>MANY?name(x):label(x); // the stem is left out of lists while there is only one
+const shown=r=>spell(r.id,r.root)||by[r.id].he; // the verb in a saved answer
+const count=(n,w)=>n+' '+w+(n===1?'':'s');
+
+const STEMS=[['qal',/\b(qal|cal|kal|q)\b/],...['niphal','piel','pual','hiphil','hophal'].map(w=>[w,new RegExp(`\\b${w}\\b`)]),['hithpael',/\b(hithpael|hitpael)\b/]];
+const NAMES=[['inf',/\b(infinitive|infin|inf)\b/],['ptc',/\b(participle|part|ptc|ptcp|ptcpl)\b/],['imperative',/\b(imperative|imper|impv|imv)\b/],['cohortative',/\b(cohortative|cohort|coh)\b/],['jussive',/\b(jussive|juss)\b/],['imperfect',/\b(imperfect|imperf|impf|yiqtol)\b/],['perfect',/\b(perfect|perf|pf|qatal)\b/],['wayyiqtol',/\b([vw]ay+i[qk]tol|preterite|wci)\b/],['weqatal',/\b[vw]e[qk]atal\b/]];
+// Turn typed text into a parse such as "imperfect 3ms", or list what is missing or unclear. all has more than one entry if several were typed ("3fs or 2ms")
+function read(s){
+  s=s.toLowerCase().replace(/\b(first|second|third)\b/g,w=>({first:1,second:2,third:3})[w]).replace(/([a-z])(\d)/g,'$1 $2').replace(/[^a-z0-9]+/g,' ');
+  const t=q=>q.test(s),lack=[];
+  const stems=STEMS.filter(x=>t(x[1])),stem=stems[0]?.[0];
+  if(stems.length!==1)lack.push('stem');
+  let k=NAMES.filter(x=>t(x[1])).map(x=>x[0]);
+  // "imperfect vav consecutive" is the wayyiqtol; "perfect vav consecutive" is a different form
+  if(t(/\b(vav|waw|consecutive|consec|conversive|converted)\b/))k=k.includes('perfect')?['weqatal']:[...new Set(['wayyiqtol',...k])];
+  if(k.includes('wayyiqtol'))k=k.filter(x=>x!=='imperfect');
+  let conj=k[0];
+  let all=[...s.matchAll(/\b(?:([123])\s*(?:st|nd|rd)?\s*(?:person)?\s*)?(masculine|masc|m|feminine|fem|f|common|com|c)\s*(singular|sing|sg|s|plural|pl|p)\b/g)];
+  if(all.some(q=>q[1]))all=all.filter(q=>q[1]);
+  const m=all[0];
+  const either=(a,b,x,y,what)=>{if(a===b)lack.push(what);else conj=a?x:y};
+  if(!conj)lack.push('conjugation');
+  else if(k.length>1)lack.push('conjugation (I found more than one)');
+  else if(conj==='inf'){either(t(/\b(construct|const|cstr|cs)\b/),t(/\b(absolute|abs)\b/),'infinitive construct','infinitive absolute','kind of infinitive (construct or absolute)');return{stem,lack,parse:conj,all:[conj]}}
+  else if(conj==='ptc'){either(t(/\b(active|act)\b/),t(/\b(passive|pass)\b/),'active participle','passive participle','voice (active or passive)');if(!m)lack.push('gender and number')}
+  else if(!m||!m[1])lack.push('person, gender and number');
+  all=[...new Set(all.map(q=>(q[1]||'')+q[2][0]+q[3][0]))];
+  return{stem,lack,parse:[conj,all.join(' or ')].join(' ').trim(),all:all.map(q=>conj+' '+q)};
+}
+
+// Hebrew answers use the macOS "Hebrew - QWERTY" layout. LAT: plain keys, then Shift (capitals). OPT: Option
+const LAT={q:'ק',w:'ש',e:'ע',r:'ר',t:'ת',y:'ט',u:'ו',i:'י',o:'ו',p:'פ',a:'א',s:'ס',d:'ד',f:'פ',g:'ג',h:'ה',j:'ח',k:'כ',l:'ל',z:'ז',x:'כ',c:'צ',v:'ו',b:'ב',n:'נ',m:'מ','`':'\u05BC',
+  W:'ש\u05C1',E:'\u05B5',T:'ט',Y:'ת',U:'ו\u05BC',O:'ו\u05B9',P:'ף',A:'\u05B8',S:'ש',F:'ף',H:'ח',K:'ך',L:'ל\u05B9',X:'ך',C:'ץ',V:'ב',B:'\u05BC',N:'ן',M:'ם'};
+const OPT={a:'\u05B7',e:'\u05B6',i:'\u05B4',o:'\u05B9',u:'\u05BB',';':'\u05B0',p:'\u05B0',t:'\u05B8',w:'ש\u05C2',s:'ש\u05C1','.':'ו\u05BC','`':'\u05BC',0:'\u05B0',4:'\u05B4',5:'\u05B5',6:'\u05B7',7:'\u05B8',8:'\u05BB',9:'\u05B6','=':'\u05B9'};
+const CODE={Semicolon:';',Period:'.',Backquote:'`',Equal:'='},phys=c=>CODE[c]||(/^(Key|Digit)/.test(c)?c.at(-1).toLowerCase():'');
+// the screen keys: the three letter rows where they sit on the keyboard, the dotted שׁ and שׂ, then a row of points
+const KEYS=[...'qwertyuiopasdfghjklzxcvbnm','⇧w','⌥w','⌥a','⇧a','⌥e','⇧e','⌥i','⌥o','⌥;','⇧b','⇧u','⇧o'].map(k=>[k[0]==='⇧'?LAT[k[1].toUpperCase()]:k[0]==='⌥'?OPT[k[1]]:LAT[k],k]);
+const MED={'ך':'כ','ם':'מ','ן':'נ','ף':'פ','ץ':'צ'};
+// letters and points only, in one fixed order
+const plain=w=>w.normalize('NFD').replace(/\u05C7/g,'\u05B8').replace(/\u05BA/g,'\u05B9').replace(/[^\u05B0-\u05BC\u05C1\u05C2\u05D0-\u05EA]/g,'');
+// the same with ordinary letters in place of final ones
+const medial=w=>plain(w).replace(/[ךםןףץ]/g,c=>MED[c]).replace(/כ\u05B0$/,'כ');
+// spelling for grading: full and short holem or shureq match, and dagesh is not graded
+const norm=w=>medial(w).replace(/ו\u05B9/g,'\u05B9').replace(/ו\u05BC/g,'\u05BB').replace(/\u05BC/g,'');
+const letters=w=>medial(w).replace(/[^\u05C1\u05C2\u05D0-\u05EA]/g,'');
+function same(typed,he){
+  if(!/[\u05C1\u05C2]/.test(plain(typed)))he=plain(he).replace(/[\u05C1\u05C2]/g,''); // ש typed without a dot is accepted; the wrong dot is not
+  if(S.pts)return norm(typed)===norm(he);
+  const p=plain(he),t=letters(typed);
+  return[p,p.replace(/ו\u05B9/g,''),p.replace(/ו?\u05B9/g,'ו')].some(x=>letters(x)===t);
+}
+
+// dealt holds this run's cards in order, answered and upcoming; at is the card in the answer slot
+let st='idle',run=[],dealt=[],at=0,cur=null,t0=0,due=[],last=null,lastR=null,turn=0,iron=false,early=false;
+// Drill tab: the stones finished in this level (kept only once it is cleared or lost), and whether its stats are open
+let lv=[],ironStats=false;
+// Between levels: the round being played (0 none, 1 speed, 2 accuracy), and the speed clock (time banked, and when it last started running)
+const ROUND=['','Speed round','Accuracy round'],TRY=[500,250,100];
+let quick=0,redo=0,over=false,idleAt=0,clk=0,since=0,parked=null;
+// 1 when the answer is typed in Hebrew
+const dir=()=>iron?cur?.rev||0:S.rev;
+// answers given in the current direction
+const mine=()=>S.ans.filter(r=>r.rev===S.rev);
+const good=a=>a.filter(r=>r.ok).map(r=>r.ms);
+// roots switched on that have a form, and forms switched on that some chosen root has
+const having=id=>S.roots.filter(q=>spell(id,q)),ready=()=>F.filter(x=>S.sel.includes(x.id)&&having(x.id).length);
+function pick(){
+  const A=mine(),pool=ready();
+  const k=due.findIndex(id=>pool.includes(by[id])&&by[id].he!==last);
+  if(k>=0)return{...by[due.splice(k,1)[0]],again:true};
+  const all=med(good(A.slice(-60)))||1;
+  const other=pool.filter(x=>x.he!==last);
+  const c=(other.length?other:pool).map(x=>{
+    const r=A.filter(q=>q.id===x.id).slice(-8),miss=r.length?r.filter(q=>!q.ok).length/r.length:0,m=med(good(r));
+    const seen=dealt.filter(q=>q.id===x.id).length;
+    return[x,(1+2*miss+(m?Math.min(2,Math.max(0,m/all-1)):.5))/(1+seen)]});
+  let r=Math.random()*c.reduce((s,q)=>s+q[1],0);
+  for(const[x,w]of c)if((r-=w)<=0)return x;
+  return c[c.length-1][0];
+}
+// a different root each time, favouring those seen least in this run
+function root(id){
+  const h=having(id),o=h.filter(q=>q!==lastR),c=(o.length?o:h).map(q=>[q,dealt.filter(r=>r.root===q).length]),m=Math.min(...c.map(x=>x[1])),k=c.filter(x=>x[1]===m);
+  return lastR=k[Math.random()*k.length|0][0];
+}
+function card(x,q,rev){
+  const c={...x,root:q,rev,he:spell(x.id,q)};
+  if(rev){
+    const a=x.parse.filter(p=>p.startsWith(x.conj));c.ask=a[Math.random()*a.length|0];
+    c.can=F.filter(f=>f.stem===x.stem&&[...f.parse,...f.also].includes(c.ask)).map(f=>spell(f.id,q)).filter(Boolean);
+  }
+  return c;
+}
+function make(){const x=pick();last=x.he;return card(x,root(x.id),S.rev)}
+// what a stone shows: the question, or once it has left the slot, the form with its parse
+function face(c,gone){
+  if(c.html)return c.html;
+  if(gone)return H(c.he)+`<small>${c.ask||label(c)}</small>`;
+  return c.rev?`${H(rootOf(c.root).show)}<small>${rootOf(c.root).gloss}</small><b>${c.stem} ${c.ask}</b>`:H(c.he);
+}
+// d counts stones after the slot; later ones go to the left
+const spot=d=>{const a=Math.abs(d);return a?`translateX(calc(${-Math.sign(d)}*(${.125+.75*a}*var(--w) + ${a*14}px))) scale(.75)`:'translateX(0) scale(1)'};
+// Put every stone near the slot in its place; the CSS transition does the sliding. view is how many stones the player has scrolled back
+let view=0;
+function layout(){
+  const near=dealt.map((c,i)=>[c,i-at+view,i<at]).filter(([,d])=>Math.abs(d)<4),keep=new Set(near.map(([c])=>c.el));
+  document.querySelectorAll('.stone').forEach(e=>keep.has(e)||e.remove());
+  for(const[c,d,gone]of near){
+    if(!c.el?.isConnected){c.el=document.createElement('div');c.el.style.transform=spot(d<0?d-1:d+1);$('deck').append(c.el);c.el.offsetWidth}
+    c.el.className='stone'+(d?'':' now')+(c.ok===false?' bad':'');c.el.innerHTML=face(c,gone);c.el.style.transform=spot(d);
+  }
+  $('deck').className=at?'back':'';
+}
+function look(n){n=Math.max(0,Math.min(at,n));if(n!==view){view=n;layout()}}
+function idle(){turn++;st='idle';idleAt=performance.now();cur=null;field()}
+function hint(t){$('a').value='';$('a').placeholder=t}
+// a stone with plain content in the slot: the idle card or the score
+function rest(html,h){view=0;dealt.length=at=run.length;dealt.push({html});layout();$('word').innerHTML=html;hint(h)}
+// the opening screen of either mode
+function home(){run=[];over=false;if(iron)gate();else rest(H(rootOf(BASE).show),'Press Enter to start');intro();stats()}
+function next(){
+  if(iron?run.length>=dealt.length:S.len&&run.length>=S.len||!ready().length)return iron?cleared():finish();
+  const my=++turn;st='gap';early=false;view=0;at=run.length;$('word').textContent='';
+  if(!iron)while(dealt.length<Math.min(at+4,S.len||Infinity))dealt.push(make());
+  cur=dealt[at];cur.ok=undefined;field();hint(cur.rev?'Type the Hebrew':'Your parse');layout();prog();
+  // the clock starts when the stone has arrived in the answer slot
+  setTimeout(()=>{if(my!==turn)return;t0=performance.now();st='ask';if(iron&&quick===1&&!since)since=t0;$('word').innerHTML=face(cur);if(early)$('f').requestSubmit()},310);
+}
+function prog(){
+  const idle=st==='idle';
+  $('prog').textContent=iron?(idle?S.iron.on?`Level ${S.iron.lvl+1} of ${LV.length}`:'':`${ROUND[quick]||'Level '+(here()+1)}, verb ${at+1} of ${dealt.length}`):idle?`${S.rev?'Parse to Hebrew':'Hebrew to parse'}, ${count(S.roots.length,'root')}, ${count(S.sel.length,'form')}, ${S.len?count(S.len,'verb'):'no limit'}`:`Verb ${at+1}${S.len?' of '+S.len:''}`;
+  $('stop').hidden=idle;$('fromL').hidden=!iron||!idle||S.iron.on;$('end').hidden=!iron||!idle||!S.iron.on;$('again').hidden=!idle||!canRepeat();$('go').textContent=idle?'Start':'Enter';
+}
+function start(again=0){
+  tab(iron?'iron':'drill');
+  if(!iron&&!ready().length)return say(none());
+  if(iron)begin(again);
+  const my=++turn;run=[];dealt=iron?level():[];at=0;due=[];last=null;st='gap';if(!iron)layout();say('');stats();prog();
+  // load the Hebrew font first so the opening verb is timed fairly
+  Promise.race([document.fonts.load('500 80px "Noto Serif Hebrew","Drill Hebrew"','קָ'),new Promise(f=>setTimeout(f,1500))]).catch(()=>{}).then(()=>{if(my===turn)next()});
+}
+function finish(){
+  if(iron)return halt();
+  idle();const again='Press Enter to start again';
+  if(run.length){
+    const ok=run.filter(r=>r.ok),g=good(run),w=ok.find(r=>r.ms===Math.max(...g));
+    S.runs.push({at:Date.now(),rev:S.rev,n:run.length,ok:g.length,med:med(g),best:g.length?Math.min(...g):null});save();
+    rest(`<b>${g.length} of ${run.length} correct</b><small>median ${sec(med(g))}</small>`,again);
+    say(w?`Slowest correct answer: ${H(shown(w))} at ${sec(w.ms)}`:'');
+  }else{rest(H(rootOf(BASE).show),again);say('')}
+  prog();draw();
+}
+// why there is nothing to ask
+const none=()=>!S.roots.length||!S.sel.length?`Choose at least one ${S.roots.length?'form':'root'} in Settings first.`:'None of the chosen roots has the chosen forms. Choose more in Settings.';
+const intro=()=>say(iron?'Each level is 15 stones in one form. A miss costs a life, and five right in a row restores one.':S.rev?'Type the Hebrew form for each root and parse.':'Type the whole parse, such as “qal perfect 3ms”.');
+// --- Drill tab (iron)
+// n picks from a fair shuffle of a, going round again if n is larger
+const some=(a,n)=>{const m=a.slice();for(let i=m.length;i>1;){const j=Math.random()*i--|0;[m[i],m[j]]=[m[j],m[i]]}return Array.from({length:n},(_,i)=>m[i%m.length])};
+const pot=()=>Math.max(0,5000-100*Math.floor((clk+(since?performance.now()-since:0))/1000));
+// a root for each form in ids, spread as evenly as the roots that have the form allow
+function deal(ids,from){
+  const n={},use=k=>n[k]||0,less=(a,b,id)=>use(id+a)-use(id+b)||use(a)-use(b);
+  return ids.map(id=>{const h=from.filter(q=>spell(id,q)),q=some(h,h.length).sort((a,b)=>less(a,b,id))[0];n[q]=use(q)+1;n[id+q]=use(id+q)+1;return q});
+}
+function level(){
+  if(quick){ // five to parse, or two to write, from every level before the next one
+    const ids=some(LV.slice(0,S.iron.lvl),quick===1?5:2),q=deal(ids,R.map(r=>r.id));
+    return ids.map((id,i)=>card(by[id],q[i],quick-1));
+  }
+  const x=by[LV[here()]];
+  const all=R.map(q=>q.id).filter(q=>spell(x.id,q)),model=all.includes(BASE)?BASE:all[0],rest=all.filter(q=>q!==model),others=n=>some(rest.length?rest:all,n);
+  return[...[model,model,...others(8)].map(q=>card(x,q,0)),...others(5).map(q=>card(x,q,1))];
+}
+// the stone shown before a level
+const gate=()=>rest(S.iron.round?`<b>${ROUND[S.iron.round]}</b><small>${S.iron.round===1?'5 verbs to parse':'2 verbs to write in Hebrew'}</small>`:`<b>Level ${S.iron.lvl+1}</b><small>${name(by[LV[S.iron.lvl]])}</small>`,'Press Enter to begin');
+// redo is 1 while the level just cleared is played again. The run's own place doesn't move, so stopping simply returns to it
+const here=()=>S.iron.lvl-redo,tried=l=>own(S.iron.log).filter(x=>x.lvl===l);
+const canRepeat=()=>iron&&S.iron.on&&tried(S.iron.lvl-1).length>0;
+function repeat(){
+  if(st==='idle'){if(over||!canRepeat())$('f').requestSubmit();else if(performance.now()-idleAt>=500)start(1)}
+  else if(!quick){const n=redo;idle();start(n)} // mid-level: from the top
+}
+// Points: by try, plus what is left of the bonus, times the streak multiplier (1x, 2x after five in a row, 3x after ten)
+const bonus=ms=>Math.max(0,100-10*Math.floor(ms/1000)),combo=()=>Math.min(S.iron.streak,lv.length),times=()=>1+Math.min(2,Math.floor(combo()/5));
+const pts=a=>a.reduce((n,q)=>n+q.pts,0),num=n=>n.toLocaleString('en-US'),firsts=a=>a.filter(q=>q.tries===1&&!q.said.length).length;
+const own=a=>a.filter(q=>!q.quick); // stones that belong to a level, not a round between levels
+const spent=()=>(cur?.ms||0)+(st==='ask'?performance.now()-t0:0);
+function begin(again){
+  const v=S.iron;lv=[];ironStats=false;redo=again;quick=redo?0:v.round;if(!redo)v.round=quick===1?2:0; // leaving a round skips it
+  clk=since=0;
+  if(!v.on)Object.assign(v,{on:true,lvl:v.start,lives:3,streak:0,score:0,rounds:[],log:[]});
+  save();tab('iron');
+}
+// add the finished stones to the run; of two goes at the same level, the better one counts
+function bank(){
+  const v=S.iron,old=lv[0]?.quick?[]:tried(here());
+  if(pts(lv)>=pts(old)){v.log=v.log.filter(x=>!old.includes(x)).concat(lv);v.score+=pts(lv)-pts(old)}
+  lv=[];
+}
+// close the run, keep it for review and open its stats
+function endRun(done){
+  const v=S.iron;
+  if(v.log.length){
+    const q={at:Date.now(),start:v.start,end:here(),score:v.score,n:own(v.log).length,first:firsts(own(v.log)),done};
+    v.last={...q,log:v.log,rounds:v.rounds};v.runs=[...v.runs,q].slice(-100);ironStats=true;
+  }
+  redo=0;Object.assign(v,{on:false,lvl:v.start,lives:3,streak:0,score:0,round:0,rounds:[],log:[]});save();
+}
+function cleared(){
+  if(quick){
+    const v=S.iron,q=quick,n=q===1?pot():pts(lv);idle();quick=clk=since=0;
+    if(q===1){v.rounds.push([v.lvl-1,n]);v.score+=n}
+    bank();save();gate();say(`<b>${ROUND[q]}: +${num(n)} points.</b>`);tab('iron');return stats();
+  }
+  const v=S.iron,n=here()+1,got=pts(lv),miss=missed(lv);idle();bank();const total=v.score;
+  if(redo){redo=0;save();gate();say(`<b>Level ${n} again: ${num(got)} points, ${miss}.</b> Your better score counts.`);tab('iron');return stats()}
+  if(n<LV.length){v.lvl=n;v.round=1;clk=since=0;save();gate();say(`<b>Level ${n} cleared: ${num(got)} points, ${miss}.</b> Shift+Enter repeats it.`)}
+  else{endRun(true);rest(`<b>Drill complete</b><small>${num(total)} points</small>`,'Press Enter to go on');over=true;say(`<b>Level ${n} cleared: ${num(got)} points.</b>`)}
+  tab('iron');stats();$('iSc').textContent=num(total);
+}
+// stopping keeps the lives and streak, but the level starts over and its points are lost
+function halt(){const on=st!=='idle',q=quick,again=redo;idle();lv=[];redo=quick=clk=since=0;home();if(on)say(again?`Stopped. Your earlier score for level ${S.iron.lvl} stands.`:q?ROUND[q]+' skipped.':`Stopped. Level ${S.iron.lvl+1} will start from the beginning.`);prog()}
+// score one answer; returns a note for the message
+function tally(ok,ms,txt){
+  const v=S.iron,c=cur;let note='';
+  c.ms=(c.ms||0)+ms;c.said=c.said||[];
+  const stone=n=>lv.push({id:c.id,root:c.root,rev:c.rev,lvl:here(),tries:c.said.length+(ok?1:0),ms:c.ms,pts:n,quick:0,said:c.said});
+  if(quick){ // no lives or streak. A speed stone is repeated until right; an accuracy stone has three tries
+    if(!ok)c.said.push(txt.trim().slice(0,60));
+    c.over=ok||quick===2&&c.said.length>=3;if(!c.over)return'';
+    const n=ok&&quick===2?TRY[c.said.length]:0;
+    lv.push({id:c.id,root:c.root,rev:c.rev,lvl:v.lvl-1,tries:c.said.length+(ok?1:0),ms:c.ms,pts:n,quick,said:c.said});save();return n?`, +${n} points.`:'.';
+  }
+  if(ok){
+    const base=[100,50,25][c.said.length]||0,b=bonus(c.ms),m=times(),n=(base+b)*m;
+    stone(n);v.streak++;note=`, +${num(n)} points${m>1?` (${base+b} × ${m})`:''}.`;
+    if(v.streak%5===0&&v.lives<3){v.lives++;note+=' <b>A life is restored.</b>'}
+  }else{c.said.push(txt.trim().slice(0,60));v.lives--;v.streak=0;if(!v.lives)stone(0)}
+  save();return note;
+}
+function wrong(why){
+  const v=S.iron;
+  if(v.lives>0){st='miss';say(why,true);hint(cur.over?'Press Enter to go on':'Try it again');layout();prog();return stats()}
+  const n=here()+1;bank();const total=v.score;endRun(false);
+  idle();rest(`<b>Out of lives</b><small>Level ${n}, ${num(total)} points</small>`,'Press Enter to go on');over=true;say(why,true);tab('iron');stats();$('iLf').textContent='♡\uFE0E'.repeat(3);$('iSc').textContent=num(total);
+}
+const missed=a=>{const n=a.length-firsts(a);return n?count(n,'stone')+' missed':'no misses'};
+function tick(){$('iBn').textContent=num([bonus(spent()),pot(),TRY[Math.min(2,cur?.said?.length||0)]][quick||S.iron.round])}
+// --- Matching: a square board of verbs and their parses, chosen from Practice's roots and forms. An odd board leaves its middle square empty
+const blank=()=>({on:false,key:'',tiles:[],a:null,b:null,miss:0,ms:0,since:0}),pairs=()=>S.match.size**2>>1;
+let mt=blank();
+const kin=x=>F.find(f=>f.stem===x.stem&&f.parse.some(a=>x.parse.includes(a))).id; // forms that share a parse can be matched either way
+const gone=()=>mt.ms+(mt.since?performance.now()-mt.since:0),left=()=>mt.tiles.filter(t=>t&&!t.done).length/2;
+const bestKey=()=>[S.match.down+(S.match.size===5?'':'x'+S.match.size),...F.map(x=>x.id).filter(i=>S.sel.includes(i))].join(' ');
+function hold(){mt.ms=gone();mt.since=0}
+function wake(){if(mt.on&&!mt.since)mt.since=performance.now();paint()}
+function newBoard(){
+  const p=pairs(),f=some(ready(),p),q=deal(f.map(x=>x.id),S.roots);
+  const t=f.flatMap((x,i)=>{const h=spell(x.id,q[i]);return[{k:kin(x),he:1,html:H(h),n:Math.max(4,h.replace(/[^\u05D0-\u05EA]/g,'').length)},{k:kin(x),he:0,n:1,html:x.parse.every(a=>a.startsWith(x.conj+' '))?brief(x):(MANY?x.stem+' ':'')+x.parse[0]}]});
+  const m=some(t,2*p);if(S.match.size%2)m.splice(p,0,null);mt={...blank(),tiles:m};
+}
+function beginMatch(){
+  if(!ready().length){$('gS').textContent=none();return}
+  newBoard();mt.on=true;mt.key=bestKey(); // the settings may change before the board is finished
+  $('gS').textContent='';wake();$('grid').querySelector('button').focus({preventScroll:true});
+}
+function tap(t){
+  if(!mt.on||t.done)return;
+  if(mt.b)mt.a=mt.b=null; // a new click clears the last miss
+  const down=S.match.down;
+  if(t===mt.a){if(!down)mt.a=null}
+  else if(!mt.a||!down&&t.he===mt.a.he)mt.a=t;
+  else if(t.he!==mt.a.he&&t.k===mt.a.k){t.done=mt.a.done=true;mt.a=null;if(!left())won()}
+  else{mt.miss++;mt.b=t;setTimeout(()=>{if(mt.b===t){mt.a=mt.b=null;paint()}},down?1100:600)}
+  paint();
+  if(t.done){ // a cleared stone can't hold the keyboard's place, so move to the nearest one left
+    const n=S.match.size,i=mt.tiles.indexOf(t),far=b=>Math.abs((b.dataset.i/n|0)-(i/n|0))+Math.abs(b.dataset.i%n-i%n);
+    ([...$('grid').querySelectorAll('button:enabled')].sort((a,b)=>far(a)-far(b))[0]||$('gGo')).focus({preventScroll:true});
+  }
+}
+function won(){
+  hold();mt.on=false;const k=mt.key,old=S.match.best[k],ms=Math.round(mt.ms),first=!old||ms<old;
+  if(first){S.match.best[k]=ms;save()}
+  $('gS').textContent=`All ${pairs()} pairs in ${sec(ms)}, ${mt.miss===1?'1 miss':mt.miss+' misses'}.${first?old?' A new best time.':'':` Best: ${sec(old)}.`}`;
+}
+function paint(){
+  const n=S.match.size,g=$('grid'),p=pairs();
+  if(g.children.length!==n*n)g.innerHTML=Array.from({length:n*n},(_,i)=>n%2&&i===p?'<span></span>':`<button type="button" data-i="${i}"></button>`).join('');
+  g.style.setProperty('--n',n);g.className=n>6?'many':'';
+  for(const b of g.querySelectorAll('button')){
+    const t=mt.tiles[b.dataset.i];
+    const shown=t&&(mt.on||t.done)&&(!S.match.down||t===mt.a||t===mt.b),bad=mt.b&&(t===mt.a||t===mt.b);
+    b.className=(shown||t?.done?'':'shut')+(t&&t===mt.a&&!bad?' on':'')+(bad?' bad':'')+(t?.done?' done':'');b.disabled=!!t?.done||!mt.on;
+    b.innerHTML=shown?t.html:'';b.style.setProperty('--l',t?.n||1);
+    if(mt.on&&!shown&&!t.done)b.setAttribute('aria-label','Hidden stone');else b.removeAttribute('aria-label');
+  }
+  $('gP').textContent=`${mt.tiles.length?p-left():0} of ${p}`;$('gM').textContent=mt.miss;$('gN').value=n;$('gGo').hidden=mt.on;$('gGo').textContent=mt.tiles.length?'Play again':'Start';
+  const best=S.match.best[mt.on?mt.key:bestKey()];$('gB').textContent=best?sec(best):'–';
+  document.querySelectorAll('#gF button').forEach(b=>b.setAttribute('aria-pressed',+b.value===S.match.down));showClock();
+}
+function showClock(){$('gT').textContent=(gone()/1000).toFixed(0)+' s'}
+$('grid').onclick=e=>{const b=e.target.closest('button');if(b)tap(mt.tiles[b.dataset.i])};
+$('gGo').onclick=beginMatch;
+$('grid').onkeydown=e=>{ // arrow keys move to the next stone still on the board
+  const d={ArrowLeft:-1,ArrowRight:1,ArrowUp:-S.match.size,ArrowDown:S.match.size}[e.key],all=[...$('grid').children],n=S.match.size;if(!d)return;e.preventDefault();
+  let i=all.indexOf(e.target.closest('button')),row=i/n|0;
+  while((i+=d)>=0&&i<n*n&&(Math.abs(d)===n||(i/n|0)===row))if(all[i].disabled===false)return all[i].focus();
+};
+const reset=()=>{save();mt=blank();$('gS').textContent='';paint()};
+$('gF').onclick=e=>{const b=e.target.closest('button');if(b){S.match.down=+b.value;reset()}};
+$('gN').innerHTML=Array.from({length:9},(_,i)=>`<option value="${i+2}">${i+2} × ${i+2}</option>`).join('');
+$('gN').onchange=e=>{S.match.size=+e.target.value;reset()};
+setInterval(()=>{if(now==='match'&&mt.on)showClock();if(iron&&(st==='ask'||since))tick()},200);
+function board(){
+  const v=S.iron;
+  $('iLf').textContent='♥\uFE0E'.repeat(v.lives)+'♡\uFE0E'.repeat(3-v.lives);$('iLf').setAttribute('aria-label',`${v.lives} of 3`);
+  $('iSt').textContent=v.streak+(quick?'':` (×${times()})`);$('iSc').textContent=num(v.score+Math.max(0,pts(lv)-(redo?pts(tried(here())):0)));tick();
+}
+// the stats page: the run in progress, or else the last one
+function review(){
+  const v=S.iron,q=v.on&&v.log.length?{score:v.score,log:v.log,rounds:v.rounds}:v.last,all=q?.log||[],a=own(all),fast=new Map(q?.rounds),neat=l=>all.filter(x=>x.quick===2&&x.lvl===l);
+  let run=0,long=0;for(const x of a)long=Math.max(long,run=x.said.length?(x.pts?1:0):run+1);
+  $('vTitle').textContent=!a.length?'No runs to review yet':v.on&&q!==v.last?'This run so far':'Last run';
+  $('vFig').innerHTML=[['Score',num(q?.score||0)],['Right first try',`${firsts(a)} of ${a.length}`],['Longest streak',long],['Median time',sec(med(a.filter(x=>x.pts).map(x=>x.ms)))],['Best score',num(Math.max(0,...v.runs.map(x=>x.score)))]].map(([k,x])=>`<div><dt>${k}</dt><dd>${x}</dd></div>`).join('');
+  $('vAll').hidden=$('vFig').hidden=!a.length;$('vPast').hidden=!v.runs.length;
+  const by2=[...new Set(a.map(x=>x.lvl))].map(l=>[l,a.filter(x=>x.lvl===l)]),top=Math.max(1,...by2.map(x=>pts(x[1])));
+  $('vLv').innerHTML=by2.map(([l,w])=>{const f=by[LV[l]];
+    return`<li>${H(f.he)}<div>Level ${l+1}, ${brief(f)}<small>${missed(w)}, median ${sec(med(w.map(x=>x.ms)))}${fast.has(l)?`<br>Speed round +${num(fast.get(l))}`:''}${neat(l).length?`<br>Accuracy round +${num(pts(neat(l)))}`:''}</small><div class="bar" style="width:${pts(w)/top*100}%"></div></div><span class="t">${num(pts(w))}</span></li>`}).join('');
+  const bad=all.filter(x=>x.said.length);
+  $('vMiss').innerHTML=bad.length?bad.map(x=>`<li class="no">${H(shown(x))}<div>${brief(by[x.id])}<small>You typed ${x.said.map(t=>x.rev?H(esc(t)):`“${esc(t)}”`).join(', then ')}</small></div><span class="t">${x.pts?num(x.pts):['Lost','Speed','0'][x.quick||0]}</span></li>`).join(''):'<li style="display:block">No misses in this run.</li>';
+  $('vRuns').tBodies[0].innerHTML=[...v.runs].reverse().slice(0,12).map(x=>`<tr><td>${x.at?when(x.at):'Earlier'}</td><td>${x.start+1} to ${x.end+1}</td><td>${x.first} of ${x.n}</td><td>${x.score?num(x.score):'–'}</td></tr>`).join('');
+}
+$('from').innerHTML=LV.map((id,i)=>`<option value="${i}">${i+1}. ${brief(by[id])}</option>`).join('');
+$('from').onchange=e=>{const v=S.iron;v.start=v.lvl=+e.target.value;save();home();$('a').focus()};
+$('again').onclick=()=>{repeat();$('a').focus()};
+$('end').onclick=()=>{endRun(false);run=[];gate();say('Run ended.');tab('iron');stats();$('a').focus()};
+function say(h,bad){$('msg').innerHTML=h;$('msg').className=bad?'bad':'';$('keys').hidden=!dir()||!!bad}
+$('f').addEventListener('submit',e=>{
+  e.preventDefault();const now=performance.now();$('a').focus();
+  if(st==='idle'){
+    if(now-idleAt<500)return; // a second tap of Enter at the end of a run must not start another
+    if(over){home();return prog()} // from the final score back to the starting stone
+    return start();
+  }
+  if(st==='miss')return resume();
+  if(st!=='ask'){early=!!$('a').value;return}
+  const txt=$('a').value;
+  if(view&&!txt)return look(0);
+  if(cur.rev)return hebrew(txt,now);
+  const r=read(txt);
+  if(r.lack.length)return say(`I couldn’t read the ${r.lack.join(' or the ')}. The clock is still running.`);
+  // right if each parse given fits a form that this root spells the same way
+  const ok=r.all.every(q=>F.some(f=>f.stem===r.stem&&(f.id===cur.id||spell(f.id,cur.root)===cur.he)&&[...f.parse,...f.also].includes(q)));
+  const rec=keep(ok,now,txt);
+  if(ok){const o=cur.parse.includes(r.all[0])?cur.parse.filter(p=>!r.all.includes(p)):[];
+    say(`<b>Correct</b> ${H(cur.he)} in ${sec(rec.ms)}${rec.note}${o.length?`${iron?'':'.'} It can also be ${o[0]}.`:''}`);stats();next()}
+  else miss(`<b>${r.stem} ${r.parse}</b> is incorrect. It’s <b class="ok">${name(cur)}</b>.<br>${cue(cur.id,cur.root)}`);
+});
+function keep(ok,now,txt){
+  cur.ok=ok;
+  const rec={id:cur.id,root:cur.root,ok,ms:Math.round(now-t0),rev:S.rev};
+  if(iron){rec.note=tally(ok,rec.ms,txt);if(ok||cur.over)run.push(rec);return rec} // levels repeat one form, so they stay out of Practice's times
+  S.ans.push({...rec});save();rec.note='';run.push({...rec,ask:cur.ask,said:txt.trim().slice(0,60)});
+  return rec;
+}
+function miss(why){
+  if(iron)return wrong(why);
+  due.push(cur.id);st='miss';say(why,true);
+  hint('Press Enter to go on');layout();prog();stats();
+}
+function hebrew(txt,now){
+  if(!letters(txt))return say('Type the Hebrew form. The clock is still running.');
+  if(S.pts&&medial(txt).replace(/\u05BC/g,'')===letters(txt))return say('Add the vowel points. The clock is still running.');
+  const hit=cur.can.find(h=>same(txt,h)),rec=keep(!!hit,now,txt);
+  if(hit){
+    say(`<b>Correct</b> ${H(hit)} in ${sec(rec.ms)}${rec.note}${S.pts&&medial(txt).replace(/\u05C1/g,'')!==medial(hit).replace(/\u05C1/g,'')?(iron?'':'.')+' Compare your dagesh and spelling with this one.':''}`);stats();return next();
+  }
+  const was=S.pts&&F.find(f=>spell(f.id,cur.root)&&same(txt,spell(f.id,cur.root)));
+  const hide=iron&&quick===2&&!cur.over;
+  miss(`<b class="big">${H(esc(txt.trim().slice(0,60)))}</b> is incorrect. ${hide?`Try ${cur.said.length+1} of 3.`:`It’s <b class="big ok">${H(cur.he)}</b>.`}${same(plain(txt).replace(/[\u05C1\u05C2]/g,''),cur.he)?'<br>Check the dot on the ש.':''}${was?`<br>You wrote the ${name(was)}.`:''}<br>${cue(cur.id,cur.root)}`);
+}
+// typing after a miss or a pause goes straight on
+const resume=()=>{say('');next()};
+$('a').addEventListener('input',()=>{
+  look(0);
+  if(st==='miss'){const v=$('a').value;resume();if(st==='idle')return;$('a').value=v;$('a').setSelectionRange(v.length,v.length)}
+  if(dir()){ // turn Latin keys into Hebrew, keeping the caret in place
+    // letters become their Hebrew key; anything else that isn't Hebrew (an accent left by Option, a space) is dropped, a letter joined to its point is separated, and a doubled point is one point
+    const a=$('a'),heb=t=>t.replace(/[\u00C0-\u024F\uFB1D-\uFB4F]/g,c=>c<'\u0590'?c.normalize('NFD')[0]:c.normalize('NFD')).replace(/[A-Za-z`]/g,c=>LAT[c]||LAT[c.toLowerCase()]).replace(/[^\u0590-\u05FF]/g,'').replace(/([\u05B0-\u05BC])\1+/g,'$1'),at=heb(a.value.slice(0,a.selectionStart)).length,v=heb(a.value);
+    if(v!==a.value){a.value=v;a.setSelectionRange(at,at)}
+  }});
+// Scroll back through answered stones: drag or swipe, a sideways wheel, a click on a stone, or the arrow keys. Typing returns to the current one
+let drag=null,roll=0;
+$('deck').onmousedown=e=>e.preventDefault(); // keep the cursor in the answer box
+$('deck').onpointerdown=e=>{drag={x:e.clientX,view,on:e.target.closest('.stone'),moved:false};$('deck').setPointerCapture(e.pointerId)};
+$('deck').onpointermove=e=>{
+  if(!drag)return;const dx=drag.x-e.clientX;if(Math.abs(dx)>6)drag.moved=true;
+  if(drag.moved)look(drag.view+Math.round(dx/($('slot').offsetWidth*.6)));
+};
+$('deck').onpointerup=()=>{if(drag&&!drag.moved&&drag.on){const i=dealt.findIndex(c=>c.el===drag.on);if(i>=0&&i<=at)look(at-i)}drag=null};
+$('deck').onpointercancel=()=>drag=null;
+$('deck').addEventListener('wheel',e=>{
+  // a plain wheel scrolls the stones only when the page itself has nowhere to scroll
+  const side=Math.abs(e.deltaX)>Math.abs(e.deltaY),d=side?e.deltaX:document.documentElement.scrollHeight<=innerHeight?-e.deltaY:0;
+  if(!d||!at)return;e.preventDefault();roll+=d;
+  if(Math.abs(roll)>=80){look(view+Math.sign(roll));roll=0}
+},{passive:false});
+$('stop').onclick=()=>{finish();$('a').focus()};
+$('stats').onpointerdown=e=>e.preventDefault(); // keep the cursor in the answer box
+$('stats').onclick=()=>{if(iron)ironStats=!ironStats;else{S.stats=+!S.stats;save()}tab(now)};
+$('keys').innerHTML=KEYS.map(([h,k],i)=>`<button type="button" tabindex="-1" value="${h}"${{10:' style="grid-column-start:2"',19:' style="grid-column-start:3"',28:' style="grid-column-start:1"'}[i]||''}>${H(/^[\u05B0-\u05BC]/.test(h)?'<span class="pt">\u25CC'+h+'</span>':h)}<small>${k}</small></button>`).join('');
+$('keys').onpointerdown=e=>e.preventDefault(); // keep the cursor in the answer box
+$('keys').onclick=e=>{const b=e.target.closest('button');if(b)put(b.value)};
+// put text into the answer box as if it had been typed
+function put(t){const a=$('a');if(st==='idle')return;look(0);if(st==='miss')resume();if(st==='idle')return;a.setRangeText(t,a.selectionStart,a.selectionEnd,'end');a.focus()}
+addEventListener('keydown',e=>{
+  if(!e.key)return;
+  if(playing()&&!e.ctrlKey&&!e.metaKey){
+    const he=/[\u0590-\u05FF]/.test(e.key),k=phys(e.code||'');
+    if(dir()&&e.altKey&&!he&&OPT[k]){e.preventDefault();return put(OPT[k])} // Option on an English layout; a Hebrew one types the point itself
+    if(!dir()&&!e.altKey&&he&&/[a-z]/.test(k)){e.preventDefault();return put(k)} // a parse typed with the Hebrew layout still on
+  }
+  if(now==='match'&&!mt.on&&e.key==='Enter'&&!e.repeat&&!e.target.closest('button,select')){e.preventDefault();return beginMatch()}
+  if(e.key==='Enter'&&e.repeat)return e.preventDefault(); // holding Enter must not skip a correction
+  if(e.key==='Enter'&&e.shiftKey&&now==='iron'){e.preventDefault();$('a').focus();return repeat()}
+  if(e.key==='Escape'&&st!=='idle'&&playing())$('stop').click();
+  else if(playing()&&(e.key==='ArrowRight'||e.key==='ArrowLeft')&&!$('a').value&&!e.target.closest('button,select')){e.preventDefault();look(view+(e.key==='ArrowRight'?1:-1))}
+  else if(playing()&&!e.target.closest('button,input,select')&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&(e.key==='Enter'||e.key.length===1)){
+    // the answer box lost focus: send the key there
+    $('a').focus();if(e.key==='Enter'){e.preventDefault();$('f').requestSubmit()}
+  }
+});
+// leaving the page would spoil the time, so that verb is dropped and replaced
+const clearNext=()=>{for(const c of dealt.splice(run.length))if(c.again)due.push(c.id);layout()};
+const pause=()=>{if(since){clk+=performance.now()-since;since=0}if(st!=='ask'&&st!=='gap')return;turn++;if(iron&&cur)cur.ms=Math.round(spent());st='miss';if(!iron){cur=null;clearNext()}$('word').textContent='';hint('Press Enter to go on');say(iron?'Paused. Press Enter to go on.':'Paused. That verb wasn’t counted. Press Enter to go on.')};
+document.addEventListener('visibilitychange',()=>{if(document.hidden){pause();hold()}else if(now==='match')wake()});
+let now='drill';
+function tab(n){
+  const away=n==='set'||n==='match'; // Practice or the Drill waits meanwhile
+  if(n==='match')wake();else hold();
+  if(away){pause();if(st==='miss'&&!iron)clearNext()}
+  else if(iron!==(n==='iron')){ // changing mode ends whatever was running
+    pause();
+    if(iron&&st!=='idle')parked={run,dealt,at,cur};else if(st!=='idle')finish(); // a level waits; a practice run ends
+    iron=!iron;ironStats=false;turn++;st='idle';cur=null;dealt=[]; // a fresh list, so the waiting level keeps its own
+    if(iron&&parked){({run,dealt,at,cur}=parked);parked=null;view=0;st='miss';layout();$('word').textContent='';hint('Press Enter to go on');say('Paused. Press Enter to go on.');stats()}
+    else home();
+  }
+  if(now!==n)scrollTo(0,0);now=n;
+  $('ask').hidden=away;$('game').hidden=n!=='match';$('p-drill').hidden=n!=='drill'||!S.stats;$('p-set').hidden=n!=='set';
+  const open=iron?ironStats:!!S.stats;if(open&&iron)review();
+  $('p-iron').hidden=n!=='iron'||!open;$('score').hidden=iron;$('life').hidden=!iron;$('from').value=S.iron.start;
+  $('stats').textContent=open?'Hide stats':'View stats';$('stats').setAttribute('aria-expanded',open);$('stats').setAttribute('aria-controls',iron?'p-iron':'p-drill');
+  for(const i of TABS){const on=i===n;$('t-'+i).setAttribute('aria-selected',on);$('t-'+i).tabIndex=on?0:-1}
+  field();prog();
+}
+const TABS=['drill','iron','match','set'],playing=()=>now==='drill'||now==='iron';
+for(const i of TABS)$('t-'+i).onclick=()=>{tab(i);if(playing())$('a').focus()};
+$('tabs').onkeydown=e=>{const d={ArrowLeft:3,ArrowRight:1}[e.key];if(!d)return;const n=TABS[(TABS.indexOf(now)+d)%4];tab(n);$('t-'+n).focus()};
+
+function stats(){
+  if(iron)return board();
+  const g=good(run);$('sOk').textContent=g.length;$('sNo').textContent=run.length-g.length;$('sMed').textContent=sec(med(g));
+  const top=Math.max(1,...run.map(r=>r.ms));
+  $('log').innerHTML=[...run].reverse().slice(0,100).map(r=>`<li class="${r.ok?'':'no'}">${H(shown(r))}<div>${r.ok?by[r.id].stem+' '+(r.ask||label(by[r.id])):`Incorrect: you typed “${r.rev?H(esc(r.said)):esc(r.said)}”`}<div class="bar" style="width:${r.ms/top*100}%"></div></div><span class="t">${sec(r.ms)}</span></li>`).join('');
+}
+function rank(rows){ // [Hebrew, name, answers] rows, slowest first
+  const a=rows.filter(x=>x[2].length).map(([h,n,q])=>({h,n,k:q.filter(z=>z.ok).length,of:q.length,m:med(good(q).slice(-10))})).sort((x,y)=>(y.m??1e9)-(x.m??1e9)),top=Math.max(1,...a.map(x=>x.m||0));
+  return a.map(x=>`<li>${H(x.h)}<div>${x.n}<div class="bar" style="width:${(x.m||0)/top*100}%"></div></div><div class="t">${sec(x.m)}<small>${x.k} of ${x.of}</small></div></li>`).join('');
+}
+function draw(){
+  stats();
+  const A=mine(),runs=S.runs.filter(r=>r.rev===S.rev);
+  $('all').hidden=!A.length;
+  $('byF').innerHTML=rank(F.map(x=>[x.he,brief(x),A.filter(r=>r.id===x.id)]));
+  $('byR').innerHTML=rank(R.map(q=>[q.show,q.gloss,A.filter(r=>r.root===q.id)]));
+  $('runs').hidden=!runs.length;
+  $('runs').tBodies[0].innerHTML=[...runs].reverse().slice(0,12).map(r=>`<tr><td>${when(r.at)}</td><td>${r.ok} of ${r.n}</td><td>${sec(r.med)}</td><td>${sec(r.best)}</td></tr>`).join('');
+}
+function roots(){
+  $('roots').innerHTML=`<button type="button" id="r-all" value="all" aria-pressed="${S.roots.length===R.length}">All roots</button>`+R.map(q=>`<button type="button" id="r-${q.id}" value="${q.id}" aria-pressed="${S.roots.includes(q.id)}">${H(q.show)}<small>${q.gloss}</small></button>`).join('');
+}
+function field(){
+  const v=dir();$('ask').className=v?'rev':'';$('a').className=v?'heb':'';$('a').setAttribute('aria-label',v?'Your Hebrew form':'Your parse');
+  $('keys').hidden=!v||$('msg').className==='bad';
+  // on touch screens the keys below the box replace the phone's own keyboard
+  $('a').inputMode=v&&matchMedia('(pointer:coarse)').matches?'none':'text';
+}
+function showLen(from){for(const i of['lenR','lenN'])if($(i)!==from)$(i).value=S.len;$('lenT').textContent=S.len?S.len===1?'verb':'verbs':'no limit'}
+function marks(){
+  showLen();
+  document.querySelectorAll('#forms input').forEach(c=>c.checked=S.sel.includes(c.value));
+  document.querySelectorAll('#pre button,#forms h3 button').forEach(b=>b.setAttribute('aria-pressed',F.filter(PRE[+b.value]).every(x=>S.sel.includes(x.id))));
+  for(const[i,k]of[['dir','rev'],['pts','pts']])document.querySelectorAll('#'+i+' button').forEach(b=>b.setAttribute('aria-pressed',+b.value===S[k]));
+  field();
+}
+$('forms').innerHTML=GROUPS.map((g,i)=>`<div><h3><button type="button" value="${i+1}">${g}</button></h3>`+F.filter(x=>x.group===g).map(x=>`<label><input type="checkbox" id="c-${x.id}" value="${x.id}"><span>${x.chip?x.chip.replace(/[\u0590-\u05FF]+/g,H):x.parse.filter(a=>a.startsWith(x.conj+' ')).map(a=>a.slice(x.conj.length+1)).join(' or ')||x.conj}</span></label>`).join('')+'</div>').join('');
+$('p-set').addEventListener('click',e=>{const b=e.target.closest('#pre button,#forms h3 button');if(!b)return;
+  const ids=F.filter(PRE[+b.value]).map(x=>x.id),on=ids.every(i=>S.sel.includes(i));
+  S.sel=on?S.sel.filter(i=>!ids.includes(i)):[...new Set([...S.sel,...ids])];save();marks()});
+$('roots').onclick=e=>{const b=e.target.closest('button');if(!b)return;const v=b.value;
+  S.roots=v==='all'?(S.roots.length===R.length?[]:R.map(q=>q.id)):S.roots.includes(v)?S.roots.filter(q=>q!==v):[...S.roots,v];save();roots();$(b.id).focus()};
+$('dir').onclick=e=>{if(e.target.tagName!=='BUTTON'||+e.target.value===S.rev)return;if(!iron&&st!=='idle')finish();S.rev=+e.target.value;if(!iron)home();save();marks();prog();draw()};
+$('pts').onclick=e=>{if(e.target.tagName!=='BUTTON')return;S.pts=+e.target.value;save();marks()};
+// practice length: the slider and the box follow each other; the box is only tidied once the player leaves it
+$('len').oninput=e=>{if(e.target.value==='')return;S.len=Math.max(0,Math.min(100,Math.round(+e.target.value)));save();showLen(e.target)};
+$('lenN').onchange=()=>showLen();
+$('forms').onchange=e=>{S.sel=e.target.checked?[...S.sel,e.target.value]:S.sel.filter(i=>i!==e.target.value);save();marks()};
+// Progress file
+let files=null,loaded=null;
+if(window.claude)window.claude.use?.('downloads').then(d=>files=d).catch(()=>{});
+else files={save({filename,data}){ // a copy opened outside claude.ai saves the ordinary way
+  const a=Object.assign(document.createElement('a'),{href:URL.createObjectURL(new Blob([data],{type:'text/plain'})),download:filename});
+  document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),6e4);
+}};
+const drilled=s=>s.iron.on||s.iron.runs.length>0,timed=s=>Object.keys(s.match.best).length>0,played=s=>s.ans.length||s.runs.length||drilled(s)||timed(s);
+const holds=s=>[count(s.ans.length,'answer'),count(s.runs.length,'run'),drilled(s)&&'Drill progress',timed(s)&&'matching times'].filter(Boolean).join(', ').replace(/, ([^,]*)$/,' and $1');
+const io=(t,ask)=>{$('io').textContent=t;$('sure').hidden=!ask};
+$('saveF').onclick=async()=>{
+  if(!files)return io('Saving isn’t available in this view. Open this page in claude.ai, wait a moment and try again.');
+  const d=new Date(),day=[d.getFullYear(),d.getMonth()+1,d.getDate()].map(n=>String(n).padStart(2,'0')).join('-');
+  try{await files.save({filename:`qal-drill-${day}.txt`,data:JSON.stringify({app:'qal-drill',saved:d.toISOString(),...S})});io(`Saved ${count(S.ans.length,'answer')} and ${count(S.runs.length,'run')}.`)}
+  catch(e){io(e?.code==='declined'?'Nothing was saved.':'The file couldn’t be saved. Please try again.')}
+};
+$('loadF').onclick=()=>$('pickF').click();
+$('pickF').onchange=async e=>{
+  const f=e.target.files[0];e.target.value='';if(!f)return;
+  try{loaded=restore(JSON.parse(await f.text()))}catch(x){loaded=null}
+  if(!loaded)return io('That isn’t a progress file from this page. Nothing was changed.');
+  if(!played(S))return useFile();
+  io(`This file has ${holds(loaded)}. Loading it replaces the ${holds(S)} here.`,true);
+};
+// forget the level in progress
+function drop(){lv=[];parked=null;redo=quick=clk=since=0}
+function useFile(){
+  S=loaded;loaded=null;run=[];finish();drop();mt=blank();save();roots();marks();intro();prog();
+  io(`Loaded ${holds(S)}.`);
+}
+$('yesF').onclick=useFile;$('noF').onclick=()=>{loaded=null;io('Nothing was changed.')};
+let arm=0;$('wipe').onclick=()=>{if(!arm){arm=setTimeout(()=>{arm=0;$('wipe').textContent='Clear all results'},4000);$('wipe').textContent='Press again to clear everything';return}
+  clearTimeout(arm);arm=0;$('wipe').textContent='Clear all results';S.ans=[];S.runs=[];run=[];save();finish()};
+// The page is open twice: take up what the other window saved, so that neither overwrites the other's results
+addEventListener('storage',e=>{
+  if(e.key!==KEY||!e.newValue)return;let d=null;try{d=restore(JSON.parse(e.newValue))}catch(x){}if(!d)return;
+  const old=S,same=k=>JSON.stringify(old[k])===JSON.stringify(d[k]);S=d;
+  if(!same('iron')){drop();if(iron){idle();home()}}
+  if(!iron&&!same('rev')){run=[];idle();home()}
+  if(old.match.size!==S.match.size||old.match.down!==S.match.down)mt=blank();
+  roots();marks();draw();paint();prog();
+});
+home();draw();roots();marks();tab('drill');$('a').focus({preventScroll:true});
+}
+</script></body></html>
