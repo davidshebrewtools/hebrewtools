@@ -1,6 +1,6 @@
 # David's Hebrew Tools
 
-##About
+## About
 
 Shalome! My name is David, the human behind this AI-developed project. I'm a graduate student focusing on the Hebrew Bible and needed a way to practice Hebrew verbs, so I led the development of these tools.
 
