@@ -1,7 +1,8 @@
 <!DOCTYPE html>
 <html lang="en" data-look="dark"><head><meta charset="utf-8">
+<!-- Hebrew Parsing Practice, davidshebrewtools.org. Code and text: CC BY-NC 4.0, https://creativecommons.org/licenses/by-nc/4.0/. Bible data: BHSA 2021, ETCBC, CC BY-NC 4.0. Fonts: SIL Open Font License 1.1 -->
 <!-- Only the scripts whose fingerprints are listed here can run, and Plausible’s. Nothing else can load or be contacted. This is the GitHub Pages copy. After any change to a script: node check-verbs.js index.html -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://plausible.io/js/pa-TvruL8W5OEbGZGUeaLBNq.js 'sha256-0u9SPwQTTqFTebhEb22gXdvN1XbrX0bGztb9KzwoPIs=' 'sha256-KhhHmns3X3YFo87zs/kvNLK7a8L90PULgn/lHQ1mChs=' 'sha256-9CR/RKtRqaFWk1tfJU/X0R74GZdz2XwBv7m6mKbaWQs=' 'sha256-C0Dly46irA03o3Ryr/bP17mqOVN3QNT8k+4t9l9AGYg='; connect-src https://plausible.io/api/event; style-src 'unsafe-inline'; font-src data:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://plausible.io/js/pa-TvruL8W5OEbGZGUeaLBNq.js 'sha256-0u9SPwQTTqFTebhEb22gXdvN1XbrX0bGztb9KzwoPIs=' 'sha256-KhhHmns3X3YFo87zs/kvNLK7a8L90PULgn/lHQ1mChs=' 'sha256-Dl+htttm58Ie6pq1o7Ns+/kdFrJM6WmebQ4ACkK2jf4=' 'sha256-GmBTLvfUj5smoFPhupEbYqBh42EqncNYo3wO3/JFHmY='; connect-src https://plausible.io/api/event; style-src 'unsafe-inline'; font-src data:; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Hebrew Parsing Practice</title>
 <!-- Plausible analytics, switched on. The security policy approves the second script exactly as written: don't reformat it. It stops each drill answer from being counted as a form submission -->
@@ -78,26 +79,26 @@ select{font:500 16px "Drill Sans",system-ui,sans-serif;min-height:44px;max-width
 #grid button.done{opacity:0}#grid button.shut{background:var(--stage)}
 #gGo{position:absolute;inset:0;margin:auto;width:130px;height:56px;background:var(--blue);color:var(--bg);border:0}
 #gF label{color:var(--soft);display:flex;align-items:center;gap:6px}
-#f{display:flex;gap:10px;max-width:620px;margin:auto}
-#a{flex:1;height:52px;font:500 20px "Drill Sans",system-ui,sans-serif;padding:0 16px;border:1px solid var(--edge);border-radius:6px;background:var(--slab);color:var(--ink)}
-#a::placeholder{color:var(--soft);font-weight:400}
-#a.heb{direction:rtl;font:500 30px "Drill Hebrew","SBL Hebrew","Times New Roman",serif}
-#a.heb::placeholder{font:400 20px "Drill Sans",system-ui,sans-serif}
+#f{display:grid;grid-template-columns:2fr 1fr 120px;gap:8px}.rev #f{grid-template-columns:1fr 120px}@media(max-width:700px){#f,.rev #f{grid-template-columns:2fr 1fr 88px}.rev #aW{grid-column:span 2}}@media(max-width:560px){#f,.rev #f{grid-template-columns:1fr 88px}#aW{grid-column:1/-1}.rev #aW{grid-column:auto}}
+#a,#x{width:100%;height:46px;font:500 18px "Drill Sans",system-ui,sans-serif;padding:0 46px 0 12px;border:1px solid var(--edge);border-radius:6px;background:var(--slab);color:var(--ink);outline:0}
+#a::placeholder,#x::placeholder,#a.heb::placeholder{font:400 17px "Drill Sans",system-ui,sans-serif;color:var(--soft)}
+#x,#a.heb{direction:rtl;padding:0 12px 0 46px;font:500 32px "Drill Hebrew","SBL Hebrew","Times New Roman",serif}
+#a.ok,#x.ok{border:2px solid var(--green)}#a.no,#x.no{border:2px solid var(--red)}
 #ask{--k:clamp(30px,4.6vh,46px)}
 #keys{max-width:620px;margin:10px auto 0;display:grid;grid-template-columns:repeat(20,minmax(0,1fr));gap:4px}
 #keys button{grid-column-end:span 2;display:flex;align-items:center;justify-content:center;gap:clamp(3px,1vw,10px);padding:0;min-height:0;height:var(--k);border-color:var(--edge)}#keys .he{font-size:21px;line-height:1.3}#keys .pt{font-size:27px;line-height:1}#keys small{font-size:13px;font-weight:400;color:var(--soft);direction:ltr}
 #msg .big{font-size:34px;line-height:1.5}
-#go{height:52px;background:var(--blue);color:var(--bg);border:0}
-#msg{min-height:80px;margin:10px auto 0;max-width:620px;text-align:center;font-size:17px}
+#go{padding:0;border-color:var(--edge)}
+#msg .mid{font-size:1.5em;line-height:1.3}
+#msg{min-height:72px;margin:10px auto 0;max-width:620px;text-align:center;font-size:17px}
 /* answering in Hebrew: the correction takes the place of the keys, so the page keeps its height */
-.rev #msg{min-height:42px}.rev #msg.bad{min-height:calc(4*var(--k) + 72px)}
+.rev #msg{min-height:42px}.rev:not(.nk) #msg.bad{min-height:calc(4*var(--k) + 72px)}
 #msg b{font-weight:600;color:var(--blue)}#msg.bad b{color:var(--red)}#msg.bad b.ok{color:var(--blue)}#msg b.big{font-weight:500}
 #stage footer{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;color:var(--soft);min-height:44px}
 #stage footer>div{margin-inline-start:auto;display:flex;flex-wrap:wrap;gap:6px}
 #stage footer button{border-color:var(--edge)}
 /* The Reader */
 :root{--green:light-dark(#3f6f4a,#a2cba4);--gold:light-dark(#7d5a12,#e0bf78)}
-#sub,.sub2{color:var(--soft);font-size:14px;font-weight:400;display:block;margin-top:3px}.sub2{display:none;margin:4px 0 0;text-align:center}
 #rN{max-width:860px;margin-inline:auto}
 #rLoad{display:flex;flex-direction:column;align-items:center;gap:14px;padding:90px 0;color:var(--soft)}
 .spin{width:34px;height:34px;border:3px solid var(--edge);border-top-color:var(--blue);border-radius:50%;animation:spin .9s linear infinite}@keyframes spin{to{rotate:360deg}}
@@ -111,10 +112,10 @@ select{font:500 16px "Drill Sans",system-ui,sans-serif;min-height:44px;max-width
 #rV{font-size:clamp(32.5px,4.7vw,44px);line-height:1.9;margin:0 0 10px;color:var(--soft);text-align:right}
 #rV mark{background:var(--tint);color:var(--ink);border-radius:6px;padding:2px 5px;box-decoration-break:clone;-webkit-box-decoration-break:clone}#rV mark.odd{background:none;color:var(--gold);box-shadow:inset 0 0 0 2px var(--gold)}
 #rN{margin-block:0 12px;padding:10px 14px;border:1px solid var(--gold);border-radius:6px;max-width:72ch}#rN b{color:var(--gold)}#rN .he,#rMsg .he{font-size:1.6em;line-height:1.3}
-#rF{display:grid;grid-template-columns:2fr 1fr 190px;gap:8px}#p-read #rChk{margin-left:12px}#rPw,#rL{position:relative}@media(max-width:700px){#p-read #rF{grid-template-columns:2fr 1fr 88px}#p-read #rChk{margin:0}}@media(max-width:560px){#p-read #rF{grid-template-columns:1fr 88px}#rPw{grid-column:1/-1}}#p-read #rP,#p-read #rX{width:100%;outline:0}#p-read #rP{padding-right:46px}#p-read #rX{padding-left:46px;direction:rtl;font:500 32px "Drill Hebrew","SBL Hebrew","Times New Roman",serif}#p-read #rX::placeholder{font:400 17px "Drill Sans",system-ui,sans-serif}
+#rF{display:grid;grid-template-columns:2fr 1fr 190px;gap:8px}#p-read #rChk{margin-left:12px}#rPw,#rL,#aW,#xW{position:relative}@media(max-width:700px){#p-read #rF{grid-template-columns:2fr 1fr 88px}#p-read #rChk{margin:0}}@media(max-width:560px){#p-read #rF{grid-template-columns:1fr 88px}#rPw{grid-column:1/-1}}#p-read #rP,#p-read #rX{width:100%;outline:0}#p-read #rP{padding-right:46px}#p-read #rX{padding-left:46px;direction:rtl;font:500 32px "Drill Hebrew","SBL Hebrew","Times New Roman",serif}#p-read #rX::placeholder{font:400 17px "Drill Sans",system-ui,sans-serif}
 #p-read input.ok{border:2px solid var(--green)}#p-read input.no{border:2px solid var(--red)}
-#rSel,#rK{position:absolute;inset:1px 1px 1px auto;width:44px;min-height:0;padding:0;border:0;display:grid;place-items:center;color:var(--soft);opacity:.75}#rK{inset:1px auto 1px 1px}#rSel[aria-pressed=true],#rK[aria-pressed=true]{background:none;color:var(--blue)}#rSel:hover,#rK:hover{color:var(--ink);opacity:1}#rSel:focus-visible,#rK:focus-visible{outline-offset:-4px;opacity:1}
-#rKeys{max-width:620px;margin:10px auto 0;display:grid;grid-template-columns:repeat(20,minmax(0,1fr));gap:4px}#rKeys button{grid-column-end:span 2;padding:0;min-height:0;height:42px;border-color:var(--edge);display:flex;align-items:center;justify-content:center;gap:clamp(3px,1vw,10px)}#rKeys button:disabled{opacity:.4;cursor:default}#rKeys .he{font-size:21px;line-height:1.3}#rKeys small{font-size:13px;font-weight:400;color:var(--soft)}
+#rSel,#aSel,#rK,#aK,#xK{position:absolute;inset:1px 1px 1px auto;width:44px;min-height:0;padding:0;border:0;display:grid;place-items:center;color:var(--soft);opacity:.75}#rK,#aK,#xK{inset:1px auto 1px 1px}#rSel[aria-pressed=true],#aSel[aria-pressed=true],#rK[aria-pressed=true],#aK[aria-pressed=true],#xK[aria-pressed=true]{background:none;color:var(--blue)}#rSel:hover,#aSel:hover,#rK:hover,#aK:hover,#xK:hover{color:var(--ink);opacity:1}#rSel:focus-visible,#aSel:focus-visible,#rK:focus-visible,#aK:focus-visible,#xK:focus-visible{outline-offset:-4px;opacity:1}
+:is(#rKeys,#xKeys){max-width:620px;margin:10px auto 0;display:grid;grid-template-columns:repeat(20,minmax(0,1fr));gap:4px}:is(#rKeys,#xKeys) button{grid-column-end:span 2;padding:0;min-height:0;height:42px;border-color:var(--edge);display:flex;align-items:center;justify-content:center;gap:clamp(3px,1vw,10px)}:is(#rKeys,#xKeys) button:disabled{opacity:.4;cursor:default}:is(#rKeys,#xKeys) .he{font-size:21px;line-height:1.3}:is(#rKeys,#xKeys) small{font-size:13px;font-weight:400;color:var(--soft)}
 #rSide{padding-bottom:10px}#rMv{display:grid;grid-template-columns:44px 44px;justify-content:center;gap:6px;margin-top:6px}#rMv button{padding:0;min-height:42px;font-size:20px;color:var(--soft);border-color:var(--edge)}#rMv button:hover{color:var(--ink);border-color:var(--blue)}#rMv button:disabled{opacity:.35;cursor:default}#rChk{padding:0;border-color:var(--edge)}
 /* with a mouse, the two arrows show when it is over them or the reference. A touch screen can’t hover, so there they stay */
 @media(hover:hover) and (pointer:fine){#rMv{opacity:0;transition:opacity .25s}#rSide:hover #rMv,#rMv:focus-within{opacity:1}}
@@ -123,22 +124,23 @@ select{font:500 16px "Drill Sans",system-ui,sans-serif;min-height:44px;max-width
 .rrow button{min-height:38px;padding:0 11px;border-color:var(--edge)}.rrow select{min-height:38px}.rrow button:disabled{opacity:.4;cursor:default}
 .rrow .ok,.rrow .ok:disabled,.rrow .no,.rrow .no:disabled{opacity:1}.rrow .ok{border:2px solid var(--green);color:var(--green)}.rrow .no{border:2px solid var(--red);color:var(--red)}.rrow button.ok::before{content:"✓\00a0"}.rrow button.no::before{content:"✗\00a0"}
 #cred{font-size:13px;color:var(--soft);border-top:1px solid var(--line);margin-top:28px;padding-block:12px 20px;text-align:center}#cred a{color:inherit}
-@media(max-width:460px){.sub2{display:block}#info{width:32px}#tabs button{font-size:15px;padding:0 3px}.rrow{grid-template-columns:1fr;padding:5px 0}.rrow>span{padding:0;font-size:14px}#rKeys small{display:none}}
+@media(max-width:460px){#info{width:32px}#tabs button{font-size:15px;padding:0 3px}.rrow{grid-template-columns:1fr;padding:5px 0}.rrow>span{padding:0;font-size:14px}:is(#rKeys,#xKeys) small{display:none}}
 @media(max-width:700px){.rtop{grid-template-columns:1fr 190px;gap:2px}#rSide{display:contents}#rMv{justify-content:start;margin:0}#rJ{order:1}#rV{order:2;grid-column:1/-1}#p-read #rJi{margin-top:0;text-align:right}}
 @media(pointer:coarse){.rrow button,.rrow select{min-height:42px}}
 @media(prefers-reduced-motion:reduce){.spin{animation-duration:3s}}
 </style>
 <section id="stage"><div class="in">
-<header><h1>Hebrew Parsing Practice<span id="sub"></span></h1><div id="nav"><div id="tabs" role="tablist" aria-label="Sections"><button type="button" role="tab" id="t-drill" aria-controls="p-drill" aria-selected="true">Practice</button><button type="button" role="tab" id="t-iron" aria-controls="ask" aria-selected="false" tabindex="-1">Drill</button><button type="button" role="tab" id="t-match" aria-controls="game" aria-selected="false" tabindex="-1">Matching</button><button type="button" role="tab" id="t-read" aria-controls="p-read" aria-selected="false" tabindex="-1">Reader</button><button type="button" role="tab" id="t-set" aria-controls="p-set" aria-selected="false" tabindex="-1">Settings</button></div><button type="button" id="info" title="Paradigm (hold Shift + ?)" aria-label="Show the paradigm" aria-keyshortcuts="?" aria-haspopup="dialog"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v5.5M12 7.4v.1"/></svg></button></div></header>
-<p class="sub2" aria-hidden="true"></p>
-<p id="warn" role="alert" hidden>Your progress isn’t being saved in this browser. To keep it, use “Save to file” in Settings.</p>
+<header><h1>Hebrew Parsing Practice</h1><div id="nav"><div id="tabs" role="tablist" aria-label="Sections"><button type="button" role="tab" id="t-drill" aria-controls="p-drill" aria-selected="true">Practice</button><button type="button" role="tab" id="t-iron" aria-controls="ask" aria-selected="false" tabindex="-1">Drill</button><button type="button" role="tab" id="t-match" aria-controls="game" aria-selected="false" tabindex="-1">Matching</button><button type="button" role="tab" id="t-read" aria-controls="p-read" aria-selected="false" tabindex="-1">Reader</button><button type="button" role="tab" id="t-set" aria-controls="p-set" aria-selected="false" tabindex="-1">Settings</button></div><button type="button" id="info" title="Paradigm (hold Shift + ?)" aria-label="Show the paradigm" aria-keyshortcuts="?" aria-haspopup="dialog"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v5.5M12 7.4v.1"/></svg></button></div></header>
+<p id="warn" role="alert" hidden>Your progress isn’t being saved in this browser. To keep it, use “Save progress” in Settings, under Save/Load.</p>
 <div id="ask">
 <dl id="score" class="score"><div><dt>Correct</dt><dd id="sOk">0</dd></div><div><dt>Incorrect</dt><dd id="sNo">0</dd></div><div><dt>Median time</dt><dd id="sMed">–</dd></div></dl>
 <dl id="life" class="score" hidden><div><dt>Lives</dt><dd id="iLf"></dd></div><div><dt>Streak</dt><dd id="iSt"></dd></div><div><dt>Bonus</dt><dd id="iBn"></dd></div><div><dt>Score</dt><dd id="iSc"></dd></div></dl>
 <div id="dW"><div id="deck" aria-hidden="true"><div id="slot"></div></div><label id="fromL" hidden><span class="sr">Start at level</span><select id="from"></select></label></div><div id="word" class="sr" aria-live="polite"></div>
-<form id="f"><input id="a" type="text" aria-label="Your parse" placeholder="Press Enter to start" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go"><button id="go">Start</button></form>
+<form id="f"><div id="aW"><input id="a" type="text" aria-label="Your parse" placeholder="Press Enter to start" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go"><button type="button" id="aSel" aria-controls="aG" aria-label="Parse buttons" title="Show or hide the parse buttons"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 6.5l1.7 1.7 3-3.4M3.5 16.5l1.7 1.7 3-3.4M12 6.5h8.5M12 16.5h8.5"/></svg></button><button type="button" id="aK" aria-controls="keys" aria-label="Hebrew keys" title="Show or hide the Hebrew keys" hidden><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 6h15a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-15a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2zM6.5 10h.01M10.2 10h.01M13.8 10h.01M17.5 10h.01M8.5 14h7"/></svg></button></div><div id="xW"><input id="x" type="text" lang="he" aria-label="Root, in Hebrew" placeholder="Root" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go" maxlength="12"><button type="button" id="xK" aria-controls="xKeys" aria-label="Hebrew keys" title="Show or hide the Hebrew keys"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 6h15a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-15a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2zM6.5 10h.01M10.2 10h.01M13.8 10h.01M17.5 10h.01M8.5 14h7"/></svg></button></div><button id="go">Start</button></form>
+<div id="xKeys" aria-label="Hebrew keyboard" hidden></div>
 <div id="keys" aria-label="Hebrew keyboard" hidden></div>
 <div id="msg" role="status">Starting. If this stays, a script was changed: run check-verbs.js on this file.</div>
+<div id="aG" hidden></div>
 <footer><span id="prog"></span><div><button id="stats" type="button" aria-controls="p-drill" aria-expanded="false">View stats</button> <button id="again" type="button" title="Shift+Enter" hidden>Repeat level</button> <button id="end" type="button" hidden>End run</button> <button id="stop" type="button" hidden>Stop (Esc)</button></div></footer>
 </div>
 <div id="game" hidden><dl class="score"><div><dt>Time</dt><dd id="gT"></dd></div><div><dt>Pairs</dt><dd id="gP"></dd></div><div><dt>Misses</dt><dd id="gM"></dd></div><div><dt>Best time</dt><dd id="gB"></dd></div></dl>
@@ -146,7 +148,7 @@ select{font:500 16px "Drill Sans",system-ui,sans-serif;min-height:44px;max-width
 <footer><span id="gS" role="status"></span><div id="gF"><label>Grid <select id="gN"></select></label><button type="button" value="0">Face up</button><button type="button" value="1">Face down</button></div></footer></div>
 <div id="p-read" role="tabpanel" aria-labelledby="t-read" hidden>
 <div id="rLoad" role="status"><span class="spin" aria-hidden="true"></span><span id="rLt">Loading the Bible…</span></div>
-<p id="rNone" hidden>No stems are chosen for the Reader. Choose at least one in Settings, under “Stems in the Reader”.</p>
+<p id="rNone" hidden>No stems are chosen for the Reader. Choose at least one in Settings, under Reader.</p>
 <div id="rB" hidden>
 <h2 id="rRef" class="sr" aria-live="polite"></h2>
 <div class="rtop"><p id="rV" class="he" lang="he" dir="rtl"></p><div id="rSide"><form id="rJ"><input id="rJi" type="text" aria-label="Reference. Type another to go there, such as Gen 1:3, in Hebrew verse numbers" title="Type a reference to go there" placeholder="Gen 1:3" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go" maxlength="40"><p id="rJm" role="status"></p></form><div id="rMv"><button type="button" id="rNx" title="Next verb (←, or Shift + ← while typing)" aria-label="Next verb">←</button><button type="button" id="rPv" title="Previous verb (→, or Shift + → while typing)" aria-label="Previous verb">→</button></div></div></div>
@@ -172,15 +174,21 @@ main>div{padding-bottom:48px}
 .bar{height:4px;background:var(--blue);opacity:.65;border-radius:2px;margin-top:4px}
 .runs{width:100%;border-collapse:collapse;margin-top:12px;font-variant-numeric:tabular-nums}
 .runs th,.runs td{text-align:right;padding:9px 4px;border-top:1px solid var(--line)}.runs th{color:var(--soft);font-weight:600;border:0}.runs :first-child{text-align:left}
-#wipe{margin-top:28px}#ver{margin:28px 0 0;font-size:14px;color:var(--soft)}
 #len{display:flex;align-items:center;gap:12px;margin:12px 0;max-width:520px}#lenR{flex:1;height:44px;accent-color:var(--blue)}#lenN{width:76px;height:44px;font:500 17px "Drill Sans",system-ui,sans-serif;text-align:center;border:1px solid var(--edge);border-radius:6px;background:var(--slab);color:var(--ink)}#lenT{width:62px;color:var(--soft)}
-#roots button{min-height:60px;padding:4px 14px;line-height:1.25}#roots .he{font-size:22px;line-height:1.4}#roots small{display:block;font-weight:400;font-size:14px}
-#forms>div{display:flex;flex-wrap:wrap;gap:6px;padding-block:8px;border-top:1px solid var(--line)}
-#forms h3{margin:0;width:170px}#forms h3 button{width:100%;text-align:left}
-#forms label{display:grid;place-items:center;min-width:52px;min-height:44px;padding-inline:10px;border:1px solid var(--line);border-radius:6px;cursor:pointer}
-#forms label:has(:checked){background:var(--tint);border-color:var(--blue)}#forms label:has(:focus-visible){outline:2px solid var(--blue);outline-offset:2px}
-#forms input{position:absolute;opacity:0;pointer-events:none}
-@media(max-width:600px){#forms h3{width:100%}}
+.roots button{min-height:60px;padding:4px 14px;line-height:1.25}.roots .he{font-size:22px;line-height:1.4}.roots small{display:block;font-weight:400;font-size:14px}
+.forms>div{display:flex;flex-wrap:wrap;gap:6px;padding-block:8px;border-top:1px solid var(--line)}
+.forms h3{margin:0;width:170px}.forms h3 button{width:100%;text-align:left}
+.forms label{position:relative;display:grid;place-items:center;min-width:52px;min-height:44px;padding-inline:10px;border:1px solid var(--line);border-radius:6px;cursor:pointer}
+.forms label:has(:checked){background:var(--tint);border-color:var(--blue)}.forms label:has(:focus-visible){outline:2px solid var(--blue);outline-offset:2px}
+.forms input{position:absolute;opacity:0;pointer-events:none}
+@media(max-width:600px){.forms h3{width:100%}}
+.forms>.row{border:0;margin:0}
+#p-set{display:grid;grid-template-columns:168px minmax(0,1fr);gap:0 44px;align-items:start}
+#sTabs{position:sticky;top:0;display:grid;padding-top:24px}#sTabs button{border:0;border-left:2px solid var(--line);border-radius:0;padding:0 14px;text-align:left;color:var(--soft)}#sTabs button:hover{color:var(--ink)}#sTabs button[aria-selected=true]{border-color:var(--blue);color:var(--ink)}
+#p-set a:not(.btn){color:var(--blue)}#p-set .sec p{margin-bottom:10px}.lead{color:var(--soft);margin:28px 0 0}.lead+.sec{padding-top:16px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:6px;font-weight:500;color:inherit;text-decoration:none}.btn:hover{border-color:var(--blue)}
+#p-set .need{color:var(--red);font-weight:600}#io:empty,#ioW:empty{display:none}#io,#ioW{outline:0}#wipe:disabled{opacity:.4;cursor:default}
+@media(max-width:700px){#p-set{display:block}#sTabs{position:static;display:flex;overflow-x:auto;padding-top:8px;border-bottom:1px solid var(--line)}#sTabs button{flex:none;padding:0 10px;border-left:0;border-bottom:2px solid transparent}#sTabs button:focus-visible{outline-offset:-2px}}
 </style>
 <main class="in">
 <div id="p-drill" role="tabpanel" aria-labelledby="t-drill">
@@ -188,26 +196,51 @@ main>div{padding-bottom:48px}
 <section class="sec"><h2>Past runs</h2><table id="runs" class="runs" hidden><thead><tr><th>Finished</th><th>Correct</th><th>Median</th><th>Fastest</th></tr></thead><tbody></tbody></table></section></div>
 <div id="all" hidden><section class="sec"><h2>By form, slowest first</h2><ol id="byF" class="list cols"></ol></section>
 <section class="sec"><h2>By root, slowest first</h2><ol id="byR" class="list cols"></ol></section></div>
-<button id="wipe" type="button">Clear results</button>
 </div>
 <div id="p-iron" hidden><section class="sec"><h2 id="vTitle"></h2><dl id="vFig"></dl></section>
 <div id="vAll"><section class="sec"><h2>Levels</h2><ol id="vLv" class="list cols"></ol></section>
 <section class="sec"><h2>Stones to review</h2><ol id="vMiss" class="list cols"></ol></section></div>
 <section class="sec" id="vPast"><h2>Past runs</h2><table id="vRuns" class="runs"><thead><tr><th>Finished</th><th>Levels</th><th>First try</th><th>Score</th></tr></thead><tbody></tbody></table></section></div>
 <div id="p-set" role="tabpanel" aria-labelledby="t-set" hidden>
-<section class="sec"><h2>Appearance</h2><div class="row" id="look"><button type="button" value="dark">Dark</button><button type="button" value="light">Light</button><button type="button" value="system">System</button></div></section>
-<section class="sec"><h2>Practice direction</h2><div class="row" id="dir"><button type="button" value="0">Hebrew to parse</button><button type="button" value="1">Parse to Hebrew</button></div></section>
-<section class="sec"><h2>Vowel points in Hebrew answers</h2><div class="row" id="pts"><button type="button" value="1">Required</button><button type="button" value="0">Not needed</button></div></section>
-<section class="sec"><h2>Practice length</h2><div id="len"><input type="range" id="lenR" min="0" max="100" aria-label="Practice length"><input type="number" id="lenN" min="0" max="100" inputmode="numeric" aria-label="Number of verbs"><span id="lenT"></span></div></section>
-<section class="sec"><h2>Practice and matching roots</h2><div class="row" id="roots"></div></section>
-<section class="sec"><h2>Practice and matching forms</h2><div class="row" id="pre"><button type="button" value="0">All forms</button></div><div id="forms"></div></section>
-<section class="sec"><h2>Stems in the Reader</h2><p>The Reader stops only at verbs in these stems. Practice, Drill and Matching stay in the Qal.</p><div class="row" id="rst"></div><p>The stems follow BHSA, which counts Polel, Polal and Hithpolel as Piel, Pual and Hithpael. “Other stems” are the rare ones, mostly the Hishtaphel, “bow down”.</p></section>
-<section class="sec"><h2>Progress file</h2>
-<div class="row"><button type="button" id="saveF">Save to file</button><button type="button" id="loadF">Load saved</button><input type="file" id="pickF" accept=".txt,text/plain" hidden></div>
-<p id="io" role="status"></p><div class="row" id="sure" hidden><button type="button" id="yesF">Replace</button><button type="button" id="noF">Cancel</button></div></section>
-<p id="ver">Version 2.11</p>
+<div id="sTabs" role="tablist" aria-label="Settings" aria-orientation="vertical"><button type="button" role="tab" id="s-gen" aria-controls="sp-gen" aria-selected="true">General</button><button type="button" role="tab" id="s-prac" aria-controls="sp-prac" aria-selected="false" tabindex="-1">Practice</button><button type="button" role="tab" id="s-mat" aria-controls="sp-mat" aria-selected="false" tabindex="-1">Matching</button><button type="button" role="tab" id="s-rd" aria-controls="sp-rd" aria-selected="false" tabindex="-1">Reader</button><button type="button" role="tab" id="s-file" aria-controls="sp-file" aria-selected="false" tabindex="-1">Save/Load</button><button type="button" role="tab" id="s-about" aria-controls="sp-about" aria-selected="false" tabindex="-1">About</button></div>
+<div id="sBody">
+<div id="sp-gen" role="tabpanel" aria-labelledby="s-gen">
+<section class="sec"><h2>Appearance</h2><div class="row" id="look" role="group" aria-label="Appearance"><button type="button" value="light">Light</button><button type="button" value="dark">Dark</button><button type="button" value="system">System</button></div></section>
+<section class="sec"><h2>Vowel points in Hebrew answers</h2><p>This covers both Practice and the Drill. A change applies from the next Practice run or Drill level.</p><div class="row" id="pts" role="group" aria-label="Vowel points in Hebrew answers"><button type="button" value="1">Required</button><button type="button" value="0">Not needed</button></div></section>
+<section class="sec"><h2>Download the page</h2><p>One file that works offline. Your progress isn’t in it: to take that along, use Save/Load.</p><div class="row"><a class="btn" id="dl" href="Hebrew_Parsing_Practice_v2.13.html" download>Download (2 MB)</a></div></section>
 </div>
-<footer id="cred">Reader text and parses: <a href="https://github.com/ETCBC/bhsa" target="_blank" rel="noopener noreferrer">BHSA 2021</a>, Eep Talstra Centre for Bible and Computer (ETCBC), <a href="https://doi.org/10.17026/dans-z6y-skyh" target="_blank" rel="noopener noreferrer">doi.org/10.17026/dans-z6y-skyh</a>, licensed <a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC 4.0</a>, adapted. Not for commercial use.</footer></main>
+<div id="sp-prac" role="tabpanel" aria-labelledby="s-prac" hidden>
+<p class="lead">Changes apply from your next run.</p>
+<section class="sec"><h2>Practice length</h2><div id="len"><input type="range" id="lenR" min="0" max="100" aria-label="Practice length. 0 is no limit"><input type="number" id="lenN" min="0" max="100" inputmode="numeric" aria-label="Number of verbs. 0 is no limit"><span id="lenT"></span></div></section>
+<section class="sec"><h2>Direction</h2><div class="row" id="dir" role="group" aria-label="Direction"><button type="button" value="0">Hebrew to parse</button><button type="button" value="1">Parse to Hebrew</button></div></section>
+<section class="sec"><h2>Practice roots</h2><p class="need" id="pRootsW" role="alert" hidden></p><div class="row roots" id="pRoots" role="group" aria-label="Practice roots"></div></section>
+<section class="sec"><h2>Practice forms</h2><p class="need" id="pFormsW" role="alert" hidden></p><div class="forms" id="pForms"></div></section>
+</div>
+<div id="sp-mat" role="tabpanel" aria-labelledby="s-mat" hidden>
+<p class="lead">Changes apply from your next board.</p>
+<section class="sec"><h2>Matching roots</h2><p class="need" id="mRootsW" role="alert" hidden></p><div class="row roots" id="mRoots" role="group" aria-label="Matching roots"></div></section>
+<section class="sec"><h2>Matching forms</h2><p class="need" id="mFormsW" role="alert" hidden></p><div class="forms" id="mForms"></div></section>
+</div>
+<div id="sp-rd" role="tabpanel" aria-labelledby="s-rd" hidden>
+<section class="sec"><h2>Stems in the Reader</h2><p>The Reader stops only at verbs in these stems.</p><p class="need" id="rstW" role="alert" hidden></p><div class="row" id="rst" role="group" aria-label="Stems in the Reader"></div><p>The stems follow BHSA, which counts Polel, Polal and Hithpolel as Piel, Pual and Hithpael. “Other stems” are the rare ones, mostly the Hishtaphel, “bow down”.</p></section>
+</div>
+<div id="sp-file" role="tabpanel" aria-labelledby="s-file" hidden>
+<section class="sec"><h2>Save progress</h2><p>Your results, settings and place in the Reader stay in this browser. Save them to a file to keep a copy or move them to another device.</p><div class="row"><button type="button" id="saveF">Save progress</button></div></section>
+<section class="sec"><h2>Load progress</h2><p>Loading a file replaces the progress here.</p><div class="row"><button type="button" id="loadF">Load progress</button><input type="file" id="pickF" accept=".txt,text/plain" hidden></div>
+<p id="io" role="status" tabindex="-1"></p><div class="row" id="sure" hidden><button type="button" id="yesF">Replace</button><button type="button" id="noF">Cancel</button></div></section>
+<section class="sec"><h2>Clear results</h2><p>This clears your Practice, Drill and Matching results. Your settings and your place in the Reader stay.</p><div class="row"><button type="button" id="wipe">Clear results</button></div>
+<p id="ioW" role="status" tabindex="-1"></p><div class="row" id="sureW" hidden><button type="button" id="yesW">Clear them</button><button type="button" id="noW">Cancel</button></div></section>
+</div>
+<div id="sp-about" role="tabpanel" aria-labelledby="s-about" hidden>
+<section class="sec"><h2>About me</h2><p>I’m David, the real human behind this AI-coded project. I’m a graduate student in Hebrew Bible who needed help drilling verbs. So I made this page. Hope it helps!</p></section>
+<section class="sec"><h2>Version</h2><p id="ver">2.13</p></section>
+<section class="sec"><h2>GitHub</h2><p><a href="https://github.com/davidshebrewtools/hebrewtools" target="_blank" rel="noopener noreferrer">github.com/davidshebrewtools/hebrewtools</a></p></section>
+<section class="sec"><h2>License</h2><p>The code and text of this page are licensed <a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC 4.0</a>: you may share and adapt them with credit, but not for commercial use.</p><p>The fonts are cut-down copies of Cardo (© 2002–2011 David J. Perry) and Source Sans 3 (© 2023 Adobe), under the <a href="https://openfontlicense.org" target="_blank" rel="noopener noreferrer">SIL Open Font License 1.1</a>.</p></section>
+<section class="sec"><h2>BHSA dataset</h2><p>The Reader’s text and parses come from the <a href="https://github.com/ETCBC/bhsa" target="_blank" rel="noopener noreferrer">BHSA 2021</a> (Biblia Hebraica Stuttgartensia Amstelodamensis), made by the Eep Talstra Centre for Bible and Computer (ETCBC), <a href="https://doi.org/10.17026/dans-z6y-skyh" target="_blank" rel="noopener noreferrer">doi.org/10.17026/dans-z6y-skyh</a>. The data is licensed <a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC 4.0</a> and was adapted for this page: packed smaller, with only the parts the Reader needs.</p></section>
+</div>
+</div>
+</div>
+<footer id="cred">Reader text and parses: <a href="https://github.com/ETCBC/bhsa" target="_blank" rel="noopener noreferrer">BHSA 2021</a> (ETCBC), <a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC 4.0</a>, adapted.</footer></main>
 
 <style>
 /* the paradigm fills the window. --u is the height of one row, so that everything fits on a screen that is wide enough */
@@ -236,7 +269,7 @@ main>div{padding-bottom:48px}
 //        id: short and unique (never change one: saved progress uses it).  stem: qal, niphal, piel, pual, hiphil, hophal or hithpael
 //        group: its row of buttons in Settings.  parse: every parse to show, the main one first, without the stem
 //        also: parses to accept but not show.  level: its place in the Drill tab; number new ones after the last
-//        start: true if it is switched on for a new player.  chip: its Settings button, if not the person, gender and number
+//        chip: its Settings button, if not the person, gender and number
 //        cue: the hint after a miss. {p3cp} is replaced by that form of the same root, and {1} by the first letter of the verb
 // verbs  one line for each spelled form: root id, form id and the pointed Hebrew
 //        A root may leave forms out; the games then skip them. An optional "cue" replaces the form's own cue for that one verb
@@ -263,19 +296,19 @@ window.VERBS = {
   {"id": "גנב", "show": "גנב", "gloss": "steal"}
 ],
 "forms": [
-  {"id": "p3ms", "stem": "qal", "group": "Perfect", "parse": ["perfect 3ms"], "level": 1, "start": true, "cue": "No prefix and no ending: 3ms, the base form."},
-  {"id": "p3fs", "stem": "qal", "group": "Perfect", "parse": ["perfect 3fs"], "also": ["imperative 2ms"], "level": 5, "start": true, "cue": "The ending is just ָה. A 2ms would have תָּ."},
-  {"id": "p2ms", "stem": "qal", "group": "Perfect", "parse": ["perfect 2ms"], "level": 3, "start": true, "cue": "The ending תָּ matches אַתָּה."},
-  {"id": "p2fs", "stem": "qal", "group": "Perfect", "parse": ["perfect 2fs"], "level": 4, "start": true, "cue": "The ending תְּ matches אַתְּ."},
-  {"id": "p1cs", "stem": "qal", "group": "Perfect", "parse": ["perfect 1cs"], "level": 2, "start": true, "cue": "The ending תִּי has the ִי of אֲנִי."},
-  {"id": "p3cp", "stem": "qal", "group": "Perfect", "parse": ["perfect 3cp"], "level": 6, "start": true, "cue": "The ending וּ is plural. The perfect uses one form for both genders."},
-  {"id": "p2mp", "stem": "qal", "group": "Perfect", "parse": ["perfect 2mp"], "level": 8, "start": true, "cue": "The ending תֶּם matches אַתֶּם. Final ם is masculine."},
-  {"id": "p2fp", "stem": "qal", "group": "Perfect", "parse": ["perfect 2fp"], "level": 9, "start": true, "cue": "The ת makes it 2nd person. Final ן is feminine."},
-  {"id": "p1cp", "stem": "qal", "group": "Perfect", "parse": ["perfect 1cp"], "level": 7, "start": true, "cue": "The ending נוּ matches אֲנַחְנוּ."},
-  {"id": "i3ms", "stem": "qal", "group": "Imperfect", "parse": ["imperfect 3ms"], "also": ["jussive 3ms"], "level": 10, "start": true, "cue": "Prefix י with no ending is 3ms."},
-  {"id": "i3fs", "stem": "qal", "group": "Imperfect", "parse": ["imperfect 3fs", "imperfect 2ms"], "also": ["jussive 3fs", "jussive 2ms"], "level": 12, "start": true, "cue": "Prefix ת with no ending is 3fs or 2ms."},
-  {"id": "i2fs", "stem": "qal", "group": "Imperfect", "parse": ["imperfect 2fs"], "also": ["jussive 2fs"], "level": 13, "start": true, "cue": "Prefix ת with the ending ִי is 2fs."},
-  {"id": "i1cs", "stem": "qal", "group": "Imperfect", "parse": ["imperfect 1cs"], "level": 11, "start": true, "cue": "Prefix א matches אֲנִי."},
+  {"id": "p3ms", "stem": "qal", "group": "Perfect", "parse": ["perfect 3ms"], "level": 1, "cue": "No prefix and no ending: 3ms, the base form."},
+  {"id": "p3fs", "stem": "qal", "group": "Perfect", "parse": ["perfect 3fs"], "also": ["imperative 2ms"], "level": 5, "cue": "The ending is just ָה. A 2ms would have תָּ."},
+  {"id": "p2ms", "stem": "qal", "group": "Perfect", "parse": ["perfect 2ms"], "level": 3, "cue": "The ending תָּ matches אַתָּה."},
+  {"id": "p2fs", "stem": "qal", "group": "Perfect", "parse": ["perfect 2fs"], "level": 4, "cue": "The ending תְּ matches אַתְּ."},
+  {"id": "p1cs", "stem": "qal", "group": "Perfect", "parse": ["perfect 1cs"], "level": 2, "cue": "The ending תִּי has the ִי of אֲנִי."},
+  {"id": "p3cp", "stem": "qal", "group": "Perfect", "parse": ["perfect 3cp"], "level": 6, "cue": "The ending וּ is plural. The perfect uses one form for both genders."},
+  {"id": "p2mp", "stem": "qal", "group": "Perfect", "parse": ["perfect 2mp"], "level": 8, "cue": "The ending תֶּם matches אַתֶּם. Final ם is masculine."},
+  {"id": "p2fp", "stem": "qal", "group": "Perfect", "parse": ["perfect 2fp"], "level": 9, "cue": "The ת makes it 2nd person. Final ן is feminine."},
+  {"id": "p1cp", "stem": "qal", "group": "Perfect", "parse": ["perfect 1cp"], "level": 7, "cue": "The ending נוּ matches אֲנַחְנוּ."},
+  {"id": "i3ms", "stem": "qal", "group": "Imperfect", "parse": ["imperfect 3ms"], "also": ["jussive 3ms"], "level": 10, "cue": "Prefix י with no ending is 3ms."},
+  {"id": "i3fs", "stem": "qal", "group": "Imperfect", "parse": ["imperfect 3fs", "imperfect 2ms"], "also": ["jussive 3fs", "jussive 2ms"], "level": 12, "cue": "Prefix ת with no ending is 3fs or 2ms."},
+  {"id": "i2fs", "stem": "qal", "group": "Imperfect", "parse": ["imperfect 2fs"], "also": ["jussive 2fs"], "level": 13, "cue": "Prefix ת with the ending ִי is 2fs."},
+  {"id": "i1cs", "stem": "qal", "group": "Imperfect", "parse": ["imperfect 1cs"], "level": 11, "cue": "Prefix א matches אֲנִי."},
   {"id": "i3mp", "stem": "qal", "group": "Imperfect", "parse": ["imperfect 3mp"], "also": ["jussive 3mp"], "level": 14, "cue": "Prefix י with the ending וּ is 3mp."},
   {"id": "i2mp", "stem": "qal", "group": "Imperfect", "parse": ["imperfect 2mp"], "also": ["jussive 2mp"], "level": 16, "cue": "Prefix ת with the ending וּ is 2mp."},
   {"id": "i3fp", "stem": "qal", "group": "Imperfect", "parse": ["imperfect 3fp", "imperfect 2fp"], "also": ["jussive 3fp", "jussive 2fp"], "level": 17, "cue": "Prefix ת with the ending נָה is 3fp or 2fp."},
@@ -1027,7 +1060,7 @@ const newIron=start=>({scale:2,on:false,start,lvl:start,lives:3,streak:0,score:0
 // the stems in the Reader's filter: BHSA's seven, then everything rarer, then Aramaic. And the stems that have a paradigm
 const RKEY=['qal','nif','piel','pual','hif','hof','hit','rare','aram'],PAR=[...new Set([...F.map(f=>f.stem),...VERBS.paradigms.map(p=>p.stem)])];
 const MAX={file:1e6,log:LV.length*30,said:8,text:60};
-let S={roots:R.map(q=>q.id),of:R.length,sel:F.filter(f=>f.start).map(f=>f.id),len:10,rev:0,pts:1,stats:0,look:'dark',match:{down:0,size:5,best:{}},iron:newIron(0),read:{w:0,kb:null,off:[],sel:true},par:PAR[0],ans:[],runs:[]};
+let S={roots:R.map(q=>q.id),of:R.length,sel:F.map(f=>f.id),len:5,rev:0,pts:1,stats:0,look:'dark',match:{down:0,size:5,best:{},roots:R.map(q=>q.id),sel:F.map(f=>f.id)},iron:newIron(0),read:{w:0,kb:null,off:[],sel:true},play:{kb:null,sel:true,pts:true},par:PAR[0],ans:[],runs:[]};
 // Check stored or loaded data field by field, since a file can be edited or damaged. Null means it isn't drill data.
 function restore(d){
   if(!d||!Array.isArray(d.ans))return null;
@@ -1043,11 +1076,14 @@ function restore(d){
     if(Array.isArray(v.runs))v.runs.forEach((q,i)=>{if(q)q.score=v.last&&i===v.runs.length-1?v.last.score:0}); // the last run is always the newest
   }
   const on=!!(v.on??(v.lvl>0||v.lives<3));
-  return{roots:d.of!==R.length&&d.roots?.length===(d.of||11)?R.map(q=>q.id):pick(d.roots,isRoot,S.roots),of:R.length,sel:pick(d.sel,i=>Object.hasOwn(by,i),S.sel),len:int(d.len,0,100,10),rev:+!!d.rev,pts:d.pts===0?0:1,stats:+!!d.stats,look:['light','system'].includes(d.look)?d.look:'dark',
-    match:{down:+!!d.match?.down,size:int(d.match?.size,2,10,5),best:Object.fromEntries(Object.entries(d.match?.best||{}).filter(([k,t])=>num(t)>0&&k.length<=F.length*12).slice(-200).map(([k,t])=>[k,+t]))},
+  // Matching shared Practice's roots and forms until 2.13, so older data gives it those. Data from before a root was added switches the new one on if all the others were
+  const rootsIn=a=>d.of!==R.length&&a?.length===(d.of||11)?R.map(q=>q.id):pick(a,isRoot,S.roots),formsIn=a=>pick(a,i=>Object.hasOwn(by,i),S.sel);
+  return{roots:rootsIn(d.roots),of:R.length,sel:formsIn(d.sel),len:int(d.len,0,100,10),rev:+!!d.rev,pts:d.pts===0?0:1,stats:+!!d.stats,look:['light','system'].includes(d.look)?d.look:'dark',
+    match:{roots:rootsIn(d.match?.roots??d.roots),sel:formsIn(d.match?.sel??d.sel),down:+!!d.match?.down,size:int(d.match?.size,2,10,5),best:Object.fromEntries(Object.entries(d.match?.best||{}).filter(([k,t])=>num(t)>0&&k.length<=F.length*12).slice(-200).map(([k,t])=>[k,+t]))},
     iron:{scale:2,on,start:lv(v.start),lvl:lv(on?v.lvl:v.start),lives:int(v.lives,1,3,3),streak:big(v.streak),score:big(v.score),round:on&&lv(v.lvl)>0?int(+v.round,0,2,0):0,rounds:rds(v.rounds),log:log(v.log),
       last:v.last?{...sum(v.last),log:log(v.last.log),rounds:rds(v.last.rounds)}:null,runs:(Array.isArray(v.runs)?v.runs:[]).filter(Boolean).slice(-100).map(sum)},
     read:{w:int(d.read?.w,0,426589,0),kb:typeof d.read?.kb==='boolean'?d.read.kb:null,off:pick(d.read?.off,x=>RKEY.includes(x),[]),sel:d.read?.sel!==false}, // the Reader's place, as a word of BHSA 2021, and the stems turned off
+    play:{kb:typeof d.play?.kb==='boolean'?d.play.kb:null,sel:d.play?.sel!==false,pts:d.play?.pts!==false}, // in Practice and the Drill: the root keys, the parse buttons, and the keys with vowels
     par:PAR.includes(d.par)?d.par:PAR[0], // the paradigm last looked at
     ans:d.ans.filter(r=>r&&Object.hasOwn(by,r.id)&&isRoot(r.root??BASE)&&num(r.ms)!=null).map(r=>({id:r.id,root:r.root??BASE,ok:!!r.ok,ms:+r.ms,rev:+!!r.rev})).slice(-3000),
     runs:(Array.isArray(d.runs)?d.runs:[]).filter(r=>r&&num(r.at)&&num(r.n)).map(r=>({at:+r.at,rev:+!!r.rev,n:+r.n,ok:num(r.ok)||0,med:num(r.med),best:num(r.best)})).slice(-200)};
@@ -1111,7 +1147,7 @@ const norm=w=>medial(w).replace(/ו\u05B9/g,'\u05B9').replace(/ו\u05BC/g,'\u05B
 const letters=w=>medial(w).replace(/[^\u05C1\u05C2\u05D0-\u05EA]/g,'');
 function same(typed,he){
   if(!/[\u05C1\u05C2]/.test(plain(typed)))he=plain(he).replace(/[\u05C1\u05C2]/g,''); // ש typed without a dot is accepted; the wrong dot is not
-  if(S.pts)return norm(typed)===norm(he);
+  if(C().pts)return norm(typed)===norm(he);
   const p=plain(he),t=letters(typed);
   return[p,p.replace(/ו\u05B9/g,''),p.replace(/ו?\u05B9/g,'ו')].some(x=>letters(x)===t);
 }
@@ -1122,14 +1158,19 @@ let st='idle',run=[],dealt=[],at=0,cur=null,t0=0,due=[],last=null,lastR=null,tur
 let lv=[],ironStats=false;
 // Between levels: the round being played (0 none, 1 speed, 2 accuracy), and the speed clock (time banked, and when it last started running)
 const ROUND=['','Speed round','Accuracy round'],TRY=[500,250,100];
+// For parsing stones: the parse so far, field by field, for the buttons; what was right and wrong in a missed answer; whether play is paused; and whether the parse is being typed
+let pa=null,graded=null,paused=false,typed=false;
 let quick=0,redo=0,over=false,idleAt=0,clk=0,since=0,parked=null;
+// The settings that a Practice run or a Drill level started with. A change in Settings waits for the next one
+let P=null;const C=()=>P&&st!=='idle'?P:S;
 // 1 when the answer is typed in Hebrew
-const dir=()=>iron?cur?.rev||0:S.rev;
+const dir=()=>iron?cur?.rev||0:C().rev;
 // answers given in the current direction
-const mine=()=>S.ans.filter(r=>r.rev===S.rev);
+const mine=()=>S.ans.filter(r=>r.rev===C().rev);
 const good=a=>a.filter(r=>r.ok).map(r=>r.ms);
 // roots switched on that have a form, and forms switched on that some chosen root has
-const having=id=>S.roots.filter(q=>spell(id,q)),ready=()=>F.filter(x=>S.sel.includes(x.id)&&having(x.id).length);
+// c is where they are chosen: Practice's settings, or S.match
+const having=(id,c=C())=>c.roots.filter(q=>spell(id,q)),ready=(c=C())=>F.filter(x=>c.sel.includes(x.id)&&having(x.id,c).length);
 function pick(){
   const A=mine(),pool=ready();
   const k=due.findIndex(id=>pool.includes(by[id])&&by[id].he!==last);
@@ -1157,7 +1198,7 @@ function card(x,q,rev){
   }
   return c;
 }
-function make(){const x=pick();last=x.he;return card(x,root(x.id),S.rev)}
+function make(){const x=pick();last=x.he;return card(x,root(x.id),C().rev)}
 // what a stone shows: the question, or once it has left the slot, the form with its parse
 function face(c,gone){
   if(c.html)return c.html;
@@ -1179,27 +1220,30 @@ function layout(){
 }
 function look(n){n=Math.max(0,Math.min(at,n));if(n!==view){view=n;layout()}}
 function idle(){turn++;st='idle';idleAt=performance.now();cur=null;field()}
-function hint(t){$('a').value='';$('a').placeholder=t}
+function hint(t){$('a').value=$('x').value='';$('a').placeholder=t;graded=null;pa=fresh();field()}
+// after a miss in parsing, both answers stay on show with their marks
+function leave(t){if(graded)field();else hint(t)}
 // a stone with plain content in the slot: the idle card or the score
 function rest(html,h){view=0;dealt.length=at=run.length;dealt.push({html});layout();$('word').innerHTML=html;hint(h)}
 // the opening screen of either mode
 function home(){run=[];over=false;if(iron)gate();else rest(H(rootOf(BASE).show),'Press Enter to start');intro();stats()}
 function next(){
-  if(iron?run.length>=dealt.length:S.len&&run.length>=S.len||!ready().length)return iron?cleared():finish();
-  const my=++turn;st='gap';early=false;view=0;at=run.length;$('word').textContent='';
-  if(!iron)while(dealt.length<Math.min(at+4,S.len||Infinity))dealt.push(make());
-  cur=dealt[at];cur.ok=undefined;field();hint(cur.rev?'Type the Hebrew':'Your parse');layout();prog();
+  if(iron?run.length>=dealt.length:C().len&&run.length>=C().len||!ready().length)return iron?cleared():finish();
+  const my=++turn;st='gap';early=paused=false;view=0;at=run.length;$('word').textContent='';
+  if(!iron)while(dealt.length<Math.min(at+4,C().len||Infinity))dealt.push(make());
+  cur=dealt[at];cur.ok=undefined;field();hint(cur.rev?'Type the Hebrew':'Parse, such as qal perfect 3ms');layout();prog();
   // the clock starts when the stone has arrived in the answer slot
   setTimeout(()=>{if(my!==turn)return;t0=performance.now();st='ask';if(iron&&quick===1&&!since)since=t0;$('word').innerHTML=face(cur);if(early)$('f').requestSubmit()},310);
 }
 function prog(){
   const idle=st==='idle';
-  $('prog').textContent=iron?(idle?S.iron.on?`Level ${S.iron.lvl+1} of ${LV.length}`:'':`${ROUND[quick]||'Level '+(here()+1)}, verb ${at+1} of ${dealt.length}`):idle?`${S.rev?'Parse to Hebrew':'Hebrew to parse'}, ${count(S.roots.length,'root')}, ${count(S.sel.length,'form')}, ${S.len?count(S.len,'verb'):'no limit'}`:`Verb ${at+1}${S.len?' of '+S.len:''}`;
-  $('stop').hidden=idle;$('fromL').hidden=!iron||!idle||S.iron.on||over;$('end').hidden=!iron||!idle||!S.iron.on;$('again').hidden=!idle||!canRepeat();$('go').textContent=idle?'Start':'Enter';
+  $('prog').textContent=iron?(idle?S.iron.on?`Level ${S.iron.lvl+1} of ${LV.length}`:'':`${ROUND[quick]||'Level '+(here()+1)}, verb ${at+1} of ${dealt.length}`):idle?`${S.rev?'Parse to Hebrew':'Hebrew to parse'}, ${count(S.roots.length,'root')}, ${count(S.sel.length,'form')}, ${S.len?count(S.len,'verb'):'no limit'}`:`Verb ${at+1}${C().len?' of '+C().len:''}`;
+  $('stop').hidden=idle;$('fromL').hidden=!iron||!idle||S.iron.on||over;$('end').hidden=!iron||!idle||!S.iron.on;$('again').hidden=!idle||!canRepeat();
 }
 function start(again=0){
   tab(iron?'iron':'drill');
   if(!iron&&!ready().length)return say(none());
+  P={roots:S.roots,sel:S.sel,len:S.len,rev:S.rev,pts:S.pts};
   if(iron)begin(again);
   const my=++turn;run=[];dealt=iron?level():[];at=0;due=[];last=null;st='gap';if(!iron)layout();say('');stats();prog();
   // load the Hebrew font first so the opening verb is timed fairly
@@ -1207,18 +1251,24 @@ function start(again=0){
 }
 function finish(){
   if(iron)return halt();
-  idle();const again='Press Enter to start again';
+  const{rev}=C();idle();const again='Press Enter to start again';
   if(run.length){
     const ok=run.filter(r=>r.ok),g=good(run),w=ok.find(r=>r.ms===Math.max(...g));
-    S.runs.push({at:Date.now(),rev:S.rev,n:run.length,ok:g.length,med:med(g),best:g.length?Math.min(...g):null});save();
+    S.runs.push({at:Date.now(),rev,n:run.length,ok:g.length,med:med(g),best:g.length?Math.min(...g):null});save();
     rest(`<b>${g.length} of ${run.length} correct</b><small>median ${sec(med(g))}</small>`,again);
     say(w?`Slowest correct answer: ${H(shown(w))} at ${sec(w.ms)}`:'');
   }else{rest(H(rootOf(BASE).show),again);say('')}
   prog();draw();
 }
 // why there is nothing to ask
-const none=()=>!S.roots.length||!S.sel.length?`Choose at least one ${S.roots.length?'form':'root'} in Settings first.`:'None of the chosen roots has the chosen forms. Choose more in Settings.';
-const intro=()=>say(iron?'Each level is 10 stones in one form. A miss costs a life, and five right in a row restores one.':S.rev?'Type the Hebrew form for each root and parse.':'Type the whole parse, such as “qal perfect 3ms”.');
+const none=(c=S,at='Practice')=>!c.roots.length||!c.sel.length?`Choose at least one ${c.roots.length?'form':'root'} first, in Settings under ${at}.`:`None of the chosen roots has the chosen forms. Choose more in Settings, under ${at}.`;
+// a message that something must be chosen first is out of date once it has been
+function recheck(){
+  const old=/^(Choose at least one|None of the chosen)/;
+  if(old.test($('gS').textContent))$('gS').textContent=ready(S.match).length?'':none(S.match,'Matching');
+  if(!iron&&st==='idle'&&old.test($('msg').textContent))if(ready().length)intro();else say(none());
+}
+const intro=()=>say(iron?'Each level is 10 stones in one form. A miss costs a life, and five right in a row restores one.':S.rev?'Type the Hebrew form for each root and parse.':'Give the whole parse, such as “qal perfect 3ms”, and the root.');
 // --- Drill tab (iron)
 // n picks from a fair shuffle of a, going round again if n is larger
 const some=(a,n)=>{const m=a.slice();for(let i=m.length;i>1;){const j=Math.random()*i--|0;[m[i],m[j]]=[m[j],m[i]]}return Array.from({length:n},(_,i)=>m[i%m.length])};
@@ -1307,7 +1357,7 @@ function tally(ok,ms,txt){
 }
 function wrong(why){
   const v=S.iron;
-  if(v.lives>0){st='miss';say(why,true);hint(cur.over?'Press Enter to go on':'Try it again');layout();prog();return stats()}
+  if(v.lives>0){st='miss';say(why,true);leave(cur.over?'Press Enter to go on':'Try it again');layout();prog();return stats()}
   const n=here()+1;bank();const total=v.score;endRun(false);
   idle();rest(`<b>Out of lives</b><small>Level ${n}, ${num(total)} points</small>`,'Press Enter to go on');over=true;say(why,true);tab('iron');stats();$('iLf').textContent='♡\uFE0E'.repeat(3);$('iSc').textContent=num(total);
 }
@@ -1318,16 +1368,16 @@ const blank=()=>({on:false,key:'',tiles:[],a:null,b:null,miss:0,ms:0,since:0}),p
 let mt=blank();
 const kin=x=>F.find(f=>f.stem===x.stem&&f.parse.some(a=>x.parse.includes(a))).id; // forms that share a parse can be matched either way
 const gone=()=>mt.ms+(mt.since?performance.now()-mt.since:0),left=()=>mt.tiles.filter(t=>t&&!t.done).length/2;
-const bestKey=()=>[S.match.down+(S.match.size===5?'':'x'+S.match.size),...F.map(x=>x.id).filter(i=>S.sel.includes(i))].join(' ');
+const bestKey=()=>[S.match.down+(S.match.size===5?'':'x'+S.match.size),...F.map(x=>x.id).filter(i=>S.match.sel.includes(i))].join(' '); // the roots don't count: a best time is for the board and the forms
 function hold(){mt.ms=gone();mt.since=0}
 function wake(){if(mt.on&&!mt.since)mt.since=performance.now();paint()}
 function newBoard(){
-  const p=pairs(),f=some(ready(),p),q=deal(f.map(x=>x.id),S.roots);
+  const p=pairs(),f=some(ready(S.match),p),q=deal(f.map(x=>x.id),S.match.roots);
   const t=f.flatMap((x,i)=>{const h=spell(x.id,q[i]);return[{k:kin(x),he:1,html:H(h),n:Math.max(4,h.replace(/[^\u05D0-\u05EA]/g,'').length)},{k:kin(x),he:0,n:1,html:x.parse.every(a=>a.startsWith(x.conj+' '))?brief(x):(MANY?x.stem+' ':'')+x.parse[0]}]});
   const m=some(t,2*p);if(S.match.size%2)m.splice(p,0,null);mt={...blank(),tiles:m};
 }
 function beginMatch(){
-  if(!ready().length){$('gS').textContent=none();return}
+  if(!ready(S.match).length){$('gS').textContent=none(S.match,'Matching');return}
   newBoard();mt.on=true;mt.key=bestKey(); // the settings may change before the board is finished
   $('gS').textContent='';wake();$('grid').querySelector('button').focus({preventScroll:true});
 }
@@ -1398,34 +1448,52 @@ function review(){
   $('vRuns').tBodies[0].innerHTML=[...v.runs].reverse().slice(0,12).map(x=>`<tr><td>${x.at?when(x.at):'Earlier'}</td><td>${x.start+1} to ${x.end+1}</td><td>${x.first} of ${x.n}</td><td>${x.score?num(x.score):'–'}</td></tr>`).join('');
 }
 $('from').innerHTML=LV.map((id,i)=>`<option value="${i}">${i+1}. ${brief(by[id])}</option>`).join('');
-$('from').onchange=e=>{const v=S.iron;v.start=v.lvl=+e.target.value;save();dealt[at].html=$('word').innerHTML=opening();layout();$('a').focus()};
-$('again').onclick=()=>{repeat();$('a').focus()};
-$('end').onclick=()=>{endRun(false);run=[];gate();say('Run ended.');tab('iron');stats();$('a').focus()};
-function say(h,bad){$('msg').innerHTML=h;$('msg').className=bad?'bad':'';$('keys').hidden=!dir()||!!bad}
+$('from').onchange=e=>{const v=S.iron;v.start=v.lvl=+e.target.value;save();dealt[at].html=$('word').innerHTML=opening();layout();toBox()};
+$('again').onclick=()=>{repeat();toBox()};
+$('end').onclick=()=>{endRun(false);run=[];gate();say('Run ended.');tab('iron');stats();toBox()};
+function say(h,bad){$('msg').innerHTML=h;$('msg').className=bad?'bad':'';field()}
+const inBox=()=>[$('a'),$('x')].includes(document.activeElement),buttonsOn=()=>S.play.sel&&!dir(),rootKeysOn=()=>S.play.kb??touch();
+// Put the cursor in the answer box. Not on a touch screen with the parse buttons showing, where the phone's keyboard would cover them, unless the parse is being typed
+function toBox(){if(touch()&&buttonsOn()&&!typed){if(inBox())document.activeElement.blur();field()}else $('a').focus()}
+// A typed parse, in any of the ways Practice or the Reader understands
+function reading(t){
+  const r=read(t);if(!r.lack.length)return r;
+  const q=readParse(t);if(q.odd.length||q.a.sfx!=='none')return r;
+  const n=lacks(q.a,false);if(n.length)return{...r,add:needs(n)};
+  const z=read(rText(q.a));return z.lack.length?r:z;
+}
 $('f').addEventListener('submit',e=>{
-  e.preventDefault();const now=performance.now();$('a').focus();
+  e.preventDefault();const now=performance.now(),box=document.activeElement;
   if(st==='idle'){
+    toBox();
     if(now-idleAt<500)return; // a second tap of Enter at the end of a run must not start another
     if(over){home();return prog()} // from the final score back to the starting stone
     return start();
   }
-  if(st==='miss')return resume();
+  if(st==='miss'){toBox();return resume()}
   if(st!=='ask'){early=!!$('a').value;return}
-  const txt=$('a').value;
-  if(view&&!txt)return look(0);
-  if(cur.rev)return hebrew(txt,now);
-  const r=read(txt);
-  if(r.lack.length)return say(`I couldn’t read the ${r.lack.join(' or the ')}. The clock is still running.`);
+  const txt=$('a').value,x=$('x').value;
+  if(view&&!txt&&!x)return look(0);
+  if(cur.rev){toBox();return hebrew(txt,now)}
+  const r=reading(txt);
+  if(r.lack.length){if(box!==$('a'))toBox();return say(`${r.add||`I couldn’t read the ${r.lack.join(' or the ')}.`} The clock is still running.`)}
+  if(!cons(x)){say(box===$('x')?'Add the root. The clock is still running.':'');return $('x').focus()} // the parse first, then on to the root
+  toBox();
   // right if each parse given fits a form that this root spells the same way
-  const ok=r.all.every(q=>F.some(f=>f.stem===r.stem&&(f.id===cur.id||spell(f.id,cur.root)===cur.he)&&[...f.parse,...f.also].includes(q)));
-  const rec=keep(ok,now,txt);
-  if(ok){const o=cur.parse.includes(r.all[0])?cur.parse.filter(p=>!r.all.includes(p)):[];
-    say(`<b>Correct</b> ${H(cur.he)} in ${sec(rec.ms)}${rec.note}${o.length?`${iron?'':'.'} It can also be ${o[0]}.`:''}`);stats();next()}
-  else miss(`<b>${r.stem} ${r.parse}</b> is incorrect. It’s <b class="ok">${name(cur)}</b>.<br>${cue(cur.id,cur.root)}`);
+  const fit2=F.filter(f=>f.id===cur.id||spell(f.id,cur.root)===cur.he),root=rootOf(cur.root);
+  const ok=r.all.every(q=>fit2.some(f=>f.stem===r.stem&&[...f.parse,...f.also].includes(q))),okX=sameRoot(x,root.show);
+  const rec=keep(ok&&okX,now,`${txt.trim()}, ${x}`);
+  if(ok&&okX){const o=cur.parse.includes(r.all[0])?cur.parse.filter(p=>!r.all.includes(p)):[];
+    say(`<b>Correct</b> ${H(cur.he)} in ${sec(rec.ms)}${rec.note}${o.length?`${iron?'':'.'} It can also be ${o[0]}.`:''}`);stats();return next()}
+  // mark each button against the accepted parse that is closest to the answer
+  const five=['stem','form','ps','gn','nu'],hits=q=>five.filter(k=>q[k]===pa[k]).length,near=fit2.flatMap(f=>[...f.parse,...f.also].map(q=>readParse(f.stem+' '+q).a)).sort((a,b)=>hits(b)-hits(a))[0];
+  graded={a:ok,x:okX,f:Object.fromEntries(five.map(k=>[k,ok||pa[k]===near[k]]))};
+  const P=`<b>${r.stem} ${r.parse}</b>`,X=`<b class="mid">${H(esc(x))}</b>`,isX=`<b class="ok mid">${H(root.show)}</b>, “${root.gloss}”`,dot=!okX&&sameRoot(x.replace(/[\u05C1\u05C2]/g,''),root.show)?'<br>Check the dot on the ש.':'';
+  miss((ok?`${X} is incorrect. The root is ${isX}.`:`${okX?`${P} is`:`${P} and the root ${X} are`} incorrect. It’s <b class="ok">${name(cur)}</b>${okX?'':`, root ${isX}`}.<br>${cue(cur.id,cur.root)}`)+dot);
 });
 function keep(ok,now,txt){
   cur.ok=ok;
-  const rec={id:cur.id,root:cur.root,ok,ms:Math.round(now-t0),rev:S.rev};
+  const rec={id:cur.id,root:cur.root,ok,ms:Math.round(now-t0),rev:C().rev};
   if(iron){rec.note=tally(ok,rec.ms,txt);if(ok||cur.over)run.push(rec);return rec} // levels repeat one form, so they stay out of Practice's times
   S.ans.push({...rec});save();rec.note='';run.push({...rec,ask:cur.ask,said:txt.trim().slice(0,60)});
   return rec;
@@ -1433,24 +1501,36 @@ function keep(ok,now,txt){
 function miss(why){
   if(iron)return wrong(why);
   due.push(cur.id);st='miss';say(why,true);
-  hint('Press Enter to go on');layout();prog();stats();
+  leave('Press Enter to go on');layout();prog();stats();
 }
 function hebrew(txt,now){
   if(!letters(txt))return say('Type the Hebrew form. The clock is still running.');
-  if(S.pts&&medial(txt).replace(/\u05BC/g,'')===letters(txt))return say('Add the vowel points. The clock is still running.');
+  if(C().pts&&medial(txt).replace(/\u05BC/g,'')===letters(txt))return say('Add the vowel points. The clock is still running.');
   const hit=cur.can.find(h=>same(txt,h)),rec=keep(!!hit,now,txt);
   if(hit){
-    say(`<b>Correct</b> ${H(hit)} in ${sec(rec.ms)}${rec.note}${S.pts&&medial(txt).replace(/\u05C1/g,'')!==medial(hit).replace(/\u05C1/g,'')?(iron?'':'.')+' Compare your dagesh and spelling with this one.':''}`);stats();return next();
+    say(`<b>Correct</b> ${H(hit)} in ${sec(rec.ms)}${rec.note}${C().pts&&medial(txt).replace(/\u05C1/g,'')!==medial(hit).replace(/\u05C1/g,'')?(iron?'':'.')+' Compare your dagesh and spelling with this one.':''}`);stats();return next();
   }
-  const was=S.pts&&F.find(f=>spell(f.id,cur.root)&&same(txt,spell(f.id,cur.root)));
+  const was=C().pts&&F.find(f=>spell(f.id,cur.root)&&same(txt,spell(f.id,cur.root)));
   const hide=iron&&quick===2&&!cur.over;
   miss(`<b class="big">${H(esc(txt.trim().slice(0,60)))}</b> is incorrect. ${hide?`Try ${cur.said.length+1} of 3.`:`It’s <b class="big ok">${H(cur.he)}</b>.`}${same(plain(txt).replace(/[\u05C1\u05C2]/g,''),cur.he)?'<br>Check the dot on the ש.':''}${was?`<br>You wrote the ${name(was)}.`:''}<br>${cue(cur.id,cur.root)}`);
 }
 // typing after a miss or a pause goes straight on
-const resume=()=>{say('');next()};
-$('a').addEventListener('input',()=>{
-  look(0);
-  if(st==='miss'){const v=$('a').value;resume();if(st==='idle')return;$('a').value=v;$('a').setSelectionRange(v.length,v.length)}
+// When a Drill stone is tried again, the half that was right is still filled in
+const resume=()=>{
+  const m=iron&&graded,was=[$('a').value,$('x').value,pa];say('');next();
+  if(!m||st==='idle')return;
+  if(m.a){$('a').value=was[0];pa=was[2];$('x').focus()}else if(m.x)$('x').value=was[1];
+  field();
+};
+// typing in a box. After a miss it replaces what was there; false if that ended the run
+function typing(e){
+  const b=e.target;look(0);if(st!=='miss')return true;
+  const v=e.data??(/^delete/.test(e.inputType||'')?'':b.value);resume();if(st==='idle')return false;
+  b.value=v;b.setSelectionRange(v.length,v.length);b.focus();return true;
+}
+$('a').addEventListener('input',e=>{
+  if(!typing(e))return;
+  if(!dir()){typed=true;pa=readParse($('a').value).a;field()}
   if(dir()){ // turn Latin keys into Hebrew, keeping the caret in place
     // letters become their Hebrew key; anything else that isn't Hebrew (an accent left by Option, a space) is dropped, a letter joined to its point is separated, and a doubled point is one point
     const a=$('a'),heb=t=>t.replace(/[\u00C0-\u024F\uFB1D-\uFB4F]/g,c=>c<'\u0590'?c.normalize('NFD')[0]:c.normalize('NFD')).replace(/[A-Za-z`]/g,c=>LAT[c]||LAT[c.toLowerCase()]).replace(/[^\u0590-\u05FF]/g,'').replace(/([\u05B0-\u05BC])\1+/g,'$1'),at=heb(a.value.slice(0,a.selectionStart)).length,v=heb(a.value);
@@ -1472,14 +1552,14 @@ $('deck').addEventListener('wheel',e=>{
   if(!d||!at)return;e.preventDefault();roll+=d;
   if(Math.abs(roll)>=80){look(view+Math.sign(roll));roll=0}
 },{passive:false});
-$('stop').onclick=()=>{finish();$('a').focus()};
+$('stop').onclick=()=>{finish();toBox()};
 $('stats').onpointerdown=e=>e.preventDefault(); // keep the cursor in the answer box
 $('stats').onclick=()=>{if(iron)ironStats=!ironStats;else{S.stats=+!S.stats;save()}tab(now)};
 $('keys').innerHTML=KEYS.map(([h,k],i)=>`<button type="button" tabindex="-1" value="${h}"${{10:' style="grid-column-start:2"',19:' style="grid-column-start:3"',28:' style="grid-column-start:1"'}[i]||''}>${H(/^[\u05B0-\u05BC]/.test(h)?'<span class="pt">\u25CC'+h+'</span>':h)}<small>${k}</small></button>`).join('');
 $('keys').onpointerdown=e=>e.preventDefault(); // keep the cursor in the answer box
 $('keys').onclick=e=>{const b=e.target.closest('button');if(b)put(b.value)};
 // put text into the answer box as if it had been typed
-function put(t){const a=$('a');if(st==='idle')return;look(0);if(st==='miss')resume();if(st==='idle')return;a.setRangeText(t,a.selectionStart,a.selectionEnd,'end');a.focus()}
+function put(t){const a=$('a');if(st==='idle')return;look(0);if(st==='miss')resume();if(st==='idle')return;a.setRangeText(t,a.selectionStart,a.selectionEnd,'end');a.focus();if(!dir()){typed=true;pa=readParse(a.value).a;field()}}
 // --- The paradigm: the model root in every form, laid out from the verb list. It is only a view: clocks keep running and nothing in play changes
 const PGN=['1cs','2ms','2fs','3ms','3fs','1cp','2mp','2fp','3mp','3fp'],cap=t=>t[0].toUpperCase()+t.slice(1);
 function paradigm(stem){
@@ -1507,7 +1587,7 @@ $('info').onclick=showPar;$('parX').onclick=()=>$('par').close();
 let held=null;
 addEventListener('keyup',e=>{if(held!==null&&e.code===held){held=null;$('par').close()}});
 addEventListener('blur',()=>{if(held!==null){held=null;$('par').close()}}); // the key's release would go to the other window
-$('par').onclose=()=>{if(playing())$('a').focus();else if(now==='read'&&document.activeElement===$('info')){if(rd.box&&!touch())rFocus();else $('info').blur()}}; // back to the answer box, with whatever was typed still there
+$('par').onclose=()=>{if(playing()){if(!inBox())toBox()}else if(now==='read'&&document.activeElement===$('info')){if(rd.box&&!touch())rFocus();else $('info').blur()}}; // back to the answer box, with whatever was typed still there
 addEventListener('keydown',e=>{
   if(!e.key)return;
   if(held!==null&&e.code===held)return e.preventDefault(); // still down
@@ -1519,21 +1599,22 @@ addEventListener('keydown',e=>{
   if(playing()&&!e.ctrlKey&&!e.metaKey){
     const he=/[\u0590-\u05FF]/.test(e.key),k=phys(e.code||'');
     if(dir()&&e.altKey&&!he&&OPT[k]){e.preventDefault();return put(OPT[k])} // Option on an English layout; a Hebrew one types the point itself
-    if(!dir()&&!e.altKey&&he&&/[a-z]/.test(k)){e.preventDefault();return put(k)} // a parse typed with the Hebrew layout still on
+    if(e.target===$('x')){if(e.altKey&&!he&&OPT[k]){e.preventDefault();if(/^ש/.test(OPT[k]))type($('x'),OPT[k]);return}}
+    else if(!dir()&&!e.altKey&&he&&/[a-z]/.test(k)){e.preventDefault();return put(k)} // a parse typed with the Hebrew layout still on
   }
   if(now==='match'&&!mt.on&&e.key==='Enter'&&!e.repeat&&!e.target.closest('button,select')){e.preventDefault();return beginMatch()}
   if(e.key==='Enter'&&e.repeat)return e.preventDefault(); // holding Enter must not skip a correction
-  if(e.key==='Enter'&&e.shiftKey&&now==='iron'){e.preventDefault();$('a').focus();return repeat()}
+  if(e.key==='Enter'&&e.shiftKey&&now==='iron'){e.preventDefault();toBox();return repeat()}
   if(e.key==='Escape'&&st!=='idle'&&playing())$('stop').click();
-  else if(playing()&&(e.key==='ArrowRight'||e.key==='ArrowLeft')&&!$('a').value&&!e.target.closest('button,select')){e.preventDefault();look(view+(e.key==='ArrowRight'?1:-1))}
+  else if(playing()&&(e.key==='ArrowRight'||e.key==='ArrowLeft')&&(st==='miss'||!$('a').value&&!$('x').value)&&!e.target.closest('button,select')){e.preventDefault();look(view+(e.key==='ArrowRight'?1:-1))}
   else if(playing()&&!e.target.closest('button,input,select')&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&(e.key==='Enter'||e.key.length===1)){
     // the answer box lost focus: send the key there
-    $('a').focus();if(e.key==='Enter'){e.preventDefault();$('f').requestSubmit()}
+    if(e.key==='Enter')toBox();else $('a').focus();if(e.key==='Enter'){e.preventDefault();$('f').requestSubmit()}
   }
 });
 // leaving the page would spoil the time, so that verb is dropped and replaced
 const clearNext=()=>{for(const c of dealt.splice(run.length))if(c.again)due.push(c.id);layout()};
-const pause=()=>{if(since){clk+=performance.now()-since;since=0}if(st!=='ask'&&st!=='gap')return;turn++;if(iron&&cur)cur.ms=Math.round(spent());st='miss';if(!iron){cur=null;clearNext()}$('word').textContent='';hint('Press Enter to go on');say(iron?'Paused. Press Enter to go on.':'Paused. That verb wasn’t counted. Press Enter to go on.')};
+const pause=()=>{if(since){clk+=performance.now()-since;since=0}if(st!=='ask'&&st!=='gap')return;turn++;if(iron&&cur)cur.ms=Math.round(spent());st='miss';paused=true;if(!iron){cur=null;clearNext()}$('word').textContent='';hint('Press Enter to go on');say(iron?'Paused. Press Enter to go on.':'Paused. That verb wasn’t counted. Press Enter to go on.')};
 document.addEventListener('visibilitychange',()=>{if(document.hidden){pause();hold()}else if(now==='match')wake()});
 let now='drill';
 function tab(n){
@@ -1542,22 +1623,21 @@ function tab(n){
   if(away){pause();if(st==='miss'&&!iron)clearNext()}
   else if(iron!==(n==='iron')){ // changing mode ends whatever was running
     pause();
-    if(iron&&st!=='idle')parked={run,dealt,at,cur};else if(st!=='idle')finish(); // a level waits; a practice run ends
+    if(iron&&st!=='idle')parked={run,dealt,at,cur,P};else if(st!=='idle')finish(); // a level waits; a practice run ends
     iron=!iron;ironStats=false;turn++;st='idle';cur=null;dealt=[]; // a fresh list, so the waiting level keeps its own
-    if(iron&&parked){({run,dealt,at,cur}=parked);parked=null;view=0;st='miss';layout();$('word').textContent='';hint('Press Enter to go on');say('Paused. Press Enter to go on.');stats()}
+    if(iron&&parked){({run,dealt,at,cur,P}=parked);parked=null;view=0;st='miss';layout();$('word').textContent='';hint('Press Enter to go on');say('Paused. Press Enter to go on.');stats()}
     else home();
   }
-  if(now!==n)scrollTo(0,0);now=n;
+  if(now!==n)scrollTo(0,0);if(now==='set'&&n!=='set'){calm();recheck()}now=n;
   $('ask').hidden=away;$('game').hidden=n!=='match';$('p-drill').hidden=n!=='drill'||!S.stats;$('p-set').hidden=n!=='set';$('p-read').hidden=n!=='read';
-  for(const e of[$('sub'),document.querySelector('.sub2')])e.textContent=n==='read'||n==='set'?'':'Qal strong verbs';
   const open=iron?ironStats:!!S.stats;if(open&&iron)review();
   $('p-iron').hidden=n!=='iron'||!open;$('score').hidden=iron;$('life').hidden=!iron;$('from').value=S.iron.start;
   $('stats').textContent=open?'Hide stats':'View stats';$('stats').setAttribute('aria-expanded',open);$('stats').setAttribute('aria-controls',iron?'p-iron':'p-drill');
   for(const i of TABS){const on=i===n;$('t-'+i).setAttribute('aria-selected',on);$('t-'+i).tabIndex=on?0:-1}
-  $('wipe').hidden=!played(S);field();prog();if(n==='read')openReader();
+  $('wipe').disabled=!played(S);field();prog();if(n==='read')openReader();
 }
 const TABS=['drill','iron','match','read','set'],playing=()=>now==='drill'||now==='iron';
-for(const i of TABS)$('t-'+i).onclick=()=>{tab(i);if(playing())$('a').focus();else if(i==='read'){if(RD)rLand();else landing=true}};
+for(const i of TABS)$('t-'+i).onclick=()=>{tab(i);if(playing())toBox();else if(i==='read'){if(RD)rLand();else landing=true}};
 $('tabs').onkeydown=e=>{const d={ArrowLeft:TABS.length-1,ArrowRight:1}[e.key];if(!d)return;const n=TABS[(TABS.indexOf(now)+d)%TABS.length];tab(n);$('t-'+n).focus()};
 
 function stats(){
@@ -1572,48 +1652,80 @@ function rank(rows){ // [Hebrew, name, answers] rows, slowest first
 }
 function draw(){
   stats();
-  const A=mine(),runs=S.runs.filter(r=>r.rev===S.rev);
-  $('all').hidden=!A.length;$('wipe').hidden=!played(S);
+  const A=mine(),runs=S.runs.filter(r=>r.rev===C().rev);
+  $('all').hidden=!A.length;$('wipe').disabled=!played(S);
   $('byF').innerHTML=rank(F.map(x=>[x.he,brief(x),A.filter(r=>r.id===x.id)]));
   $('byR').innerHTML=rank(R.map(q=>[q.show,q.gloss,A.filter(r=>r.root===q.id)]));
   $('runs').hidden=!runs.length;
   $('runs').tBodies[0].innerHTML=[...runs].reverse().slice(0,12).map(r=>`<tr><td>${when(r.at)}</td><td>${r.ok} of ${r.n}</td><td>${sec(r.med)}</td><td>${sec(r.best)}</td></tr>`).join('');
 }
+// Practice and Matching each choose roots and forms: p and m start the ids of their buttons, and CHOICE is where the choice is kept
+const CHOICE={p:()=>S,m:()=>S.match};
 function roots(){
-  $('roots').innerHTML=`<button type="button" id="r-all" value="all" aria-pressed="${S.roots.length===R.length}">All roots</button>`+R.map(q=>`<button type="button" id="r-${q.id}" value="${q.id}" aria-pressed="${S.roots.includes(q.id)}">${H(q.show)}<small>${q.gloss}</small></button>`).join('');
+  for(const k in CHOICE){const c=CHOICE[k]().roots;
+    $(k+'Roots').innerHTML=`<button type="button" id="${k}r-all" value="all" aria-pressed="${c.length===R.length}">All roots</button>`+R.map(q=>`<button type="button" id="${k}r-${q.id}" value="${q.id}" aria-pressed="${c.includes(q.id)}">${H(q.show)}<small>${q.gloss}</small></button>`).join('')}
+  needed();
 }
+// a warning beside any list with nothing chosen
+function needed(){
+  const on=(i,bad,t)=>{const e=$(i);if(e.hidden===!bad)return;e.textContent=bad?t:'';e.hidden=!bad};
+  for(const[k,what]of[['p','Practice'],['m','Matching']]){const c=CHOICE[k]();
+    on(k+'RootsW',!c.roots.length,`No roots are chosen. Choose at least one to play ${what}.`);on(k+'FormsW',!c.sel.length,`No forms are chosen. Choose at least one to play ${what}.`)}
+  on('rstW',S.read.off.length===RKEY.length,'No stems are chosen. Choose at least one to use the Reader.');
+}
+// everything about the answer boxes, their keys and the parse buttons
 function field(){
-  const v=dir();$('ask').className=v?'rev':'';$('a').className=v?'heb':'';$('a').setAttribute('aria-label',v?'Your Hebrew form':'Your parse');
-  $('keys').hidden=!v||$('msg').className==='bad';
-  // on touch screens the keys below the box replace the phone's own keyboard
-  $('a').inputMode=v&&matchMedia('(pointer:coarse)').matches?'none':'text';
+  const v=dir(),idle=st==='idle',kb=v?S.play.pts:rootKeysOn(),t=touch();
+  $('ask').className=v?'rev'+(kb?'':' nk'):'';
+  $('a').className=v?'heb':graded?graded.a?'ok':'no':'';$('a').setAttribute('aria-label',v?'Your Hebrew form':'Your parse');
+  $('x').className=graded?graded.x?'ok':'no':'';$('x').readOnly=idle;
+  $('xW').hidden=$('aSel').hidden=v;$('aK').hidden=!v;$('aG').hidden=!buttonsOn();
+  $('aSel').setAttribute('aria-pressed',S.play.sel);for(const i of['aK','xK'])$(i).setAttribute('aria-pressed',kb);
+  // on touch screens the page's keys replace the phone's own keyboard
+  $('keys').hidden=!v||!kb||$('msg').className==='bad';$('a').inputMode=v&&kb&&t?'none':'text';
+  $('xKeys').hidden=v||idle||!kb||t&&document.activeElement!==$('x');$('x').inputMode=kb&&t?'none':'text';
+  const shut=idle||st==='miss'&&(!iron||paused);
+  for(const b of $('aG').querySelectorAll('button')){
+    const k=b.parentElement.id.slice(3),on=asked(k,pa.form),picked=on&&pa[k]===b.value;
+    b.setAttribute('aria-pressed',picked);b.disabled=shut||!on;b.className=picked&&graded?graded.f[k]?'ok':'no':''}
+  $('go').textContent=idle?'Start':st!=='miss'?'Check':paused?'Resume':iron&&!cur?.over?'Retry':'Next';
 }
-function showLen(from){for(const i of['lenR','lenN'])if($(i)!==from)$(i).value=S.len;$('lenT').textContent=S.len?S.len===1?'verb':'verbs':'no limit'}
+function showLen(from){for(const i of['lenR','lenN'])if($(i)!==from)$(i).value=S.len;$('lenT').textContent=S.len?S.len===1?'verb':'verbs':'no limit';$('lenR').setAttribute('aria-valuetext',S.len?count(S.len,'verb'):'no limit')}
 function marks(){
   showLen();document.documentElement.dataset.look=S.look;
   document.querySelectorAll('#look button').forEach(b=>b.setAttribute('aria-pressed',b.value===S.look));
-  document.querySelectorAll('#forms input').forEach(c=>c.checked=S.sel.includes(c.value));
-  document.querySelectorAll('#pre button,#forms h3 button').forEach(b=>b.setAttribute('aria-pressed',F.filter(PRE[+b.value]).every(x=>S.sel.includes(x.id))));
+  for(const k in CHOICE){const c=CHOICE[k]().sel;
+    $(k+'Forms').querySelectorAll('input').forEach(b=>b.checked=c.includes(b.value));
+    $(k+'Forms').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',F.filter(PRE[+b.value]).every(x=>c.includes(x.id))))}
   for(const b of $('rst').children)b.setAttribute('aria-pressed',b.value==='all'?!S.read.off.length:!S.read.off.includes(b.value));
   for(const[i,k]of[['dir','rev'],['pts','pts']])document.querySelectorAll('#'+i+' button').forEach(b=>b.setAttribute('aria-pressed',+b.value===S[k]));
-  field();
+  needed();field();
 }
-$('forms').innerHTML=GROUPS.map((g,i)=>`<div><h3><button type="button" value="${i+1}">${g}</button></h3>`+F.filter(x=>x.group===g).map(x=>`<label><input type="checkbox" id="c-${x.id}" value="${x.id}"><span>${x.chip?x.chip.replace(/[\u0590-\u05FF]+/g,H):x.parse.filter(a=>a.startsWith(x.conj+' ')).map(a=>a.slice(x.conj.length+1)).join(' or ')||x.conj}</span></label>`).join('')+'</div>').join('');
-$('p-set').addEventListener('click',e=>{const b=e.target.closest('#pre button,#forms h3 button');if(!b)return;
-  const ids=F.filter(PRE[+b.value]).map(x=>x.id),on=ids.every(i=>S.sel.includes(i));
-  S.sel=on?S.sel.filter(i=>!ids.includes(i)):[...new Set([...S.sel,...ids])];save();marks()});
-$('roots').onclick=e=>{const b=e.target.closest('button');if(!b)return;const v=b.value;
-  S.roots=v==='all'?(S.roots.length===R.length?[]:R.map(q=>q.id)):S.roots.includes(v)?S.roots.filter(q=>q!==v):[...S.roots,v];save();roots();$(b.id).focus()};
+for(const k in CHOICE){
+  const box=$(k+'Forms');
+  box.innerHTML='<div class="row"><button type="button" value="0">All forms</button></div>'+GROUPS.map((g,i)=>`<div role="group" aria-label="${g}"><h3><button type="button" value="${i+1}">${g}</button></h3>`+F.filter(x=>x.group===g).map(x=>`<label><input type="checkbox" id="${k}c-${x.id}" value="${x.id}"><span>${x.chip?x.chip.replace(/[\u0590-\u05FF]+/g,h=>H(/^[\u05B0-\u05BC]/.test(h)?'\u25CC'+h:h)):x.parse.filter(a=>a.startsWith(x.conj+' ')).map(a=>a.slice(x.conj.length+1)).join(' or ')||x.conj}</span></label>`).join('')+'</div>').join('');
+  box.onclick=e=>{const b=e.target.closest('button');if(!b)return;
+    const c=CHOICE[k](),ids=F.filter(PRE[+b.value]).map(x=>x.id),on=ids.every(i=>c.sel.includes(i));
+    c.sel=on?c.sel.filter(i=>!ids.includes(i)):[...new Set([...c.sel,...ids])];save();marks()};
+  box.onchange=e=>{const c=CHOICE[k]();c.sel=e.target.checked?[...c.sel,e.target.value]:c.sel.filter(i=>i!==e.target.value);save();marks()};
+  $(k+'Roots').onclick=e=>{const b=e.target.closest('button');if(!b)return;const v=b.value,c=CHOICE[k]();
+    c.roots=v==='all'?(c.roots.length===R.length?[]:R.map(q=>q.id)):c.roots.includes(v)?c.roots.filter(q=>q!==v):[...c.roots,v];save();roots();$(b.id).focus()};
+}
+// the tabs of Settings: down the left side, or along the top of a narrow screen
+const SET=[...$('sTabs').children].map(b=>b.id.slice(2)),narrow=matchMedia('(max-width:700px)');
+function setTab(n){calm();for(const i of SET){const b=$('s-'+i),on=i===n;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1;$('sp-'+i).hidden=!on;if(on)b.scrollIntoView({block:'nearest',inline:'nearest'})}}
+$('sTabs').onclick=e=>{const b=e.target.closest('button');if(b){setTab(b.id.slice(2));scrollTo(0,0)}};
+$('sTabs').onkeydown=e=>{const i=SET.indexOf(e.target.id.slice(2)),n={ArrowUp:i-1,ArrowLeft:i-1,ArrowDown:i+1,ArrowRight:i+1,Home:0,End:SET.length-1}[e.key];if(n===undefined)return;e.preventDefault();const k=SET.at(n%SET.length);setTab(k);scrollTo(0,0);$('s-'+k).focus({preventScroll:true})};
+(narrow.onchange=()=>$('sTabs').setAttribute('aria-orientation',narrow.matches?'horizontal':'vertical'))();
 $('rst').innerHTML=[['all','All'],['qal','Qal'],['nif','Niphal'],['piel','Piel'],['pual','Pual'],['hif','Hiphil'],['hof','Hophal'],['hit','Hithpael'],['rare','Other stems'],['aram','Aramaic']].map(([k,t])=>`<button type="button" value="${k}">${t}</button>`).join('');
 $('rst').onclick=e=>{const b=e.target.closest('button');if(!b)return;const v=b.value,o=S.read.off;
   S.read.off=v==='all'?(o.length?[]:[...RKEY]):o.includes(v)?o.filter(x=>x!==v):[...o,v];save();marks()};
-$('dir').onclick=e=>{if(e.target.tagName!=='BUTTON'||+e.target.value===S.rev)return;if(!iron&&st!=='idle')finish();S.rev=+e.target.value;if(!iron)home();save();marks();prog();draw()};
+$('dir').onclick=e=>{if(e.target.tagName!=='BUTTON'||+e.target.value===S.rev)return;S.rev=+e.target.value;save();if(!iron&&st==='idle')home();marks();prog();draw()};
 $('look').onclick=e=>{if(e.target.tagName!=='BUTTON')return;S.look=e.target.value;save();marks()};
 $('pts').onclick=e=>{if(e.target.tagName!=='BUTTON')return;S.pts=+e.target.value;save();marks()};
 // practice length: the slider and the box follow each other; the box is only tidied once the player leaves it
 $('len').oninput=e=>{if(e.target.value==='')return;S.len=Math.max(0,Math.min(100,Math.round(+e.target.value)));save();showLen(e.target)};
 $('lenN').onchange=()=>showLen();
-$('forms').onchange=e=>{S.sel=e.target.checked?[...S.sel,e.target.value]:S.sel.filter(i=>i!==e.target.value);save();marks()};
 // Progress file
 let files=null,loaded=null;
 if(window.claude)window.claude.use?.('downloads').then(d=>files=d).catch(()=>{});
@@ -1623,7 +1735,7 @@ else files={save({filename,data}){ // a copy opened outside claude.ai saves the 
 }};
 const drilled=s=>s.iron.on||s.iron.runs.length>0,timed=s=>Object.keys(s.match.best).length>0,played=s=>s.ans.length||s.runs.length||drilled(s)||timed(s);
 const holds=s=>[count(s.ans.length,'answer'),count(s.runs.length,'run'),drilled(s)&&'Drill progress',timed(s)&&'matching times',s.read.w>2&&'your place in the Reader'].filter(Boolean).join(', ').replace(/, ([^,]*)$/,' and $1');
-const io=(t,ask)=>{$('io').textContent=t;$('sure').hidden=!ask};
+const io=(t,ask)=>{$('io').textContent=t;$('sure').hidden=!ask;if(ask)$('noF').focus()};
 $('saveF').onclick=async()=>{
   if(!files)return io('Saving isn’t available in this view. Open this page in claude.ai, wait a moment and try again.');
   const d=new Date(),day=[d.getFullYear(),d.getMonth()+1,d.getDate()].map(n=>String(n).padStart(2,'0')).join('-');
@@ -1642,23 +1754,27 @@ $('pickF').onchange=async e=>{
 // forget the level in progress
 function drop(){lv=[];parked=null;redo=quick=clk=since=0}
 function useFile(){
-  S=loaded;loaded=null;rd.v=null;if(RD)rSync();run=[];finish();drop();mt=blank();const kept=save();roots();marks();intro();prog();
+  S=loaded;loaded=null;rd.v=null;if(RD)rSync();run=[];finish();drop();mt=blank();const kept=save();roots();marks();intro();prog();draw();recheck();
   io(`Loaded ${holds(S)}.${kept?'':' This browser couldn’t store it, so it will be lost when you close the page.'}`);
 }
-$('yesF').onclick=useFile;$('noF').onclick=()=>{loaded=null;io('Nothing was changed.')};
-// the first press only asks; the second clears Practice, Drill and matching results. Settings stay
-let arm=0;const disarm=()=>{clearTimeout(arm);arm=0;$('wipe').textContent='Clear results'};
-$('wipe').onclick=()=>{
-  if(!arm){arm=setTimeout(disarm,4000);$('wipe').textContent='Clear everything: Practice, Drill and matching';return}
-  disarm();S.ans=[];S.runs=[];S.match.best={};S.iron=newIron(S.iron.start);
-  run=[];drop();mt=blank();$('gS').textContent='';save();finish();paint();$('a').focus();
+$('yesF').onclick=()=>{useFile();$('io').focus()};$('noF').onclick=()=>{loaded=null;io('Nothing was changed.');$('loadF').focus()};
+// Clear Practice, Drill and Matching results, after asking. Settings and the place in the Reader stay
+const askWipe=(on,t='')=>{$('sureW').hidden=!on;$('ioW').textContent=t};
+$('wipe').onclick=()=>{askWipe(true,'Clear all of these results? This can’t be undone.');$('noW').focus()};
+// leaving Save/Load drops a question that was not answered, and old messages
+function calm(){loaded=null;io('');askWipe(false)}
+$('noW').onclick=()=>{askWipe(false);$('wipe').focus()};
+$('yesW').onclick=()=>{
+  S.ans=[];S.runs=[];S.match.best={};S.iron=newIron(S.iron.start);
+  run=[];ironStats=false;drop();mt=blank();$('gS').textContent='';idle();home();prog();draw();paint();
+  askWipe(false,save()?'Your results were cleared.':'This browser couldn’t store the change, so the results may come back.');$('ioW').focus();
 };
 // The page is open twice: take up what the other window saved, so that neither overwrites the other's results
 addEventListener('storage',e=>{
   if(e.key!==KEY||!e.newValue)return;let d=null;try{d=restore(JSON.parse(e.newValue))}catch(x){}if(!d)return;
   const old=S,same=k=>JSON.stringify(old[k])===JSON.stringify(d[k]);S=d;
   if(!same('iron')){drop();if(iron){idle();home()}}
-  if(!iron&&!same('rev')){run=[];idle();home()}
+  if(!iron&&!same('rev')&&st==='idle')home();
   if(old.match.size!==S.match.size||old.match.down!==S.match.down)mt=blank();
   roots();marks();draw();paint();prog();if(RD&&now==='read')rSync();
 });
@@ -1740,13 +1856,14 @@ function otherStem(v){
 const medialKeep=s=>s.replace(/[ךםןףץ]/g,c=>MED[c]),bow=v=>v.e.stem==='hsht';
 // (a dagesh or the dot of ש can stand between a vowel and the next letter)
 // is this value right for this verb? one check for each field
+const dotsFit=(x,l)=>{const[a,b]=[x,l].map(s=>(s.match(/[\u05C1\u05C2]/g)||[]).join(''));return!a||a===b}; // ש without its dot is accepted, the wrong dot is not
+const sameRoot=(x,l)=>dotsFit(x,l)&&cons(x)===cons(l);
 const fits={
   stem:(x,v)=>x===v.e.stem||x===otherStem(v)||bow(v)&&/^(hit|hithpalel)$/.test(x),
   form:(x,v)=>x===v.e.form||x==='wqtl'&&canWeq(v)||x==='juss'&&canJuss(v)||x==='coh'&&canCoh(v)||isPtc(x)&&isPtc(v.e.form)&&(x==='ptc'||/^(nif|hit)$/.test(v.e.stem)),
   lex:(x,v)=>[v.lex,...bow(v)?['שׁחה']:[]].some(l=>{
-    const a=cons(x),b=cons(l),dot=s=>(s.match(/[\u05C1\u05C2]/g)||[]).join('');
-    if(dot(x)&&dot(x)!==dot(l))return false; // ש without its dot is accepted, the wrong dot is not
-    return a===b||b.length===3&&a.length===3&&/[וי]/.test(a[1])&&/[וי]/.test(b[1])&&a[0]===b[0]&&a[2]===b[2]}),
+    const a=cons(x),b=cons(l);
+    return sameRoot(x,l)||dotsFit(x,l)&&b.length===3&&a.length===3&&/[וי]/.test(a[1])&&/[וי]/.test(b[1])&&a[0]===b[0]&&a[2]===b[2]}),
 };
 const fit=(k,x,v)=>fits[k]?fits[k](x,v):(x||'')===(v.e[k]||'');
 const PART=['stem','form','ps','gn','nu','sfx','lex'],right=(a,v)=>PART.every(k=>fit(k,a[k],v));
@@ -1897,21 +2014,43 @@ function choose(k,x){
   a[k]=a[k]===x?k==='sfx'?'none':null:x;if(k==='form')for(const q of['ps','gn','nu'])if(!asked(q,x))a[q]=null;
   rd.odd=[];$('rP').value=rText(a);changed();
 }
-$('rG').innerHTML=RROW.map(([k,t,o])=>`<div class="rrow"><span id="rl-${k}">${t}</span><div id="rr-${k}" role="group" aria-labelledby="rl-${k}">${o.map(x=>`<button type="button" value="${x[0]}" aria-pressed="false">${x[1]}</button>`).join('')}${k==='stem'?`<select id="rMore" aria-label="Other stems"><option value="">Other…</option>${RSTEM.slice(7).map(x=>`<option value="${x[0]}">${x[1]}</option>`).join('')}</select>`:''}</div></div>`).join('')+'<div id="rShow"><button type="button" id="rAns">Show answer</button></div>';
+const rowsOf=(rows,c)=>rows.map(([k,t,o])=>`<div class="rrow"><span id="${c}l-${k}">${t}</span><div id="${c}r-${k}" role="group" aria-labelledby="${c}l-${k}">${o.map(x=>`<button type="button" value="${x[0]}" aria-pressed="false">${x[1]}</button>`).join('')}${c==='r'&&k==='stem'?`<select id="rMore" aria-label="Other stems"><option value="">Other…</option>${RSTEM.slice(7).map(x=>`<option value="${x[0]}">${x[1]}</option>`).join('')}</select>`:''}</div></div>`).join('');
+$('rG').innerHTML=rowsOf(RROW,'r')+'<div id="rShow"><button type="button" id="rAns">Show answer</button></div>';
 $('rG').onpointerdown=e=>{if(e.target.closest('button'))e.preventDefault()}; // keep the cursor where it is
 $('rG').onclick=e=>{const b=e.target.closest('.rrow button');if(b)choose(b.parentElement.id.slice(3),b.value)};
 $('rMore').onchange=e=>{rd.a.stem=null;if(e.target.value)choose('stem',e.target.value);else{$('rP').value=rText(rd.a);changed()}};
 $('rP').oninput=()=>{const r=readParse($('rP').value);Object.assign(rd.a,r.a);rd.odd=r.odd;changed()};
-$('rX').oninput=()=>{ // Latin keys become Hebrew as in Practice; only letters and the dots of ש are kept
-  const x=$('rX'),heb=t=>t.normalize('NFD').replace(/[A-Za-z]/g,c=>LAT[c]||LAT[c.toLowerCase()]).replace(/[^\u05D0-\u05EA\u05C1\u05C2]/g,''),at=heb(x.value.slice(0,x.selectionStart)).length,t=heb(x.value);
-  if(t!==x.value){x.value=t;x.setSelectionRange(at,at)}rd.a.lex=t;changed()};
+// Latin keys become Hebrew as in Practice; only letters and the dots of ש are kept
+function hebrewRoot(x){
+  const heb=t=>t.normalize('NFD').replace(/[A-Za-z]/g,c=>LAT[c]||LAT[c.toLowerCase()]).replace(/[^\u05D0-\u05EA\u05C1\u05C2]/g,''),at=heb(x.value.slice(0,x.selectionStart)).length,t=heb(x.value);
+  if(t!==x.value){x.value=t;x.setSelectionRange(at,at)}return t;
+}
+$('rX').oninput=()=>{rd.a.lex=hebrewRoot($('rX'));changed()};
 function type(box,t){if(box.readOnly)return;box.setRangeText(t,box.selectionStart,box.selectionEnd,'end');box.dispatchEvent(new Event('input'))}
 $('rX').onfocus=$('rP').onfocus=()=>{rd.box=true;rPaint()};
 $('rF').onsubmit=e=>{e.preventDefault();rEnter()};
-$('rKeys').innerHTML=[...KEYS.slice(0,28),['⌫','']].map(([h,k],i)=>`<button type="button" tabindex="-1" value="${h}"${{10:' style="grid-column-start:2"',19:' style="grid-column-start:1"'}[i]||''}${k?'':' aria-label="Delete the last letter"'}>${k?H(h):h}<small>${k}</small></button>`).join('');
-$('rKeys').onpointerdown=e=>e.preventDefault();
-$('rKeys').onclick=e=>{const b=e.target.closest('button'),x=$('rX');if(!b)return;x.focus({preventScroll:true});
+// the letter keys under a root box
+function letterKeys(el,x){
+el.innerHTML=[...KEYS.slice(0,28),['⌫','']].map(([h,k],i)=>`<button type="button" tabindex="-1" value="${h}"${{10:' style="grid-column-start:2"',19:' style="grid-column-start:1"'}[i]||''}${k?'':' aria-label="Delete the last letter"'}>${k?H(h):h}<small>${k}</small></button>`).join('');
+el.onpointerdown=e=>e.preventDefault();
+el.onclick=e=>{const b=e.target.closest('button');if(!b)return;x.focus({preventScroll:true});
   if(b.value==='⌫'){const s=x.selectionStart,z=x.selectionEnd;if(s===z)x.setSelectionRange(Math.max(0,s-(/[\u05C1\u05C2]/.test(x.value[s-1])?2:1)),s);type(x,'')}else type(x,b.value)};
+}
+letterKeys($('rKeys'),$('rX'));letterKeys($('xKeys'),$('x'));
+// the same boxes and buttons in Practice and the Drill, whose verbs have no suffixes and whose participles need a voice
+$('aG').innerHTML=rowsOf(RROW.slice(0,5).map(([k,t,o])=>[k,t,o.filter(x=>x[0]!=='ptc')]),'a');
+for(const i of['aG','go','aSel','aK'])$(i).onpointerdown=e=>{if(e.target.closest('button'))e.preventDefault()};
+$('aG').onclick=e=>{
+  const b=e.target.closest('.rrow button');if(!b)return;const k=b.parentElement.id.slice(3),x=b.value;
+  look(0);if(st==='miss')resume();if(st==='idle')return;
+  pa[k]=pa[k]===x?null:x;if(k==='form')for(const q of['ps','gn','nu'])if(!asked(q,x))pa[q]=null;
+  $('a').value=rText(pa);typed=false;if($('msg').textContent)say('');field();
+};
+$('x').oninput=e=>{if(typing(e)){hebrewRoot($('x'));field()}};
+$('a').onfocus=$('x').onfocus=field;
+$('aSel').onclick=()=>{S.play.sel=!S.play.sel;save();field()};
+$('aK').onclick=()=>{S.play.pts=!S.play.pts;save();field();$('a').focus()};
+$('xK').onclick=()=>{S.play.kb=!rootKeysOn();save();field();if(st!=='idle')$('x').focus()};
 $('rK').onclick=()=>{S.read.kb=!keysOn();save();rPaint();$('rX').focus({preventScroll:true})};
 for(const i of['rNx','rPv','rChk','rSel','rAns'])$(i).onpointerdown=e=>e.preventDefault();
 $('rNx').onclick=()=>rStep(1);$('rPv').onclick=()=>rStep(-1);$('rAns').onclick=rShow;
@@ -1961,7 +2100,7 @@ function readKey(e){
   if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();rd.box=false;rStep(e.key==='ArrowLeft'?1:-1)}
   else if(/^[a-z0-9]$/i.test(e.key)&&(rd.phase==='ask'||rd.phase==='wrong')&&!t.closest('button'))rFocus(); // the letter then lands in the box
 }
-home();draw();roots();marks();tab('drill');$('a').focus({preventScroll:true});
+home();draw();roots();marks();tab('drill');if(!touch())$('a').focus({preventScroll:true});
 }
 </script>
 <!-- The Hebrew Bible for the Reader: BHSA 2021 (ETCBC), CC BY-NC 4.0, packed by build-bible.py -->
